@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新人スタッフ向け 操作マニュアル｜プラン＆端末統合ナビゲーター</title>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #f8fafc;
+      --accent: #6366f1;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #4f46e5;
+      --chart-2: #0ea5e9;
+      --chart-3: #10b981;
+      --chart-4: #8b5cf6;
+      --chart-5: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #111827;
+        --sidebar: #0f172a;
+        --border: #1e293b;
+        --card-border: #1e293b;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --primary: #818cf8;
+        --primary-foreground: #0f172a;
+        --secondary: #e2e8f0;
+        --secondary-foreground: #0f172a;
+        --accent: #a5b4fc;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #818cf8;
+        --chart-2: #38bdf8;
+        --chart-3: #34d399;
+        --chart-4: #c084fc;
+        --chart-5: #fbbf24;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; }
+
+    .deck-wrap {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .deck-wrap { padding: 24px; }
+    }
+
+    .topbar, .slide-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .topbar {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .slide-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: slideFadeIn 0.2s ease-out;
+    }
+    @media (min-width: 640px) {
+      .slide-card { padding: 28px 32px; gap: 20px; }
+    }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    /* Typography */
+    .h1-bar { font-size: 15px; font-weight: 800; margin: 0; color: var(--foreground); }
+    .h2-slide { font-size: 20px; font-weight: 900; margin: 0; line-height: 1.3; color: var(--foreground); }
+    .h2-hero { font-size: 24px; font-weight: 900; margin: 0; line-height: 1.3; color: var(--foreground); }
+    @media (min-width: 640px) {
+      .h1-bar { font-size: 16px; }
+      .h2-slide { font-size: 24px; }
+      .h2-hero { font-size: 28px; }
+    }
+    .lead-text { margin: 4px 0 0; font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
+    @media (min-width: 640px) { .lead-text { font-size: 14px; } }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13px; }
+    .txt-md { font-size: 15px; }
+    .txt-lg { font-size: 18px; }
+    .txt-muted { color: var(--muted-foreground); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error { color: var(--error); }
+    .fw-bold { font-weight: 700; }
+    .fw-extra { font-weight: 800; }
+    .fw-black { font-weight: 900; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-rect {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .bg-primary-solid {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-tint-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 34%, transparent);
+    }
+    .pill-tint-success {
+      background-color: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .pill-tint-warning {
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 36%, transparent);
+    }
+    .pill-tint-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 34%, transparent);
+    }
+
+    /* Panels */
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background-color: var(--card);
+    }
+    .panel-subtle {
+      background-color: color-mix(in srgb, var(--foreground) 4%, var(--card));
+    }
+    .panel-primary {
+      background-color: color-mix(in srgb, var(--primary) 9%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 32%, var(--border));
+    }
+    .panel-primary-strong {
+      background-color: color-mix(in srgb, var(--primary) 10%, var(--card));
+      border: 2px solid var(--primary);
+    }
+    .panel-success {
+      background-color: color-mix(in srgb, var(--success) 9%, var(--card));
+      border-color: color-mix(in srgb, var(--success) 32%, var(--border));
+    }
+    .panel-warning {
+      background-color: color-mix(in srgb, var(--warning) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--warning) 34%, var(--border));
+    }
+    .panel-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+
+    /* Responsive Grids */
+    .grid-2, .grid-3, .grid-4, .grid-5 {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+    .grid-2-tight {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 860px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.88; }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .pill-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px;
+      flex: 1;
+      min-width: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .jump-pill {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted-foreground);
+      cursor: pointer;
+    }
+    .jump-pill:hover { border-color: var(--border); }
+    .jump-pill.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .stack-md { display: flex; flex-direction: column; gap: 10px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 14px; }
+    .col-between { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
+    .persona-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .persona-btn.active {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 10%, var(--card));
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .check-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .check-btn.done {
+      border-color: var(--success);
+      background-color: color-mix(in srgb, var(--success) 10%, var(--card));
+    }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background-color: var(--card);
+      color: var(--muted-foreground);
+    }
+    .check-btn.done .check-box {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: var(--primary-foreground);
+    }
+    .line-done { text-decoration: line-through; color: var(--muted-foreground); }
+
+    @media print {
+      .no-print { display: none !important; }
+      .slide-card {
+        display: flex !important;
+        break-after: page;
+        page-break-after: always;
+        margin-bottom: 20px !important;
+        box-shadow: none !important;
+      }
+      .slide-card:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-wrap">
+
+    <!-- Top Control Bar -->
+    <header class="topbar no-print">
+      <div class="row-between">
+        <div class="row-wrap" style="min-width:0;">
+          <span class="badge-rect bg-primary-solid">新人研修スライド</span>
+          <h1 class="h1-bar">プラン＆端末統合ナビゲーター 操作マニュアル</h1>
+        </div>
+        <div class="row-wrap">
+          <span id="slideCounterBadge" class="badge-rect panel-subtle txt-xs fw-extra tabular" style="border:1px solid var(--border);">
+            1 / 10
+          </span>
+          <button id="toggleViewModeBtn" type="button" class="btn btn-secondary">
+            全スライド一覧・印刷表示
+          </button>
+          <a href="/" class="btn pill-tint-primary" style="text-decoration:none;">アプリ本体を開く</a>
+          <button id="printBtn" type="button" class="btn">
+            PDF保存 / 印刷
+          </button>
+        </div>
+      </div>
+
+      <div id="slideNavControls" class="stack-md">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width:10%;"></div>
+        </div>
+        <div class="row-between" style="flex-wrap:nowrap;">
+          <button id="prevBtn" type="button" class="btn">← 前へ</button>
+          <div id="slidePills" class="pill-strip"></div>
+          <button id="nextBtn" type="button" class="btn btn-primary">次へ →</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide Deck Container -->
+    <main id="slidesContainer" class="stack-lg">
+
+      <!-- SLIDE 1: Cover -->
+      <section class="slide-card" data-slide-title="1. 表紙・目的">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 01｜オンボーディングガイド</span>
+          <span class="txt-xs fw-bold txt-muted">対象：店頭接客デビューの新人スタッフ向け（約5分で把握）</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-hero">
+            携帯販売員向け プラン＆端末統合ナビゲーター<br />
+            <span class="txt-primary">かんたん接客マニュアル</span>
+          </h2>
+          <p class="lead-text">
+            「どの通信プランが一番おトク？」「iPhoneとAndroid、ゲームやカメラで選ぶならどっち？」——
+            窓口でお客様から毎日聞かれる2つの質問に、<strong>1画面・数タップ・数値根拠つき</strong>で即答できる店頭支援アプリです。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="panel panel-primary stack-sm">
+            <div class="txt-xs fw-extra txt-primary">強み① 通信費を期間別で試算</div>
+            <div class="txt-lg fw-black tabular">9キャリア・38プラン</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              1〜7カ月目・8〜12カ月目・2年目以降の料金変化と光/家族/カード/学割を自動で整理します。
+            </p>
+          </div>
+          <div class="panel panel-success stack-sm">
+            <div class="txt-xs fw-extra txt-success">強み② OS共通の物差しで比較</div>
+            <div class="txt-lg fw-black tabular">全49機種・公式写真</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              AnTuTuだけでなくGeekbench 6＆3DMark WLE(安定率%)でiOSとAndroidを公平に比較します。
+            </p>
+          </div>
+          <div class="panel panel-warning stack-sm">
+            <div class="txt-xs fw-extra txt-warning">強み③ 新人に優しい設計</div>
+            <div class="txt-lg fw-black">残価・一括予算入力なし</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              複雑な返却プログラム計算を省き、SIMフリー参考価格で「機種クラス感」を直感案内できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="panel panel-subtle row-between">
+          <div class="stack-sm" style="gap:2px;">
+            <div class="txt-xs fw-extra">最初に覚えるゴールは1つだけ！</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              アプリを開いたら初期タブ「<strong>窓口セット見積</strong>」の上部にある「想定ケース」を1つ押すだけで即提案できます。
+            </p>
+          </div>
+          <button type="button" id="startDeckBtn" class="btn btn-primary">次へ（画面構成を見る）→</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: App Map -->
+      <section class="slide-card" data-slide-title="2. 画面構成(7タブ)">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 02｜アプリの全体マップ</span>
+          <span class="txt-xs fw-bold txt-muted">ヘッダーの7タブは役割ごとに3グループ</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">まずは「7つのタブ」の役割を整理しよう</h2>
+          <p class="lead-text">
+            最初は一番左の「窓口セット見積」だけ使えれば接客できます。慣れてきたら他のタブも併用しましょう。
+          </p>
+        </div>
+
+        <div class="panel panel-primary-strong stack-sm">
+          <div class="row-between">
+            <div class="row-wrap">
+              <span class="badge-rect bg-primary-solid">毎日使うメイン</span>
+              <span class="txt-md fw-black">1. 窓口セット見積</span>
+            </div>
+            <span class="txt-xs fw-extra txt-primary">★ 新人スタッフはまずここ！</span>
+          </div>
+          <p class="txt-xs" style="margin:0;">
+            ワンタップ想定ケース適用・ヒアリング条件入力・プラン候補選択・相性の良い端末TOP10・期間別料金試算・お客様提示メモコピーまで<strong>1画面で完結</strong>します。
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="panel panel-subtle stack-sm">
+            <div><span class="badge-rect pill-tint-success">詳細分析</span></div>
+            <div class="txt-sm fw-extra">2. プラン詳細</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              全38プランの割引内訳（家族/光/ポイ活実質）、除外キャリア、増量OP方針を確認。
+            </p>
+          </div>
+          <div class="panel panel-subtle stack-sm">
+            <div><span class="badge-rect pill-tint-success">詳細分析</span></div>
+            <div class="txt-sm fw-extra">3. 端末診断</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              一致度スコア・推奨理由・注意警告、同メーカー上下グレード比較（梅・竹・松比較）を表示。
+            </p>
+          </div>
+          <div class="panel panel-subtle stack-sm">
+            <div><span class="badge-rect pill-tint-success">比較提案</span></div>
+            <div class="txt-sm fw-extra">4. OS横断比較</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              最大10機種の6軸レーダーチャート、ベンチマーク棒グラフ、全スペック一覧でお客様と最終比較。
+            </p>
+          </div>
+          <div class="panel panel-subtle stack-sm">
+            <div><span class="badge-rect pill-tint-success">学習・トーク</span></div>
+            <div class="txt-sm fw-extra">7. ベンチ・メーカーガイド</div>
+            <p class="txt-xs txt-muted" style="margin:0;">
+              よくある接客質問3例と全11メーカーの長所・弱点・おすすめ対象者をカンペとして確認。
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel row-wrap" style="align-items:flex-start; flex-wrap:nowrap;">
+            <span class="badge-rect pill-tint-warning" style="flex-shrink:0;">検索・管理</span>
+            <div class="stack-sm" style="gap:3px;">
+              <div class="txt-sm fw-extra">5. 全機種一覧 (49)</div>
+              <p class="txt-xs txt-muted" style="margin:0;">
+                名前/SoC/おサイフ/SD検索、新規機種の追加登録、端末画像の差し替え（公式画像へのリセット）を実施。
+              </p>
+            </div>
+          </div>
+          <div class="panel row-wrap" style="align-items:flex-start; flex-wrap:nowrap;">
+            <span class="badge-rect pill-tint-warning" style="flex-shrink:0;">料金更新</span>
+            <div class="stack-sm" style="gap:3px;">
+              <div class="txt-sm fw-extra">6. プランマスター</div>
+              <p class="txt-xs txt-muted" style="margin:0;">
+                各キャリアの料金テーブルを直接編集したり、GoogleスプレッドシートURL・CSVで最新料金を一括更新。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 3-Step Workflow -->
+      <section class="slide-card" data-slide-title="3. 接客3ステップ">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 03｜接客の基本フロー</span>
+          <span class="txt-xs fw-bold txt-muted">所要目安：ヒアリング〜提示メモ作成まで約60秒</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">「窓口セット見積」最短3ステップ接客術</h2>
+          <p class="lead-text">
+            左欄でお客様の条件を聞き取り、右欄でプランと端末を決め、上部のサマリーカードを読み上げるだけです。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="panel panel-subtle col-between">
+            <div class="stack-md">
+              <div class="row-wrap">
+                <span class="step-circle">1</span>
+                <span class="txt-md fw-black">条件を入力（左欄）</span>
+              </div>
+              <ul class="bullet-list">
+                <li>迷ったら上部の<strong>「想定ケース」6つ</strong>から近いボタンを1タップ</li>
+                <li>必要に応じて <strong>データ容量(GB)・年齢区分・現在の月額</strong> を調整</li>
+                <li><strong>自宅ネット・家族回線・カード・通話・端末要望</strong> をチェック</li>
+              </ul>
+            </div>
+            <div class="panel txt-xs txt-muted" style="padding:10px;">
+              ヒント：スマホ表示時は「①データ・年齢 / ②ネット・通話 / ③端末要望」ボタンで入力欄を切替できます。
+            </div>
+          </div>
+
+          <div class="panel panel-subtle col-between">
+            <div class="stack-md">
+              <div class="row-wrap">
+                <span class="step-circle">2</span>
+                <span class="txt-md fw-black">候補を選ぶ（右欄）</span>
+              </div>
+              <ul class="bullet-list">
+                <li>上段「おすすめ通信プラン候補」から1位や別キャリアをクリック</li>
+                <li>「<strong>選択プランキャリア優先</strong>」ONで、その回線と相性の良い端末が上位表示</li>
+                <li>気になる端末カードをクリックすると上部サマリーに即反映（<strong>「＋比較」</strong>も可）</li>
+              </ul>
+            </div>
+            <div class="panel txt-xs txt-muted" style="padding:10px;">
+              ヒント：別のお客様の接客に入る時は右上の「条件リセット」で即初期化できます。
+            </div>
+          </div>
+
+          <div class="panel panel-subtle col-between">
+            <div class="stack-md">
+              <div class="row-wrap">
+                <span class="step-circle">3</span>
+                <span class="txt-md fw-black">金額とメモ提示（上部）</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>①1〜7カ月目 / ②8〜12カ月目 / ③2年目以降</strong> の3段階料金を案内</li>
+                <li><strong>④機種価格帯目安</strong> で端末のレンジ感を説明</li>
+                <li>「<strong>お客様向け提案メモをコピー</strong>」または「<strong>メモ表示</strong>」で持ち帰り用に整理</li>
+              </ul>
+            </div>
+            <div class="panel panel-success txt-xs fw-bold txt-success" style="padding:10px;">
+              そのままLINE・SMS貼り付けや印刷用の見積り下書きとして使えます！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 6 Personas Interactive -->
+      <section class="slide-card" data-slide-title="4. 想定ケース6選">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 04｜ワンタップ想定ケース事典</span>
+          <span class="txt-xs fw-bold txt-muted">カードをクリックするとセット内容と接客トーク例を表示</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">よくある来店客6タイプ「ワンタップ入力」</h2>
+          <p class="lead-text">
+            ゼロから全項目を聞く必要はありません。お客様の第一声に合うカードをまず1回タップしてください。
+          </p>
+        </div>
+
+        <div id="personaGrid" class="grid-3"></div>
+        <div id="personaDetailBox" class="panel panel-primary stack-md txt-xs"></div>
+      </section>
+
+      <!-- SLIDE 5: Summary Panel -->
+      <section class="slide-card" data-slide-title="5. 見積サマリーの見方">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 05｜料金・機種レンジの正しい伝え方</span>
+          <span class="txt-xs fw-bold txt-muted">誤案内を防ぐ重要ポイント</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">サマリーパネル「4つの箱＋差額カード」の読み方</h2>
+          <p class="lead-text">
+            窓口トラブルで多い「半年後に値上がりした！」を防ぐため、通信料は最初から<strong>3つの期間</strong>に分解して表示しています。
+          </p>
+        </div>
+
+        <div class="panel panel-subtle stack-md" style="border-width:2px;">
+          <div class="row-between txt-xs">
+            <span class="fw-extra">画面表示イメージ（統合ご提案サマリー）</span>
+            <span class="badge-rect" style="border:1px solid var(--border); background:var(--card);">☑ 期間限定割・増量OP無料を反映</span>
+          </div>
+
+          <div class="grid-5 txt-xs">
+            <div class="panel panel-primary stack-sm" style="padding:10px;">
+              <div class="fw-extra txt-primary">① 1〜7カ月目</div>
+              <div class="txt-md fw-black tabular">初月〜半年目安</div>
+              <p class="txt-muted" style="margin:0;">1年間割・U22割・増量OP無料を反映した最安スタート額。</p>
+            </div>
+            <div class="panel stack-sm" style="padding:10px;">
+              <div class="fw-extra txt-warning">② 8〜12カ月目</div>
+              <div class="txt-md fw-black tabular">無料期間終了後</div>
+              <p class="txt-muted" style="margin:0;">増量OP加算後。「8カ月目に少し上がります」と先回り案内。</p>
+            </div>
+            <div class="panel stack-sm" style="padding:10px;">
+              <div class="fw-extra">③ 2年目以降</div>
+              <div class="txt-md fw-black tabular">永続割引ベース</div>
+              <p class="txt-muted" style="margin:0;">1年限定割終了後。光/家族/カード割のみ残る通常月額。</p>
+            </div>
+            <div class="panel panel-success stack-sm" style="padding:10px;">
+              <div class="fw-extra txt-success">④ 機種価格帯目安</div>
+              <div class="txt-md fw-black tabular">SIMフリー参考〜</div>
+              <p class="txt-muted" style="margin:0;">クラス感の目安。キャリア実売価・返却は店頭POPで確認。</p>
+            </div>
+            <div class="panel stack-sm" style="padding:10px; border:1.5px solid var(--success);">
+              <div class="fw-extra txt-muted">現在の通信費と比較</div>
+              <div class="txt-md fw-black tabular txt-success">-○,○○○円/月</div>
+              <p class="txt-muted" style="margin:0;">現在月額入力値との初月差額＋1年目年間おトク額。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <div class="txt-xs fw-extra">端末の「価格帯4クラス（SIMフリー参考）」基準</div>
+          <div class="grid-4 txt-xs">
+            <div class="panel" style="padding:10px;">
+              <div class="fw-extra txt-success">エントリー</div>
+              <div class="txt-sm fw-black">〜4.5万円</div>
+              <div class="txt-muted">通話・LINE・SNS中心</div>
+            </div>
+            <div class="panel" style="padding:10px;">
+              <div class="fw-extra txt-primary">ミドル</div>
+              <div class="txt-sm fw-black">5〜10万円</div>
+              <div class="txt-muted">一番売れ筋・普段使い快適</div>
+            </div>
+            <div class="panel" style="padding:10px;">
+              <div class="fw-extra" style="color:var(--chart-4);">ハイエンド(無印)</div>
+              <div class="txt-sm fw-black">11〜15万円</div>
+              <div class="txt-muted">iPhone無印/17e・S無印等</div>
+            </div>
+            <div class="panel" style="padding:10px;">
+              <div class="fw-extra txt-warning">フラッグシップ</div>
+              <div class="txt-sm fw-black">16万円〜</div>
+              <div class="txt-muted">最高級カメラ・ガチ3D機</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Rules -->
+      <section class="slide-card" data-slide-title="6. 割引・キャリア互換">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 06｜自動計算される割引＆キャリア互換</span>
+          <span class="txt-xs fw-bold txt-muted">落とし穴をアプリが自動チェック</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">新人でも間違えない「割引排他・端末互換」ルール</h2>
+          <p class="lead-text">
+            複雑な割引の重複不可や「サブブランドでの端末取り扱い可否」もアプリが自動判定します。意味だけ押さえましょう。
+          </p>
+        </div>
+
+        <div class="grid-2 txt-xs">
+          <div class="panel panel-subtle stack-md">
+            <div class="txt-sm fw-black">1. プラン割引の要注意パターン</div>
+            <div class="panel stack-sm" style="padding:12px;">
+              <div class="fw-extra txt-primary">UQ / Y!mobile データ増量オプション判定</div>
+              <p class="txt-muted" style="margin:0;">
+                既定は「容量不足時のみ自動」。例：20GB希望なら基本容量だけで足りるか、増量(+550円/初回7カ月無料)が必要かを自動判定します（「プラン詳細」で手動切替可）。
+              </p>
+            </div>
+            <div class="panel stack-sm" style="padding:12px;">
+              <div class="fw-extra txt-warning">SB「おうちスマホ割」の家族割排他</div>
+              <p class="txt-muted" style="margin:0;">
+                「おうちスマホ割(-2,860円×1年)」をONにすると、SoftBank「新みんな家族割」は<strong>自動で除外</strong>されます（PayPayゴールド時は2年目以降継続分も計算）。
+              </p>
+            </div>
+            <div class="panel stack-sm" style="padding:12px;">
+              <div class="fw-extra txt-success">番号移行(アップグレード割) & U22特典</div>
+              <p class="txt-muted" style="margin:0;">
+                「UQ➔au移行(-2,640円×12M)」やドコモMAX U22(〜7カ月目割引・ボーナスカップ)も対象条件を満たした時だけ自動適用されます。
+              </p>
+            </div>
+          </div>
+
+          <div class="panel panel-subtle stack-md">
+            <div class="txt-sm fw-black">2. 端末「キャリア対応バッジ」3種の見分け方</div>
+            <div class="panel panel-success stack-sm" style="padding:12px;">
+              <div><span class="badge-rect pill-tint-success">窓口取扱〇</span></div>
+              <p style="margin:0;">
+                選択したキャリア（docomo / au / SoftBank / UQ / Y!mobile）の店舗・公式でそのままセット販売・機種変更できる端末です。
+              </p>
+            </div>
+            <div class="panel panel-primary stack-sm" style="padding:12px;">
+              <div><span class="badge-rect pill-tint-primary">SIMフリー/親回線互換</span></div>
+              <p style="margin:0;">
+                ahamo(ドコモ親) / povo(au・UQ親) / LINEMO(SB親) / 楽天モバイル等のプラン選択時に表示。親キャリア端末やSIMフリー版をそのまま使える印です。
+              </p>
+            </div>
+            <div class="panel panel-warning stack-sm" style="padding:12px;">
+              <div><span class="badge-rect pill-tint-warning">持ち込み前提</span></div>
+              <p style="margin:0;">
+                選んだキャリアでは店頭直販がない機種です。サマリーにも警告帯で「メーカー/SIMフリー版持込案内」と出るため案内ミスを防げます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Cross-OS Benchmark -->
+      <section class="slide-card" data-slide-title="7. 3種ベンチマーク術">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 07｜OS横断ベンチマーク活用法</span>
+          <span class="txt-xs fw-bold txt-muted">ボタン切替で実機スコア例を比較できます</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">iPhoneとAndroidをフェアに比べる「3つの物差し」</h2>
+          <p class="lead-text">
+            AnTuTuはOS間で計測方式が違うため参考値扱い。接客では「<strong>Geekbench 6（動作）</strong>＋<strong>3DMark WLE（ゲーム＆熱安定率）</strong>」が最強の根拠になります。
+          </p>
+        </div>
+
+        <div id="benchTabs" class="row-wrap">
+          <button type="button" data-bench="gb6" class="btn">① Geekbench 6（CPU・普段使い）</button>
+          <button type="button" data-bench="wle" class="btn">② 3DMark WLE＆安定率（3Dゲーム・発熱）</button>
+          <button type="button" data-bench="antutu" class="btn">③ AnTuTu参考（総合トリック見抜き）</button>
+        </div>
+
+        <div id="benchPanel" class="panel panel-subtle stack-md txt-xs"></div>
+
+        <div class="grid-5 txt-xs">
+          <div class="panel" style="padding:8px; text-align:center;">
+            <div class="fw-black txt-warning">性能 SS</div>
+            <div class="txt-muted">WLE 5,500+ / 持続3,200+</div>
+          </div>
+          <div class="panel" style="padding:8px; text-align:center;">
+            <div class="fw-black txt-primary">性能 S</div>
+            <div class="txt-muted">WLE 3,500以上</div>
+          </div>
+          <div class="panel" style="padding:8px; text-align:center;">
+            <div class="fw-black" style="color:var(--chart-2);">性能 A</div>
+            <div class="txt-muted">WLE 2,500+ / GB6 2,400+</div>
+          </div>
+          <div class="panel" style="padding:8px; text-align:center;">
+            <div class="fw-black txt-success">性能 B</div>
+            <div class="txt-muted">普段使い・軽量ゲーム向</div>
+          </div>
+          <div class="panel" style="padding:8px; text-align:center;">
+            <div class="fw-black txt-muted">性能 C</div>
+            <div class="txt-muted">通話・LINE・動画向</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Compare & Guide Tabs -->
+      <section class="slide-card" data-slide-title="8. 比較表・ガイド">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 08｜お客様に納得してもらう視覚ツール</span>
+          <span class="txt-xs fw-bold txt-muted">端末候補を2〜4台に絞ったらこのタブへ！</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">「OS横断比較」と「ベンチ・メーカーガイド」の使いどころ</h2>
+          <p class="lead-text">
+            スペック用語を口頭だけで並べず、チャートや定型トークカードをお客様と一緒に画面で見ながら説明できます。
+          </p>
+        </div>
+
+        <div class="grid-2 txt-xs">
+          <div class="panel panel-subtle stack-md">
+            <div class="row-between">
+              <span class="txt-md fw-black">OS横断比較タブ（最大10機種）</span>
+              <span class="badge-rect pill-tint-primary">商談の決定打</span>
+            </div>
+            <ul class="bullet-list">
+              <li>
+                <strong>ワンタップ比較プリセット5種：</strong>「iOS vs Android 王道比較」「17e / 16 / Alpha 2 / A57 コスパ」「最高峰 Pro / Ultra 対決」「折りたたみ対決」「電池持ち・ミドル対決」を即展開。
+              </li>
+              <li>
+                <strong>6軸レーダーチャート：</strong>CPU性能・ゲーム実力・メインカメラ・望遠カメラ・電池持ち・価格コスパのバランスを直感で比較。
+              </li>
+              <li>
+                <strong>ベンチ棒グラフ切替：</strong>3DMark WLE（ピーク＋連続負荷持続バー）／GB6 Single／GB6 Multi／AnTuTuを切り替え可能。
+              </li>
+              <li>
+                <strong>1位項目の自動ハイライト：</strong>比較中の機種の中で一番優れている項目が金色枠で強調表示されます。
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel panel-subtle stack-md">
+            <div class="row-between">
+              <span class="txt-md fw-black">ベンチ・メーカーガイドタブ</span>
+              <span class="badge-rect pill-tint-success">新人のカンペ</span>
+            </div>
+            <ul class="bullet-list">
+              <li>
+                <strong>店頭よくある質問3ケース：</strong>「iPhoneはAnTuTu低いけど遅い？」「AirとPro Maxのゲーム差は？」「Pixel/arrows安価版で3Dゲーム動く？」の実数値つき解説。
+              </li>
+              <li>
+                <strong>比較チャートへ即ジャンプ：</strong>解説カード下の「この構成を横並び比較チャートで開く」ボタン1つで視覚比較へ移れます。
+              </li>
+              <li>
+                <strong>全11シリーズの長所・注意点：</strong>iPhone / GALAXY / Pixel / Xperia / AQUOS / arrows / OPPO / motorola / nubia / その他(TORQUE等) / シニアスマホを完全収録。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Catalog & Master -->
+      <section class="slide-card" data-slide-title="9. カタログ・マスター">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-primary">SLIDE 09｜機種検索・画像管理・料金マスター更新</span>
+          <span class="txt-xs fw-bold txt-muted">店舗の運用・最新改定への対応</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">「全機種一覧」＆「プランマスター」運用メモ</h2>
+          <p class="lead-text">
+            新機種追加や料金改定があった時も、エンジニアに依頼せず現場の画面だけでデータを最新に保てます。
+          </p>
+        </div>
+
+        <div class="grid-2 txt-xs">
+          <div class="panel stack-md">
+            <div class="txt-md fw-black">全機種一覧 (49) でできること</div>
+            <p class="txt-muted" style="margin:0;">
+              <strong style="color:var(--foreground);">● キーワード・条件検索：</strong>「おサイフ」「microSD」「イヤホン」「Snapdragon」等の語句＋メーカー/価格ティア/キャリア/OSで全49機種から瞬時に検索。
+            </p>
+            <p class="txt-muted" style="margin:0;">
+              <strong style="color:var(--foreground);">● 新規機種の追加：</strong>「＋ 新規機種を登録」から発売前の新製品を手動追加可（Geekbench 6・3DMark欄あり）。
+            </p>
+            <p class="txt-muted" style="margin:0;">
+              <strong style="color:var(--foreground);">● 画像差替＆公式リセット：</strong>全49機種に公式画像を標準同梱済み（モバイルCSP制限下でもCanvas自動描画）。「画像差替」から別色への変更や「公式画像(初期)に戻す」・製品公式ページ出典の確認が可能。
+            </p>
+          </div>
+
+          <div class="panel stack-md">
+            <div class="txt-md fw-black">プランマスター でできること</div>
+            <p class="txt-muted" style="margin:0;">
+              <strong style="color:var(--foreground);">● セルを直接クリック編集：</strong>月額基本料や各種割引・期間限定割を書き換えると、即座に窓口セット見積＆プラン詳細の計算へ反映されます。
+            </p>
+            <p class="txt-muted" style="margin:0;">
+              <strong style="color:var(--foreground);">● Googleスプレッドシート連携：</strong>Web公開設定したシートURLを入力し「同期」を押すと店舗独自の最新キャンペーン料金へ一括更新（貼付CSV取込・CSV出力も搭載）。
+            </p>
+            <p class="txt-muted" style="margin:0;">
+              <strong style="color:var(--foreground);">● データ保存の注意：</strong>編集内容はブラウザ内（localStorage）に保存されます。初期状態に戻す時は「初期データに戻す」をクリックしてください。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Checklist & FAQ -->
+      <section class="slide-card" data-slide-title="10. チェック＆Q&A">
+        <div class="row-between slide-header">
+          <span class="badge pill-tint-success">SLIDE 10｜まとめ・新人チェックリスト＆Q&A</span>
+          <span id="checklistProgress" class="txt-xs fw-extra txt-primary">確認済み 0 / 5</span>
+        </div>
+
+        <div class="stack-sm">
+          <h2 class="h2-slide">今日の接客前「5項目チェック」＆困ったときのQ&A</h2>
+          <p class="lead-text">
+            まずは下のチェックリストをタップしながら、実際にアプリを触って流れを確認してみましょう！
+          </p>
+        </div>
+
+        <div class="grid-2 txt-xs">
+          <div class="panel panel-subtle stack-md">
+            <div class="txt-sm fw-black">新人スタッフ 接客スタート練習（タップしてチェック）</div>
+            <div id="checklistItems" class="stack-sm"></div>
+          </div>
+
+          <div class="panel panel-subtle stack-md">
+            <div class="txt-sm fw-black">新人スタッフ よくある質問（Q&A）</div>
+            <div class="panel stack-sm" style="padding:10px 12px;">
+              <div class="fw-extra">Q. 残価設定（2年返却）や端末予算スライダーが見当たりません</div>
+              <p class="txt-muted" style="margin:0;">
+                残価返却条件はキャリア・時期で複雑なため、アプリでは「買い方の固定選択」と「一括予算フィルター」を省いています。SIMフリー参考価格でクラス感をつかみ、実売価格は各キャリア施策でご案内ください。
+              </p>
+            </div>
+            <div class="panel stack-sm" style="padding:10px 12px;">
+              <div class="fw-extra">Q. 「シニア向け機」が一般ケースで出てこないのはなぜ？</div>
+              <p class="txt-muted" style="margin:0;">
+                通常の診断でシニアスマホが上位を占有しないよう、<strong>「シニア機優先」チェックがONの時だけ上位推薦</strong>される仕様です（60歳以上を選ぶとONボタンが表示されます）。折りたたみ機も同様に「折りたたみ候補」ONで推薦されます。
+              </p>
+            </div>
+            <div class="panel stack-sm" style="padding:10px 12px;">
+              <div class="fw-extra">Q. お客様にLINEやメモで提案を持ち帰ってもらえますか？</div>
+              <p class="txt-muted" style="margin:0;">
+                はい！サマリー右上の「お客様向け提案メモをコピー」または「メモ表示」で、期間別月額・現在比おトク額・機種クラス・GB6/3DMark指標が綺麗に整理されたメモをコピーできます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="no-print row-between txt-xs txt-muted">
+      <span>操作ヒント：キーボードの ← / → キー、またはスマホでの左右スワイプでもページ送りできます</span>
+      <span id="footerCounter" class="fw-bold tabular">1 / 10</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide-card'));
+      const total = slides.length;
+      let currentIndex = 0;
+      let showAllMode = false;
+
+      const progressFill = document.getElementById('progressFill');
+      const slideCounterBadge = document.getElementById('slideCounterBadge');
+      const footerCounter = document.getElementById('footerCounter');
+      const slidePills = document.getElementById('slidePills');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const toggleViewModeBtn = document.getElementById('toggleViewModeBtn');
+      const printBtn = document.getElementById('printBtn');
+      const slideNavControls = document.getElementById('slideNavControls');
+
+      const personas = [
+        {
+          badge: '月額見直し',
+          title: '固定費ダウン・コスパセット',
+          summary: '光なし単身・20〜30GB × コスパ重視ミドル',
+          planSpec: 'データ20GB / 一般 / 光・家族割なし / 5分・10分定額 / 現在月額目安 8,500円 / 単身割考慮',
+          deviceSpec: 'ライト〜中量級ゲーム / 普段綺麗カメラ / 電池・コスパ重視 / 全メーカー対象',
+          talk: '「光回線とのセット割を使わない単身の方で、月20GB前後に抑えつつ機種も高すぎない高コスパ機を提案する定番パターンです。」'
+        },
+        {
+          badge: '一番人気',
+          title: '王道iPhone / Pixel ハイエンドセット',
+          summary: '家族割＋光セット × 3大ブランド快適モデル',
+          planSpec: 'データ30GB / ドコモ光 / ドコモ家族3回線+ / dカードGOLD / 現在11,000円 / 対面サポート希望',
+          deviceSpec: '3Dゲーム快適(WLE 2,500+) / 普段綺麗カメラ / ROM 256GB〜 / iPhone・GALAXY・Pixel限定',
+          talk: '「迷ったらまずコレ！大手キャリアのセット割前提で、人気の王道3ブランドからストレスなく数年使える快適機種を提示します。」'
+        },
+        {
+          badge: '3DMark重視',
+          title: 'ガチゲーマー・無制限 × 最強GPU',
+          summary: '無制限 × 最高GPU＆高冷却フラッグシップ',
+          planSpec: 'データ120GB(無制限) / SB光 / PayPayゴールド / SBおうちスマホ割ON / 対面サポート',
+          deviceSpec: 'ガチ最高設定(WLE 5,000+・120Hz) / 電池・ROM256GB+重視 / 全メーカー（コスパ除外）',
+          talk: '「原神やFPSを最高画質で長く遊びたい方向け。ピーク値だけでなく熱垂れしにくい高冷却モデルを自動ピックアップします。」'
+        },
+        {
+          badge: '学割・親子',
+          title: '中高生スマホデビュー × 安心セット',
+          summary: 'U18学割・LINE重視 × 軽量・高耐久モデル',
+          planSpec: 'データ20GB / 16〜18歳(U18) / au光・auでんき・家族3回線+ / LINEギガゼロ重視',
+          deviceSpec: 'ライトゲーム / 電池・軽量(180g以下)・コスパ重視 / シニア機以外の全メーカー',
+          talk: '「お子様の初スマホ・乗り換えに。U18学割の適用と、持ちやすくて落としにくい軽量・高耐久な人気モデルを提案できます。」'
+        },
+        {
+          badge: 'シニア安心',
+          title: 'シニア・初めてスマホ × 対面サポート',
+          summary: '65歳以上・5GB＋短時間通話 × 物理ボタン機',
+          planSpec: 'データ5GB / 65歳以上 / 5分・10分定額 / ショップ対面対応必須 / 現在5,500円',
+          deviceSpec: 'ゲームなし / 日常メモカメラ / 電池・軽量・コスパ・シニア機優先ON',
+          talk: '「文字の見やすさ・物理ボタン・迷惑電話自動対策・お店でのサポートを最優先。シニア専用機と安心系ミドル機を比較提示します。」'
+        },
+        {
+          badge: 'ライブ望遠',
+          title: '推し活・ライブ撮影（光学望遠）セット',
+          summary: 'ギガ無制限 × 専用3〜5倍光学望遠Pro/Ultra',
+          planSpec: 'データ100GB / UQ➔au移行(-2,640円×12M) / au光・でんき・家族 / 海外ローミングあり',
+          deviceSpec: '3D快適 / 専用光学望遠重視 / 電池・ROM 256GB〜 / Pro/Ultra上位シリーズ群',
+          talk: '「遠くのステージを劣化なく撮れる『専用光学望遠レンズ(3〜5倍+)』搭載モデルだけを高スコアで厳選表示します。」'
+        }
+      ];
+
+      let activePersonaIdx = 0;
+      const personaGrid = document.getElementById('personaGrid');
+      const personaDetailBox = document.getElementById('personaDetailBox');
+
+      function renderPersonas() {
+        personaGrid.innerHTML = personas
+          .map((p, idx) => {
+            const active = idx === activePersonaIdx;
+            return `
+              <button type="button" data-persona-idx="${idx}" class="persona-btn ${active ? 'active' : ''}">
+                <div>
+                  <span class="badge-rect ${active ? 'bg-primary-solid' : 'pill-tint-primary'}">${p.badge}</span>
+                  <div class="txt-sm fw-extra" style="margin-top:6px;">${p.title}</div>
+                </div>
+                <div class="txt-xs txt-muted">${p.summary}</div>
+              </button>
+            `;
+          })
+          .join('');
+
+        const cur = personas[activePersonaIdx];
+        personaDetailBox.innerHTML = `
+          <div class="row-between">
+            <span class="txt-sm fw-black txt-primary">選択中「${cur.title}」で自動セットされる内容</span>
+            <span class="badge-rect pill-tint-success">左欄の全条件を一括入力</span>
+          </div>
+          <div class="grid-2">
+            <div class="panel" style="padding:10px;">
+              <div class="fw-extra">通信プラン側条件</div>
+              <div class="txt-muted" style="margin-top:4px;">${cur.planSpec}</div>
+            </div>
+            <div class="panel" style="padding:10px;">
+              <div class="fw-extra">端末診断側条件</div>
+              <div class="txt-muted" style="margin-top:4px;">${cur.deviceSpec}</div>
+            </div>
+          </div>
+          <div class="fw-bold">接客トーク例：${cur.talk}</div>
+        `;
+
+        personaGrid.querySelectorAll('button[data-persona-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activePersonaIdx = Number(btn.getAttribute('data-persona-idx'));
+            renderPersonas();
+          });
+        });
+      }
+
+      const benchData = {
+        gb6: {
+          title: 'Geekbench 6 (Single / Multi) — iOS・Android 完全共通CPU尺度',
+          desc: 'アプリの起動速度やスクロールのサクサク感（Single）と、AI処理・動画書き出し（Multi）をOS問わず同一スコアで測れます。',
+          tip: '「iPhoneはAnTuTuが低めに出ますが、日常のキビキビ感を表すGeekbench 6シングルではiPhone 17e (3,595点) と Galaxy S26 (3,605点) がほぼ互角で爆速です！」',
+          bars: [
+            { name: 'Galaxy S26 (Android)', val: 3605, max: 4000, note: '3,605点｜爆速フラッグシップ', color: 'var(--chart-1)' },
+            { name: 'iPhone 17e (iOS / A19)', val: 3595, max: 4000, note: '3,595点｜廉価帯でもS26同等！', color: 'var(--chart-2)' },
+            { name: 'iPhone 16 (iOS / 1世代前)', val: 3300, max: 4000, note: '3,300点｜十分高速', color: 'var(--chart-3)' },
+            { name: 'Pixel 11 (Android / G6)', val: 2740, max: 4000, note: '2,740点｜日常・AI快適', color: 'var(--chart-4)' },
+            { name: 'AQUOS sense10 (ミドル)', val: 1180, max: 4000, note: '1,180点｜SNS・普段使い向き', color: 'var(--chart-5)' }
+          ]
+        },
+        wle: {
+          title: '3DMark Wild Life Extreme (WLE) & 安定率% — OS共通3Dゲーム＆発熱指標',
+          desc: '重い3Dゲーム（原神・FPS等）の瞬発力（Peak）と、20分遊んだあとの熱垂れしにくさ（安定率%）を同時に確認します。',
+          tip: '「極薄のiPhone Airはピーク5,105点でも熱制限で安定61%まで下がります。長時間ゲームならiPhone 17 (安定76%) や Pro Max (安定79%) が安心です。」',
+          bars: [
+            { name: 'iPhone 18 Pro Max', val: 7942, max: 8200, note: 'WLE 7,942｜安定率 79% (持続約6,274)', color: 'var(--chart-1)' },
+            { name: 'iPhone 17 (無印)', val: 5150, max: 8200, note: 'WLE 5,150｜安定率 76% (持続約3,914)', color: 'var(--chart-2)' },
+            { name: 'iPhone Air (5.64mm極薄)', val: 5105, max: 8200, note: 'WLE 5,105｜安定率 61% (薄型で熱垂れ注意)', color: 'var(--warning)' },
+            { name: 'arrows Alpha 2 (8万円台)', val: 3079, max: 8200, note: 'WLE 3,079｜安定率 85% (高コスパ高維持)', color: 'var(--success)' },
+            { name: 'AQUOS sense10 (ミドル)', val: 1090, max: 8200, note: 'WLE 1,090｜安定率 99.7% (ほぼ発熱しない)', color: 'var(--chart-5)' }
+          ]
+        },
+        antutu: {
+          title: 'AnTuTu (総合 / GPU単体) — 「見かけの総合点トリック」を見抜く！',
+          desc: '同じAndroidでも「CPUとメモリ点が高くGPUだけ低い」機種があります。AnTuTu総合だけで勧めると3Dゲームでミスマッチが起きます。',
+          tip: '「arrows We3はAnTuTu総合約75万点ありますが3DMark WLEは360点のため2Dゲーム向け。Pixel 11も総合199万でもGPUは中〜上位帯なので、重たい3Dガチ勢にはWLE欄を見てご案内しましょう。」',
+          bars: [
+            { name: 'Galaxy S26 Ultra', val: 372, max: 400, note: '総合372万 / WLE 7,450｜最強GPU', color: 'var(--chart-1)' },
+            { name: 'Pixel 11 (AI特化SoC)', val: 199, max: 400, note: '総合199万 / WLE 3,310｜S26比でGPUは半分帯', color: 'var(--chart-4)' },
+            { name: 'arrows Alpha 2', val: 142, max: 400, note: '総合142万 / WLE 3,079｜価格比でGPU健闘', color: 'var(--success)' },
+            { name: 'arrows We3 (エントリー)', val: 75, max: 400, note: '総合75万 / WLE 360｜※重い3D不向き', color: 'var(--error)' }
+          ]
+        }
+      };
+
+      let activeBench = 'gb6';
+      const benchTabs = document.getElementById('benchTabs');
+      const benchPanel = document.getElementById('benchPanel');
+
+      function renderBench() {
+        benchTabs.querySelectorAll('button[data-bench]').forEach((btn) => {
+          const id = btn.getAttribute('data-bench');
+          btn.className = id === activeBench ? 'btn btn-primary' : 'btn';
+        });
+
+        const item = benchData[activeBench];
+        benchPanel.innerHTML = `
+          <div class="stack-sm" style="gap:4px;">
+            <div class="txt-sm fw-black">${item.title}</div>
+            <p class="txt-muted" style="margin:0;">${item.desc}</p>
+          </div>
+          <div class="stack-md">
+            ${item.bars
+              .map((b) => {
+                const pct = Math.max(6, Math.round((b.val / b.max) * 100));
+                return `
+                  <div class="stack-sm" style="gap:4px;">
+                    <div class="row-between">
+                      <span class="fw-bold">${b.name}</span>
+                      <span class="fw-bold tabular">${b.note}</span>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" style="width:${pct}%; background-color:${b.color};"></div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+          <div class="panel panel-success fw-bold txt-success" style="padding:10px 12px;">
+            接客トーク例：${item.tip}
+          </div>
+        `;
+      }
+
+      benchTabs.querySelectorAll('button[data-bench]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBench = btn.getAttribute('data-bench');
+          renderBench();
+        });
+      });
+
+      const checklistLabels = [
+        '「窓口セット見積」のワンタップ想定ケースを1つ押してみる',
+        '右欄のプランと端末（「選択プランキャリア優先」含む）を切り替えてみる',
+        'サマリーの「①1〜7カ月目 / ②8〜12カ月目 / ③2年目以降」と「④機種価格帯目安」を読む',
+        '「お客様向け提案メモをコピー」または「メモ表示」で文面を確認する',
+        '「OS横断比較」と「ベンチ・メーカーガイド」で気になる2機種の差を見てみる'
+      ];
+      const checkedState = checklistLabels.map(() => false);
+      const checklistItemsEl = document.getElementById('checklistItems');
+      const checklistProgressEl = document.getElementById('checklistProgress');
+
+      function renderChecklist() {
+        const doneCount = checkedState.filter(Boolean).length;
+        checklistProgressEl.textContent = `確認済み ${doneCount} / ${checklistLabels.length}${doneCount === checklistLabels.length ? '（準備OK！）' : ''}`;
+        checklistItemsEl.innerHTML = checklistLabels
+          .map((label, idx) => {
+            const done = checkedState[idx];
+            return `
+              <button type="button" data-chk-idx="${idx}" class="check-btn ${done ? 'done' : ''}">
+                <span class="check-box">${done ? '✓' : idx + 1}</span>
+                <span class="${done ? 'line-done' : 'fw-bold'}">${label}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        checklistItemsEl.querySelectorAll('button[data-chk-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-chk-idx'));
+            checkedState[i] = !checkedState[i];
+            renderChecklist();
+          });
+        });
+      }
+
+      function updateView() {
+        slides.forEach((el, idx) => {
+          el.style.display = showAllMode || idx === currentIndex ? 'flex' : 'none';
+        });
+
+        const pct = Math.round(((currentIndex + 1) / total) * 100);
+        progressFill.style.width = `${pct}%`;
+        slideCounterBadge.textContent = showAllMode ? `全${total}枚一覧` : `${currentIndex + 1} / ${total}`;
+        footerCounter.textContent = showAllMode ? `全${total}枚表示中` : `${currentIndex + 1} / ${total}`;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === total - 1;
+
+        toggleViewModeBtn.textContent = showAllMode ? '1枚ずつスライド表示へ戻る' : '全スライド一覧・印刷表示';
+        slideNavControls.style.display = showAllMode ? 'none' : 'flex';
+        slideNavControls.style.flexDirection = 'column';
+        slideNavControls.style.gap = '10px';
+
+        slidePills.innerHTML = slides
+          .map((s, idx) => {
+            const title = s.getAttribute('data-slide-title') || String(idx + 1);
+            return `<button type="button" data-jump-idx="${idx}" class="jump-pill ${idx === currentIndex ? 'active' : ''}">${title}</button>`;
+          })
+          .join('');
+
+        slidePills.querySelectorAll('button[data-jump-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentIndex = Number(btn.getAttribute('data-jump-idx'));
+            updateView();
+          });
+        });
+
+        const activePill = slidePills.querySelector('.jump-pill.active');
+        if (activePill && typeof activePill.scrollIntoView === 'function') {
+          activePill.scrollIntoView({ inline: 'center', block: 'nearest' });
+        }
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateView();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < total - 1) {
+          currentIndex++;
+          updateView();
+        }
+      });
+
+      const startDeckBtn = document.getElementById('startDeckBtn');
+      if (startDeckBtn) {
+        startDeckBtn.addEventListener('click', () => {
+          currentIndex = 1;
+          updateView();
+        });
+      }
+
+      toggleViewModeBtn.addEventListener('click', () => {
+        showAllMode = !showAllMode;
+        updateView();
+      });
+
+      printBtn.addEventListener('click', () => {
+        const prevMode = showAllMode;
+        showAllMode = true;
+        updateView();
+        setTimeout(() => {
+          window.print();
+          showAllMode = prevMode;
+          updateView();
+        }, 80);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (showAllMode) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          if (currentIndex < total - 1) {
+            currentIndex++;
+            updateView();
+          }
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          if (currentIndex > 0) {
+            currentIndex--;
+            updateView();
+          }
+        }
+      });
+
+      let touchStartX = null;
+      let touchStartY = null;
+      document.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      document.addEventListener(
+        'touchend',
+        (e) => {
+          if (showAllMode || touchStartX === null || touchStartY === null) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          touchStartX = null;
+          touchStartY = null;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && currentIndex < total - 1) {
+              currentIndex++;
+              updateView();
+            } else if (dx > 0 && currentIndex > 0) {
+              currentIndex--;
+              updateView();
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      renderPersonas();
+      renderBench();
+      renderChecklist();
+      updateView();
+    })();
+  </script>
+</body>
+</html>
