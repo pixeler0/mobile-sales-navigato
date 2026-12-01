@@ -171,9 +171,9 @@ export const MAKER_GUIDE_INFO = [
     os: 'Android',
     badge: 'Pro IGZO省電力・高安定性',
     color: 'sky',
-    summary: '省電力と滑らかさを両立する「Pro IGZO OLED」ディスプレイと国内ユーザーのツボを押さえた安心設計。sense10は3DMark負荷維持率99.7%の発熱しにくさとMIL耐久が魅力。',
-    pros: ['アイドリングストップ機能付きPro IGZO画面で電池持ちが非常に良い', 'sense10（166g）など軽量・99%近い熱安定率・MIL規格耐衝撃・泡ハンドソープ洗い対応', 'マスク対応顔認証＋指紋認証、microSD対応（R9 pro除く）など実用性抜群'],
-    cons: ['R9 proやsense10は同価格帯の他社機比でGPU性能（3DMark WLE）が控えめなため、重い3Dゲーム最高設定には不向き'],
+    summary: '省電力と滑らかさを両立する「Pro IGZO OLED」ディスプレイと国内ユーザーのツボを押さえた安心設計。sense11は157g・7.6mmの薄型軽量ボディと3DMark負荷維持率99%の発熱しにくさ、6年セキュリティ更新が魅力。',
+    pros: ['アイドリングストップ機能付きPro IGZO画面（sense11はピーク3000nit）で電池持ちが非常に良い', 'sense11（157g・7.6mm）など軽量・99%近い熱安定率・IP69＆MIL規格耐衝撃・泡ハンドソープ洗い対応', 'マスク対応顔認証＋指紋認証、microSD最大2TB対応（R9 pro除く）など実用性抜群'],
+    cons: ['R9 proやsense11は同価格帯の他社機比でGPU性能（3DMark WLE）が控えめなため、重い3Dゲーム最高設定には不向き'],
     recommendFor: '電池持ちと軽さ・丈夫さを重視する人、ライカ監修の自然なカメラ画質を楽しみたい人'
   },
   {
@@ -279,7 +279,7 @@ export const BENCHMARK_EXPLAINER = [
     metric: '3DMark Wild Life Extreme (WLE) & 安定率%',
     scope: 'iOS・Android 完全共通GPU尺度',
     meaning: '重い3Dゲームの描画実力（Peakスコア）と、20分連続負荷時の熱垂れ耐性（Stability %＝維持率）',
-    salesTip: '「原神やFPSを長く遊ぶなら、3DMarkのピークだけでなく安定率も重要。超薄型のiPhone Air(安定61%)や縦折り機は熱制限が早く、AQUOS sense10(99%)やPro Max(79%)は熱に強いです」と具体的に伝えられます。',
+    salesTip: '「原神やFPSを長く遊ぶなら、3DMarkのピークだけでなく安定率も重要。超薄型のiPhone Air(安定61%)や縦折り機は熱制限が早く、AQUOS sense11(99%)やPro Max(79%)は熱に強いです」と具体的に伝えられます。',
     thresholds: 'WLE: 5,000+ ガチ3D最上位 / 2,500〜4,999 3D快適 / 900〜2,499 中画質・軽量 / 〜899 2D中心'
   },
   {

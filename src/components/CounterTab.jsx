@@ -126,10 +126,14 @@ export function CounterTab({
     proposalSummary && planState.currentBill > 0
       ? planState.currentBill - proposalSummary.planMonth1to7
       : null;
+  const is3MonthPlan = Boolean(includeLimitedDiscount && selectedPlan?.is3MonthLimited);
+  const firstPeriodMonths = is3MonthPlan ? 3 : 7;
+  const secondPeriodMonths = 12 - firstPeriodMonths;
   const year1TotalDiff =
     proposalSummary && planState.currentBill > 0
       ? planState.currentBill * 12 -
-        (proposalSummary.planMonth1to7 * 7 + proposalSummary.planMonth8to12 * 5)
+        (proposalSummary.planMonth1to7 * firstPeriodMonths +
+          proposalSummary.planMonth8to12 * secondPeriodMonths)
       : null;
 
   const topPlansForStrip = evaluatedPlans.slice(0, 6);
@@ -321,7 +325,9 @@ export function CounterTab({
           {/* 通信料金タイムライン + 機種価格帯目安 + 現在比 */}
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
             <div className="bg-indigo-50/70 rounded-xl p-3 border border-indigo-200">
-              <div className="text-[11px] font-extrabold text-indigo-800">① 通信料 1〜7カ月目</div>
+              <div className="text-[11px] font-extrabold text-indigo-800">
+                {is3MonthPlan ? '① 通信料 1〜3カ月目' : '① 通信料 1〜7カ月目'}
+              </div>
               <div className="text-xl sm:text-2xl font-black text-indigo-950 tabular-nums mt-0.5">
                 {proposalSummary.planMonth1to7.toLocaleString()}
                 <span className="text-xs font-bold ml-0.5">円/月</span>
@@ -329,6 +335,8 @@ export function CounterTab({
               <div className="text-[10px] text-slate-600 tabular-nums mt-1">
                 {selectedPlan.perkValue > 0
                   ? `ポイント等実質 ${proposalSummary.planMonth1to7Effective.toLocaleString()}円`
+                  : is3MonthPlan
+                  ? '最大3カ月間割引適用'
                   : includeLimitedDiscount
                   ? '期間限定・増量OP無料反映'
                   : '通常割引ベース'}
@@ -336,7 +344,9 @@ export function CounterTab({
             </div>
 
             <div className="bg-white rounded-xl p-3 border border-slate-200">
-              <div className="text-[11px] font-extrabold text-amber-700">② 通信料 8〜12カ月目</div>
+              <div className="text-[11px] font-extrabold text-amber-700">
+                {is3MonthPlan ? '② 通信料 4〜12カ月目' : '② 通信料 8〜12カ月目'}
+              </div>
               <div className="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">
                 {proposalSummary.planMonth8to12.toLocaleString()}
                 <span className="text-xs font-bold ml-0.5">円/月</span>
@@ -344,6 +354,8 @@ export function CounterTab({
               <div className="text-[10px] text-slate-500 tabular-nums mt-1">
                 {includeLimitedDiscount && selectedPlan.zouryoApplied
                   ? `増量OP +${selectedPlan.zouryoFee}円加算後`
+                  : is3MonthPlan || (includeLimitedDiscount && selectedPlan.is7MonthLimited)
+                  ? '期間限定割終了・通常料金'
                   : '1年割継続 / 通常ベース'}
               </div>
             </div>

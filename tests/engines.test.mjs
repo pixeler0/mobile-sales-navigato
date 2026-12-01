@@ -74,14 +74,27 @@ test('Official phone assets: all 49 devices have valid bundled PNG assets, offic
   assert.equal(typeof inflateZlibPure, 'function');
 });
 
-test('Data integrity: 38 plans and 49 devices with fixed OPPO Find X9 maker', () => {
-  assert.equal(INITIAL_SPREADSHEET_ROWS.length, 38);
+test('Data integrity: 44 plans and 49 devices with fixed OPPO Find X9 maker', () => {
+  assert.equal(INITIAL_SPREADSHEET_ROWS.length, 44);
   assert.equal(INITIAL_DEVICES.length, 49);
 
   const findX9 = INITIAL_DEVICES.find((d) => d.id === 'find_x9');
   assert.ok(findX9, 'find_x9 exists');
   assert.equal(findX9.maker, 'OPPO');
   assert.equal(findX9.brand, 'OPPO');
+
+  const sense11 = INITIAL_DEVICES.find((d) => d.id === 'aquos_sense11');
+  assert.ok(sense11, 'aquos_sense11 exists');
+  assert.equal(INITIAL_DEVICES.find((d) => d.id === 'aquos_sense10'), undefined, 'aquos_sense10 removed');
+  assert.equal(sense11.weight, 157);
+  assert.equal(sense11.price, 94600);
+
+  const simple8 = INITIAL_DEVICES.find((d) => d.id === 'simple_sumaho_8');
+  assert.ok(simple8, 'simple_sumaho_8 exists');
+  assert.equal(INITIAL_DEVICES.find((d) => d.id === 'simple_sumaho_7'), undefined, 'simple_sumaho_7 removed');
+  assert.equal(simple8.weight, 183);
+  assert.equal(simple8.price, 69840);
+  assert.equal(simple8.isSenior, true);
 
   for (const dev of INITIAL_DEVICES) {
     assert.ok(dev.geekbenchSingle > 0, `${dev.id} has geekbenchSingle`);
@@ -91,6 +104,348 @@ test('Data integrity: 38 plans and 49 devices with fixed OPPO Find X9 maker', ()
     assert.ok(dev.threeDMarkSustained > 0, `${dev.id} has threeDMarkSustained`);
     assert.ok(dev.os === 'iOS' || dev.os === 'Android', `${dev.id} has OS`);
   }
+});
+
+test('Docomo 2026-12 plan revision: mini2, renewed ahamo 3-tier & Poikatsu, MAX 60+ discount, Poikatsu 20', () => {
+  const baseDocomoInput = {
+    dataGB: 6,
+    ageGroup: 'adult',
+    broadband: 'docomo',
+    denki: 'docomo',
+    docomoYears: '20plus',
+    familyCarrier: 'docomo',
+    familyCount: 3,
+    card: 'dcard_gold',
+    callType: 'none',
+    allowAppCall: false,
+    monthlySpend: 50000,
+    currentBill: 6000,
+    zouryoMode: 'auto',
+    upgradeFrom: 'none',
+    sbOuchiSumahoWari: false,
+    needs: {}
+  };
+
+  // 1. ドコモ mini2（〜6GB / 6〜12GB）: フル割引で 858円 / 2,178円、みんなドコモ割は2回線以上一律-550円、dカード通常-220円/GOLD-550円
+  const mini2_6 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, baseDocomoInput)
+    .find((p) => p.id === 'docomo_mini2_6gb');
+  assert.ok(mini2_6, 'docomo_mini2_6gb evaluated at 6GB');
+  assert.equal(mini2_6.basePrice, 3278);
+  assert.equal(mini2_6.monthlyPayment, 858, 'mini2 ~6GB full discount = 858');
+
+  const mini2_6_normalCard_2fam = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    familyCount: 2,
+    card: 'dcard'
+  }).find((p) => p.id === 'docomo_mini2_6gb');
+  assert.equal(mini2_6_normalCard_2fam.monthlyPayment, 1188, 'mini2 ~6GB normal dcard + 2 lines = 3278 - 1210 - 550 - 220 - 110 = 1188');
+
+  const mini2_12 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 12
+  }).find((p) => p.id === 'docomo_mini2_12gb');
+  assert.ok(mini2_12, 'docomo_mini2_12gb evaluated at 12GB');
+  assert.equal(mini2_12.monthlyPayment, 2178, 'mini2 6-12GB full discount = 2178');
+
+  // ドコモ mini2 60歳以上 かけ放題割（1,980円 -> 990円）
+  const mini2_seniorCall = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    ageGroup: 'senior60',
+    callType: 'unlimited'
+  }).find((p) => p.id === 'docomo_mini2_6gb');
+  assert.equal(mini2_seniorCall.callFee, 990, 'mini2 60+ unlimited call option = 990');
+  assert.equal(mini2_seniorCall.monthlyPayment, 1848, 'mini2 ~6GB full discount + 60+ unlimited call = 1848');
+
+  // 2. ahamo 3段階制（〜40GB: 3,135円 / 40〜60GB: 4,125円 / 60〜120GB: 5,115円）＆ ahamo ポイ活（7,315円）
+  const ahamo40 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 40,
+    broadband: 'none',
+    denki: 'none',
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'none'
+  }).find((p) => p.id === 'ahamo_40gb');
+  assert.ok(ahamo40, 'ahamo_40gb evaluated at 40GB');
+  assert.equal(ahamo40.monthlyPayment, 3135);
+  assert.equal(ahamo40.isSingleFriendly, true);
+
+  const ahamo60 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 50,
+    broadband: 'none',
+    denki: 'none',
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'none'
+  }).find((p) => p.id === 'ahamo_60gb');
+  assert.ok(ahamo60, 'ahamo_60gb evaluated at 50GB');
+  assert.equal(ahamo60.monthlyPayment, 4125);
+
+  const ahamo120 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 100,
+    broadband: 'none',
+    denki: 'none',
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'none'
+  }).find((p) => p.id === 'ahamo_120gb');
+  assert.ok(ahamo120, 'ahamo_120gb evaluated at 100GB');
+  assert.equal(ahamo120.monthlyPayment, 5115);
+
+  const ahamoPoikatsu = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 100,
+    broadband: 'none',
+    denki: 'none',
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'dcard_gold',
+    monthlySpend: 40000
+  }).find((p) => p.id === 'ahamo_poikatsu');
+  assert.ok(ahamoPoikatsu, 'ahamo_poikatsu evaluated at 100GB');
+  assert.equal(ahamoPoikatsu.monthlyPayment, 7315);
+  assert.equal(ahamoPoikatsu.perkValue, 4000, 'ahamo poikatsu max 4000pt cap');
+
+  // 3. ドコモ MAX 60歳以上割（最大3カ月間 +27GB・でんき/長期割除外・4カ月目以降は通常料金へ移行）
+  const maxO60_28 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 20,
+    ageGroup: 'senior60'
+  }).find((p) => p.id === 'docomo_max_o60_28gb');
+  assert.ok(maxO60_28, 'docomo_max_o60_28gb evaluated at 20GB for senior60');
+  assert.equal(maxO60_28.is3MonthLimited, true);
+  assert.equal(maxO60_28.firstYearPayment, 858, '1-3 months: 5698 - (1210+1210+550) - 1870 = 858');
+  assert.equal(maxO60_28.months8To12Payment, 5148, '4+ months at 20GB: reverts to unlimited 8448 - 3300 = 5148');
+  assert.equal(maxO60_28.monthlyPayment, 5148);
+
+  const maxO60_30 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 30,
+    ageGroup: 'senior60'
+  }).find((p) => p.id === 'docomo_max_o60_30gb');
+  assert.ok(maxO60_30, 'docomo_max_o60_30gb evaluated at 30GB for senior60');
+  assert.equal(maxO60_30.firstYearPayment, 858, '1-3 months: 6798 - (1210+1210+550) - 2970 = 858');
+  assert.equal(maxO60_30.months8To12Payment, 5148);
+
+  const maxO60_unlim = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 100,
+    ageGroup: 'senior60'
+  }).find((p) => p.id === 'docomo_max_unlim');
+  assert.ok(maxO60_unlim, 'docomo_max_unlim evaluated at 100GB for senior60');
+  assert.equal(maxO60_unlim.is3MonthLimited, true);
+  assert.equal(maxO60_unlim.firstYearPayment, 4928, '1-3 months unlimited: 8448 - (1210+1210+550) - 550 = 4928');
+  assert.equal(maxO60_unlim.months8To12Payment, 5148, '4+ months unlimited: 8448 - 3300 = 5148');
+
+  // 4. ドコモ ポイ活 20（〜20GB: 7,898円 -> フル割引4,818円、長期利用割は対象外）
+  const poikatsu20 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseDocomoInput,
+    dataGB: 20,
+    monthlySpend: 50000
+  }).find((p) => p.id === 'docomo_poikatsu_20_20gb');
+  assert.ok(poikatsu20, 'docomo_poikatsu_20_20gb evaluated at 20GB');
+  assert.equal(poikatsu20.monthlyPayment, 4818, 'poikatsu20 ~20GB full discount (no long-term) = 4818');
+  assert.equal(poikatsu20.perkValue, 2500, 'poikatsu20 max 2500pt cap');
+});
+
+test('UQ & Y!mobile 2026-2027 Oyako Wari & PayPay Card Gold/Normal bonuses', () => {
+  const baseInput = {
+    dataGB: 20,
+    ageGroup: 'u18',
+    broadband: 'none',
+    denki: 'none',
+    docomoYears: 'none',
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'none',
+    callType: 'none',
+    allowAppCall: false,
+    monthlySpend: 20000,
+    currentBill: 5000,
+    zouryoMode: 'auto',
+    upgradeFrom: 'none',
+    sbOuchiSumahoWari: false,
+    needs: {}
+  };
+
+  // 1. UQ トクトクプラン2（〜30GB）: U18 自宅セット割 + au PAYカード -> 1年目 1,628円 / 2年目 2,728円
+  const uqTokuHome = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    broadband: 'au',
+    card: 'aupay'
+  }).find((p) => p.id === 'uq_tokutoku2_30gb');
+  assert.ok(uqTokuHome, 'uq_tokutoku2_30gb evaluated');
+  assert.equal(uqTokuHome.firstYearPayment, 1628, 'UQ Tokutoku2 U18 + home + card = 1,628');
+  assert.equal(uqTokuHome.monthlyPayment, 2728, 'UQ Tokutoku2 2nd year + home + card = 2,728');
+
+  // UQ トクトクプラン2（〜30GB）: U18 家族セット割 + au PAYカード -> 1年目 2,178円 / 2年目 3,278円
+  const uqTokuFam = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    familyCarrier: 'au',
+    familyCount: 2,
+    card: 'aupay'
+  }).find((p) => p.id === 'uq_tokutoku2_30gb');
+  assert.equal(uqTokuFam.firstYearPayment, 2178, 'UQ Tokutoku2 U18 + family + card = 2,178');
+  assert.equal(uqTokuFam.monthlyPayment, 3278, 'UQ Tokutoku2 2nd year + family + card = 3,278');
+
+  // 2. UQ コミコミプランバリュー: U18 親子応援割(-1,100) + コミコミおトク割(-660) = 2,068円（カードなし2年目 3,828円 / Gold 2年目 3,168円）
+  const uqKomiNoCard = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, baseInput)
+    .find((p) => p.id === 'uq_komikomi_value');
+  assert.ok(uqKomiNoCard, 'uq_komikomi_value evaluated');
+  assert.equal(uqKomiNoCard.firstYearPayment, 2068, 'UQ Komikomi U18 no card 1st year = 2,068');
+  assert.equal(uqKomiNoCard.monthlyPayment, 3828, 'UQ Komikomi U18 no card 2nd year = 3,828');
+
+  const uqKomiGold = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    card: 'aupay_gold'
+  }).find((p) => p.id === 'uq_komikomi_value');
+  assert.equal(uqKomiGold.firstYearPayment, 2068, 'UQ Komikomi U18 au PAY Gold 1st year = 2,068 (no double -660)');
+  assert.equal(uqKomiGold.monthlyPayment, 3168, 'UQ Komikomi U18 au PAY Gold 2nd year = 3,168');
+
+  // 3. Y!mobile シンプル3 M: U18 + SB光 + PayPayゴールド = 858円 / 1,958円; 通常PayPayカード = 1,078円 / 2,398円
+  const ymMGold = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    broadband: 'softbank',
+    card: 'paypay_gold'
+  }).find((p) => p.id === 'ymobile_simple3_m');
+  assert.ok(ymMGold, 'ymobile_simple3_m evaluated');
+  assert.equal(ymMGold.firstYearPayment, 858, 'Y!mobile M U18 + SB BB + PayPay Gold 1st year = 858');
+  assert.equal(ymMGold.monthlyPayment, 1958, 'Y!mobile M U18 + SB BB + PayPay Gold 2nd year = 1,958');
+
+  const ymMNormal = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    broadband: 'softbank',
+    card: 'paypay'
+  }).find((p) => p.id === 'ymobile_simple3_m');
+  assert.equal(ymMNormal.firstYearPayment, 1078, 'Y!mobile M U18 + SB BB + PayPay Normal 1st year = 1,078');
+  assert.equal(ymMNormal.monthlyPayment, 2398, 'Y!mobile M U18 + SB BB + PayPay Normal 2nd year = 2,398');
+
+  // U18が5GB選択時もシンプル3 M（30GB）が提案候補に含まれる
+  const ymAt5GB = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    dataGB: 5,
+    broadband: 'softbank',
+    card: 'paypay'
+  });
+  const ymMAt5 = ymAt5GB.find((p) => p.id === 'ymobile_simple3_m');
+  const ymSAt5 = ymAt5GB.find((p) => p.id === 'ymobile_simple3_s');
+  assert.ok(ymMAt5, 'ymobile_simple3_m included for U18 at 5GB');
+  assert.ok(ymSAt5, 'ymobile_simple3_s included for U18 at 5GB');
+  assert.equal(ymSAt5.firstYearPayment, 1078, 'Y!mobile S U18 + SB BB + PayPay Normal 1st year = 1,078 (card bonus -220 only)');
+  assert.equal(ymSAt5.monthlyPayment, 1298, 'Y!mobile S U18 + SB BB + PayPay Normal 2nd year = 1,298');
+
+  // 4. Y!mobile シンプル3 L: U18 + SB光 + PayPayゴールド = 1,958円 / 3,058円
+  const ymLGold = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    dataGB: 35,
+    broadband: 'softbank',
+    card: 'paypay_gold'
+  }).find((p) => p.id === 'ymobile_simple3_l');
+  assert.ok(ymLGold, 'ymobile_simple3_l evaluated at 35GB');
+  assert.equal(ymLGold.firstYearPayment, 1958, 'Y!mobile L U18 + SB BB + PayPay Gold 1st year = 1,958');
+  assert.equal(ymLGold.monthlyPayment, 3058, 'Y!mobile L U18 + SB BB + PayPay Gold 2nd year = 3,058');
+
+  // 5. 大人（割引なし）のシンプル3 Mは超！おトク割のみ適用（3,278円 / 4,378円）、U18（割引なし）も重複不可で 3,278円
+  const ymMAdultNoDisc = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    ageGroup: 'adult'
+  }).find((p) => p.id === 'ymobile_simple3_m');
+  assert.equal(ymMAdultNoDisc.firstYearPayment, 3278, 'Y!mobile M adult no set discount = 3,278 (超！おトク割)');
+  assert.equal(ymMAdultNoDisc.monthlyPayment, 4378);
+
+  const ymMU18NoDisc = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, baseInput)
+    .find((p) => p.id === 'ymobile_simple3_m');
+  assert.equal(ymMU18NoDisc.firstYearPayment, 3278, 'Y!mobile M U18 no set discount = 3,278 (Oyako Wari exclusive with 超！おトク割)');
+  assert.equal(ymMU18NoDisc.monthlyPayment, 4378);
+});
+
+test('SoftBank Smartphone Debut Plan 2 (2026-11-18): 2-stage 3GB/30GB, family/PayPay discounts, Debut Set Wari & 60+ call', () => {
+  assert.equal(INITIAL_SPREADSHEET_ROWS.find((r) => r.id === 'sb_debut_light_4gb'), undefined, 'old light 4GB removed');
+  assert.equal(INITIAL_SPREADSHEET_ROWS.find((r) => r.id === 'sb_debut_basic_20gb'), undefined, 'old basic 20GB removed');
+
+  const baseSbInput = {
+    dataGB: 3,
+    ageGroup: 'u18',
+    broadband: 'softbank',
+    denki: 'softbank',
+    docomoYears: 'none',
+    familyCarrier: 'softbank',
+    familyCount: 3,
+    card: 'paypay_gold',
+    callType: 'none',
+    allowAppCall: false,
+    monthlySpend: 20000,
+    currentBill: 5000,
+    zouryoMode: 'auto',
+    upgradeFrom: 'none',
+    sbOuchiSumahoWari: false,
+    needs: {}
+  };
+
+  // 1. U18 + 家族3回線 + PayPayゴールド: 〜3GB -> 2〜7カ月目 0円 / 8カ月目以降 858円（光・でんき割は併用不可）
+  const debut3Gold = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, baseSbInput)
+    .find((p) => p.id === 'sb_debut2_3gb');
+  assert.ok(debut3Gold, 'sb_debut2_3gb evaluated at 3GB for u18');
+  assert.equal(debut3Gold.is7MonthLimited, true);
+  assert.equal(debut3Gold.firstYearPayment, 0, 'Debut2 ~3GB U18 + 3fam + PayPay Gold 2-7M = 0');
+  assert.equal(debut3Gold.months8To12Payment, 858, 'Debut2 ~3GB 8M+ = 858');
+  assert.equal(debut3Gold.monthlyPayment, 858);
+
+  // 2. U18 + 家族3回線 + PayPayゴールド: 3〜30GB -> 2〜7カ月目 0円 / 8カ月目以降 3,146円
+  const debut30Gold = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseSbInput,
+    dataGB: 20
+  }).find((p) => p.id === 'sb_debut2_30gb');
+  assert.ok(debut30Gold, 'sb_debut2_30gb evaluated at 20GB for u18');
+  assert.equal(debut30Gold.firstYearPayment, 0, 'Debut2 3-30GB U18 + 3fam + PayPay Gold 2-7M = 0');
+  assert.equal(debut30Gold.months8To12Payment, 3146, 'Debut2 3-30GB 8M+ = 3,146');
+  assert.equal(debut30Gold.monthlyPayment, 3146);
+
+  // 3. U18 + 家族3回線 + 通常PayPayカード: 〜3GB -> 220円 / 1,078円; 3〜30GB -> 220円 / 3,366円
+  const debut3Normal = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseSbInput,
+    card: 'paypay'
+  }).find((p) => p.id === 'sb_debut2_3gb');
+  assert.equal(debut3Normal.firstYearPayment, 220);
+  assert.equal(debut3Normal.monthlyPayment, 1078);
+
+  const debut30Normal = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseSbInput,
+    dataGB: 30,
+    card: 'paypay'
+  }).find((p) => p.id === 'sb_debut2_30gb');
+  assert.equal(debut30Normal.firstYearPayment, 220);
+  assert.equal(debut30Normal.monthlyPayment, 3366);
+
+  // 4. U18 だが家族がSoftBankではない場合: デビューセット割は適用されず 1,958円 / 4,246円
+  const debutNoFam = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseSbInput,
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'none'
+  }).find((p) => p.id === 'sb_debut2_3gb');
+  assert.equal(debutNoFam.firstYearPayment, 1958, 'No Debut Set Wari without SB family');
+  assert.equal(debutNoFam.monthlyPayment, 1958);
+
+  // 5. 60歳以上 + 家族3回線 + PayPayゴールド + 24時間かけ放題: 858円 + 880円(60歳以上通話おトク割) = 1,738円
+  const debutSenior60 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseSbInput,
+    ageGroup: 'senior60',
+    callType: 'unlimited'
+  }).find((p) => p.id === 'sb_debut2_3gb');
+  assert.ok(debutSenior60, 'sb_debut2_3gb available for senior60');
+  assert.equal(debutSenior60.callFee, 880, '60+ unlimited call option discounted to 880');
+  assert.equal(debutSenior60.firstYearPayment, 1738, 'senior60 does not receive U18 Debut Set Wari');
+  assert.equal(debutSenior60.monthlyPayment, 1738);
+
+  // 6. 22歳 (u22) や大人 (adult) は対象外
+  const debutU22 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseSbInput,
+    ageGroup: 'u22'
+  }).find((p) => p.id === 'sb_debut2_3gb');
+  assert.equal(debutU22, undefined, 'u22 excluded from Smartphone Debut Plan 2');
 });
 
 test('Plan engine: U22 discount exclusion & UQ->au upgrade discount', () => {

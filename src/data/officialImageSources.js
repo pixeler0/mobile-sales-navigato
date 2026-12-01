@@ -119,20 +119,20 @@ export const OFFICIAL_IMAGE_SOURCES = {
     pageUrl: 'https://jp.sharp/k-tai/products/aquos-r11/',
     imageUrl: 'https://jp.sharp/k-tai/products/aquos-r11/specs/images/color-2.png'
   },
-  aquos_sense10: {
-    sourceLabel: 'SHARP AQUOS公式',
-    pageUrl: 'https://jp.sharp/k-tai/products/aquos-sense10/',
-    imageUrl: 'https://jp.sharp/k-tai/products/aquos-sense10/specs/images/color-1.png'
+  aquos_sense11: {
+    sourceLabel: 'SHARP AQUOS公式 / 楽天モバイル公式',
+    pageUrl: 'https://jp.sharp/k-tai/products/aquos-sense11/',
+    imageUrl: 'https://network.mobile.rakuten.co.jp/assets/img/product/aquos-sense11/pht-device-02.png'
   },
   aquos_wish6: {
     sourceLabel: 'SHARP AQUOS公式',
     pageUrl: 'https://jp.sharp/k-tai/products/aquos-wish6/',
     imageUrl: 'https://jp.sharp/k-tai/products/aquos-wish6/specs/images/color-1.png'
   },
-  simple_sumaho_7: {
+  simple_sumaho_8: {
     sourceLabel: 'SHARP AQUOS公式',
-    pageUrl: 'https://jp.sharp/k-tai/products/simple-sumaho7/',
-    imageUrl: 'https://jp.sharp/k-tai/products/simple-sumaho7/s/images/img_spec_color_blue.png'
+    pageUrl: 'https://jp.sharp/k-tai/products/simple-sumaho8/',
+    imageUrl: 'https://jp.sharp/k-tai/products/simple-sumaho8/specs/images/img_color_blue.png'
   },
   arrows_alpha2: {
     sourceLabel: 'FCNT arrows公式',

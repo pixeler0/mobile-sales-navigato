@@ -37,7 +37,7 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
       devices: ['pixel_11', 'arrows_alpha2', 'arrows_we3'].map(byId).filter(Boolean),
       takeaway:
         'Pixel 11はAI特化のため総合199万でも3DMark WLEは約3,310点（S26の約半分）。一方、arrows Alpha 2は8万円台ながらWLE 3,079点・安定85%でPixelに迫る実力。逆にarrows We3は総合75万でもWLE 360点のため2D・SNS向けとご案内するのが的確です。',
-      presetIds: ['pixel_11', 'arrows_alpha2', 'arrows_we3', 'aquos_sense10']
+      presetIds: ['pixel_11', 'arrows_alpha2', 'arrows_we3', 'aquos_sense11']
     }
   ];
 

@@ -18,6 +18,7 @@ export function checkAgeCondition(cond, ageGroup) {
   if (cond === 'u22') return isU22;
   if (cond === 'senior60') return isSenior60;
   if (cond === 'senior65') return isSenior65;
+  if (cond === 'u18_senior60') return isU18 || isSenior60;
   return true;
 }
 
@@ -50,9 +51,13 @@ export function createPlanEntry({
 }) {
   const totalDiscount = discounts.reduce((acc, d) => acc + d.amount, 0);
   const totalLimitedDiscount = limitedDiscounts.reduce((acc, d) => acc + d.amount, 0);
+  const is3MonthLimited = limitedDiscounts.some(
+    (ld) => ld.period && ld.period.includes('3カ月')
+  );
   const is7MonthLimited = limitedDiscounts.some(
     (ld) => ld.period && ld.period.includes('7カ月')
   );
+  const isShortTermLimited = is3MonthLimited || is7MonthLimited;
 
   // 通常時（2年目以降・すべての期間限定割＆増量無料期間・ボーナスパケット終了後）
   const normalBase = afterBonusBasePrice ?? basePrice;
@@ -60,7 +65,7 @@ export function createPlanEntry({
   const monthlyPayment = planAfterDiscount + callFee + (zouryoApplied ? zouryoFee : 0);
   const effectivePrice = Math.max(0, monthlyPayment - perkValue);
 
-  // ① 1〜7カ月目
+  // ① 初回割引期間（1〜3カ月目 または 1〜7カ月目）
   const activeFirst7Discounts = Math.max(0, totalDiscount - u22ExcludedDiscount);
   const firstYearTotalCost = Math.max(
     0,
@@ -69,8 +74,8 @@ export function createPlanEntry({
   const first7MonthsPayment = firstYearTotalCost;
   const first7MonthsEffective = Math.max(0, first7MonthsPayment - perkValue);
 
-  // ② 8〜12カ月目
-  const months8To12BaseAndCall = is7MonthLimited
+  // ② 期間割終了後または8〜12カ月目
+  const months8To12BaseAndCall = isShortTermLimited
     ? planAfterDiscount + callFee
     : firstYearTotalCost;
   const months8To12Payment =
@@ -90,6 +95,8 @@ export function createPlanEntry({
     limitedDiscounts,
     totalDiscount,
     totalLimitedDiscount,
+    is3MonthLimited,
+    is7MonthLimited,
     planAfterDiscount,
     callFee,
     callNote,
@@ -342,7 +349,8 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
   } = inputs;
 
   const isU12 = ageGroup === 'u12';
-  const isU22 = isU12 || ageGroup === 'u15' || ageGroup === 'u18' || ageGroup === 'u22';
+  const isU18 = isU12 || ageGroup === 'u15' || ageGroup === 'u18';
+  const isU22 = isU18 || ageGroup === 'u22';
   const isSenior60 = ageGroup === 'senior60' || ageGroup === 'senior65';
   const isSenior65 = ageGroup === 'senior65';
 
@@ -351,7 +359,8 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
     if (!checkAgeCondition(r.ageCondition, ageGroup)) return false;
     if (r.id === 'rakuten_unext' && !needs.unext && dataGB <= 20) return false;
 
-    const minD = Number(r.minData) || 0;
+    const minD =
+      isU18 && r.id === 'ymobile_simple3_m' ? 0 : Number(r.minData) || 0;
     const maxD = Number(r.maxData) || 0;
     const addGB = Number(r.zouryoAddGB) || 0;
     const effectiveMaxD = zouryoMode !== 'off' ? maxD + addGB : maxD;
@@ -562,6 +571,29 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       });
     }
 
+    const isUqKomikomiGold = row.id === 'uq_komikomi_value' && card === 'aupay_gold';
+    const isUqKomikomiOyako = row.id === 'uq_komikomi_value' && isU18;
+    const isYmobileOyakoTarget =
+      isU18 && (row.id === 'ymobile_simple3_m' || row.id === 'ymobile_simple3_l');
+    const isYmobilePayPayBonus =
+      isU18 &&
+      card === 'paypay' &&
+      (row.id === 'ymobile_simple3_s' ||
+        row.id === 'ymobile_simple3_m' ||
+        row.id === 'ymobile_simple3_l');
+
+    if (isUqKomikomiGold) {
+      discounts.push({
+        name: 'UQコミコミおトク割(au PAYゴールド継続)',
+        amount: 660
+      });
+    }
+
+    const isSbDebut2 = row.id === 'sb_debut2_3gb' || row.id === 'sb_debut2_30gb';
+    const isSbDebutSetEligible =
+      isSbDebut2 && isU18 && familyCarrier === 'softbank' && familyCount >= 2;
+    const requiresSbFamilyForDebutSet = isSbDebut2 && !isSbDebutSetEligible;
+
     const hasYmobileExclusiveBaseDisc =
       row.carrierKey === 'ymobile' &&
       (bbDiscAmount > 0 || famDiscAmount > 0 || (row.denkiExclusive && denkiDiscAmount > 0));
@@ -570,13 +602,52 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       row.limitedName &&
       Number(row.limitedAmount) > 0 &&
       checkAgeCondition(row.limitedAgeCondition, ageGroup) &&
-      !hasYmobileExclusiveBaseDisc
+      !hasYmobileExclusiveBaseDisc &&
+      !isYmobileOyakoTarget &&
+      !isUqKomikomiGold &&
+      !requiresSbFamilyForDebutSet
     ) {
       limitedDiscounts.push({
         name: row.limitedName,
         amount: Number(row.limitedAmount),
         period: row.limitedPeriod || '期間限定',
         condition: row.limitedNote || '条件適用時'
+      });
+    }
+
+    if (isUqKomikomiOyako) {
+      limitedDiscounts.push({
+        name: 'UQ親子応援割（コミコミ・+300GB特典付）',
+        amount: 1100,
+        period: '翌月から1年間（12カ月）',
+        condition: '5〜18歳および同一家族セット割グループの家族対象（3年間使える300GBデータボーナス進呈）'
+      });
+    }
+
+    if (isYmobileOyakoTarget) {
+      limitedDiscounts.push({
+        name: 'ワイモバ親子割（2026-2027）',
+        amount: 1100,
+        period: '翌月から1年間（12カ月）',
+        condition: '5〜18歳および同一家族割引グループの家族対象（おうち割光セット・家族割・でんき割と併用可）'
+      });
+    }
+
+    if (isYmobilePayPayBonus) {
+      limitedDiscounts.push({
+        name: 'PayPayカード割増額特典（親子割）',
+        amount: 220,
+        period: '翌月から1年間（12カ月）',
+        condition: '5〜18歳および家族が通常PayPayカード払いで1年間-220円増額（計-550円）'
+      });
+    }
+
+    if (row.id === 'docomo_max_unlim' && isSenior60) {
+      limitedDiscounts.push({
+        name: 'ドコモ MAX 60歳以上割（無制限段階）',
+        amount: 550,
+        period: '最大3カ月間',
+        condition: '60歳以上は30GB超（無制限）利用時も最大3カ月間-550円割引（光・家族3人・dカードGOLD併用で4,928円）'
       });
     }
 
@@ -623,7 +694,8 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
 
     if (Number(row.poikatsuCap) > 0) {
       const isGoldCard =
-        card === `${row.cardTarget}_gold` || card === 'dcard_gold' || card === 'paypay_gold';
+        Boolean(row.cardTarget && row.cardTarget !== 'none') &&
+        card === `${row.cardTarget}_gold`;
       const hasTargetCard =
         card === row.cardTarget || isGoldCard;
       const ratePct = isGoldCard
@@ -699,6 +771,26 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       );
     }
 
+    if (isUqKomikomiOyako) {
+      reasons.unshift(
+        `UQ親子応援割適用！1年間さらに-1,100円（月額2,068円）＋3年間使える300GBデータボーナス進呈${
+          isUqKomikomiGold ? '（au PAYゴールド特典で2年目以降も-660円継続）' : ''
+        }！`
+      );
+    }
+
+    if (isYmobileOyakoTarget) {
+      reasons.unshift(
+        `ワイモバ親子割（2026-2027）適用！翌月から1年間毎月-1,100円割引${
+          isYmobilePayPayBonus ? '＋通常PayPayカード増額特典(-220円×1年)' : ''
+        }（おうち割光セット・家族割・でんき割と併用可）！`
+      );
+    } else if (isYmobilePayPayBonus) {
+      reasons.unshift(
+        'PayPayカード割増額特典（親子割）適用！通常PayPayカード払いで1年間さらに-220円割引（計-550円）！'
+      );
+    }
+
     if (isOuchiSumahoActive) {
       reasons.unshift(
         `新設「おうちスマホ割」適用！1年目は毎月-2,860円割引${
@@ -711,18 +803,26 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       );
     }
 
-    const isDocomoU22Applied =
-      limitedDiscounts.some((ld) => ld.name.includes('ドコモU22割'));
-    const u22ExcludedDiscount = isDocomoU22Applied
+    const isDocomoPromoExcluded = limitedDiscounts.some(
+      (ld) => ld.name.includes('ドコモU22割') || ld.name.includes('ドコモ MAX 60歳以上割')
+    );
+    const u22ExcludedDiscount = isDocomoPromoExcluded
       ? discounts
           .filter((d) => d.name.includes('でんき') || d.name.includes('長期利用割'))
           .reduce((acc, d) => acc + d.amount, 0)
       : 0;
-    const afterBonusBasePrice =
-      (row.id === 'docomo_max_u22_28gb' || row.id === 'docomo_max_u22_30gb') &&
-      dataGB > 3
+    const isDocomoBonusRow =
+      row.id === 'docomo_max_u22_28gb' ||
+      row.id === 'docomo_max_u22_30gb' ||
+      row.id === 'docomo_max_o60_28gb' ||
+      row.id === 'docomo_max_o60_30gb';
+    const afterBonusBasePrice = isDocomoBonusRow
+      ? dataGB > 3
         ? 8448
-        : basePrice;
+        : dataGB > 1
+        ? 6798
+        : basePrice
+      : basePrice;
 
     const entry = createPlanEntry({
       id: row.id,

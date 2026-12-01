@@ -36,9 +36,9 @@ import {
   ImportCsvModal
 } from './components/Modals.jsx';
 
-const STORAGE_KEY_PLANS = 'sim_custom_plans_v1';
+const STORAGE_KEY_PLANS = 'sim_custom_plans_v3';
 const STORAGE_KEY_SHEET_URL = 'sim_google_sheet_url_v1';
-const STORAGE_KEY_DEVICES = 'sim_custom_devices_v8';
+const STORAGE_KEY_DEVICES = 'sim_custom_devices_v9';
 const STORAGE_KEY_IMAGES = 'sim_custom_images_v2';
 
 function safeReadStorage(key, fallback) {

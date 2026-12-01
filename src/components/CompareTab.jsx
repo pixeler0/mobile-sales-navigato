@@ -51,7 +51,7 @@ const COMPARE_PRESETS = [
   {
     id: 'light_battery',
     label: '電池持ち・ミドル対決',
-    ids: ['aquos_sense10', 'oppo_reno15a', 'xperia_10_viii', 'galaxy_a57']
+    ids: ['aquos_sense11', 'oppo_reno15a', 'xperia_10_viii', 'galaxy_a57']
   }
 ];
 

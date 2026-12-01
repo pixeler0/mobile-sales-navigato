@@ -92,7 +92,7 @@ export function PlansTab({
               onChange={(e) => setIncludeLimitedDiscount(e.target.checked)}
               className="rounded text-indigo-600 cursor-pointer"
             />
-            <span>期間限定割（1年間割・U22・増量OP 7カ月無料）を価格順/実質に反映</span>
+            <span>期間限定割（1年間割・U22・60歳以上割・増量OP 7カ月無料）を価格順/実質に反映</span>
           </label>
         </div>
 
@@ -272,25 +272,37 @@ export function PlansTab({
             {(bestPlan.limitedDiscounts.length > 0 || bestPlan.zouryoApplied) && (
               <div className="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200 space-y-2">
                 <div className="text-xs font-extrabold text-amber-950">
-                  時期別 通信料金推移シミュレーション（期間限定割・増量OP 7カ月無料反映）
+                  時期別 通信料金推移シミュレーション（期間限定割・増量OP無料反映）
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs tabular-nums">
                   <div className="bg-white rounded-xl p-2.5 border border-amber-200">
-                    <div className="text-[11px] font-bold text-rose-700">① 1〜7カ月目</div>
+                    <div className="text-[11px] font-bold text-rose-700">
+                      {bestPlan.is3MonthLimited ? '① 1〜3カ月目' : '① 1〜7カ月目'}
+                    </div>
                     <div className="text-base font-black text-slate-900 mt-0.5">
                       {bestPlan.firstYearPayment.toLocaleString()}円/月
                     </div>
                     <div className="text-[10px] text-slate-500">
-                      {bestPlan.zouryoApplied ? '増量OP 0円適用中' : '初年度割引適用'}
+                      {bestPlan.zouryoApplied
+                        ? '増量OP 0円適用中'
+                        : bestPlan.is3MonthLimited
+                        ? '最大3カ月間割引適用'
+                        : '初年度割引適用'}
                     </div>
                   </div>
                   <div className="bg-white rounded-xl p-2.5 border border-amber-200">
-                    <div className="text-[11px] font-bold text-amber-700">② 8〜12カ月目</div>
+                    <div className="text-[11px] font-bold text-amber-700">
+                      {bestPlan.is3MonthLimited ? '② 4〜12カ月目' : '② 8〜12カ月目'}
+                    </div>
                     <div className="text-base font-black text-slate-900 mt-0.5">
                       {bestPlan.months8To12Payment.toLocaleString()}円/月
                     </div>
                     <div className="text-[10px] text-slate-500">
-                      {bestPlan.zouryoApplied ? `増量OP +${bestPlan.zouryoFee}円` : '期間限定割継続'}
+                      {bestPlan.zouryoApplied
+                        ? `増量OP +${bestPlan.zouryoFee}円`
+                        : bestPlan.is3MonthLimited || bestPlan.is7MonthLimited
+                        ? '期間限定割終了・通常料金'
+                        : '期間限定割継続'}
                     </div>
                   </div>
                   <div className="bg-white rounded-xl p-2.5 border border-amber-200">

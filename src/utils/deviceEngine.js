@@ -378,14 +378,16 @@ export function buildCustomerMemoText({
 }) {
   if (!plan || !device || !proposalSummary) return '';
   const diffFromCurrent = (currentBill || 0) - proposalSummary.planMonth1to7;
+  const firstPeriodLabel = includeLimitedDiscount && plan.is3MonthLimited ? '1〜3カ月目' : '1〜7カ月目';
+  const secondPeriodLabel = includeLimitedDiscount && plan.is3MonthLimited ? '4〜12カ月目' : '8〜12カ月目';
   const lines = [
     '【通信プラン・おすすめ機種 ご提案メモ】',
     '',
     `■ おすすめ通信プラン：${plan.name}（${plan.carrierStyle?.name || plan.carrierKey}）`,
     `・データ容量：${plan.dataLabel}`,
     `・通話：${plan.callNote}`,
-    `・通信料 1〜7カ月目：${proposalSummary.planMonth1to7.toLocaleString()}円/月${plan.perkValue > 0 ? `（ポイント等考慮実質 ${proposalSummary.planMonth1to7Effective.toLocaleString()}円）` : ''}`,
-    `・通信料 8〜12カ月目：${proposalSummary.planMonth8to12.toLocaleString()}円/月 / 2年目以降：${proposalSummary.planYear2Normal.toLocaleString()}円/月`,
+    `・通信料 ${firstPeriodLabel}：${proposalSummary.planMonth1to7.toLocaleString()}円/月${plan.perkValue > 0 ? `（ポイント等考慮実質 ${proposalSummary.planMonth1to7Effective.toLocaleString()}円）` : ''}`,
+    `・通信料 ${secondPeriodLabel}：${proposalSummary.planMonth8to12.toLocaleString()}円/月 / 2年目以降：${proposalSummary.planYear2Normal.toLocaleString()}円/月`,
     currentBill > 0
       ? diffFromCurrent >= 0
         ? `▶ 現在の通信料金（約${currentBill.toLocaleString()}円/月）より初月 月額 約${diffFromCurrent.toLocaleString()}円（年間 約${(diffFromCurrent * 12).toLocaleString()}円相当）おトク！`

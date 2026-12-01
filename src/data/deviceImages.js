@@ -26,9 +26,9 @@ import xperia_10_viii from '../assets/phones/xperia_10_viii.png';
 
 import aquos_r9_pro from '../assets/phones/aquos_r9_pro.png';
 import aquos_r11 from '../assets/phones/aquos_r11.png';
-import aquos_sense10 from '../assets/phones/aquos_sense10.png';
+import aquos_sense11 from '../assets/phones/aquos_sense11.png';
 import aquos_wish6 from '../assets/phones/aquos_wish6.png';
-import simple_sumaho_7 from '../assets/phones/simple_sumaho_7.png';
+import simple_sumaho_8 from '../assets/phones/simple_sumaho_8.png';
 
 import arrows_alpha2 from '../assets/phones/arrows_alpha2.png';
 import arrows_we3 from '../assets/phones/arrows_we3.png';
@@ -82,9 +82,9 @@ export const DEVICE_IMAGE_MAP = {
   xperia_10_viii,
   aquos_r9_pro,
   aquos_r11,
-  aquos_sense10,
+  aquos_sense11,
   aquos_wish6,
-  simple_sumaho_7,
+  simple_sumaho_8,
   arrows_alpha2,
   arrows_we3,
   rakuraku_docomo,
