@@ -448,6 +448,45 @@ test('SoftBank Smartphone Debut Plan 2 (2026-11-18): 2-stage 3GB/30GB, family/Pa
   assert.equal(debutU22, undefined, 'u22 excluded from Smartphone Debut Plan 2');
 });
 
+test('Empty initial inputs: planEngine returns [] when dataGB is null and deviceEngine scores neutrally when modes are unset', () => {
+  const emptyPlans = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    dataGB: null,
+    ageGroup: '',
+    broadband: 'none',
+    denki: 'none',
+    docomoYears: 'none',
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'none',
+    callType: '',
+    allowAppCall: true,
+    monthlySpend: 0,
+    currentBill: '',
+    zouryoMode: 'auto',
+    upgradeFrom: 'none',
+    sbOuchiSumahoWari: false,
+    needs: {}
+  });
+  assert.deepEqual(emptyPlans, [], 'no plans returned until dataGB is selected');
+
+  const neutralDevices = scoreDevices(INITIAL_DEVICES, {
+    selectedMakers: [...MAKERS],
+    selectedCarriers: ['ALL'],
+    gameMode: '',
+    cameraMode: '',
+    prioBattery: false,
+    prioLight: false,
+    prioCost: false,
+    prioRom: false,
+    prioSenior: false,
+    prioFoldable: false
+  });
+  assert.equal(neutralDevices.length, INITIAL_DEVICES.length);
+  for (const d of neutralDevices) {
+    assert.ok(Number.isFinite(d.matchPercent) && d.matchPercent >= 20 && d.matchPercent <= 99);
+  }
+});
+
 test('Plan engine: U22 discount exclusion & UQ->au upgrade discount', () => {
   const uqToAuInput = {
     dataGB: 50,

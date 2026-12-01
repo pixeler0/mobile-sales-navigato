@@ -164,102 +164,113 @@ export function scoreDevices(devices, options) {
       }
 
       // 4. ゲーム実力判定（iOS / Android完全共通：3DMark WLE + 安定率 + GB6 + Hz）
-      possible += 24;
-      if (gameMode === 'none') {
-        if (d.tier === 'Entry' || d.tier === 'Middle') {
-          earned += 21 + Math.min(3, (d.scores.battery / 5) * 1.5 + (d.scores.cost / 5) * 1.5);
-          reasons.push(`日常SNS・動画に最適（GB6単体 ${gbSingle.toLocaleString()} / 省電力重視）`);
-        } else if (d.tier === 'HighEnd') {
-          earned += 12;
-        } else {
-          earned += 4;
-          penalty += 8;
-          warnings.push('連絡・動画中心の用途にはオーバースペック（高価格帯クラス）');
-        }
-      } else if (gameMode === 'light') {
-        if (wle >= 700 && wle <= 4600 && gbSingle >= 900) {
-          const tierFit =
-            d.tier === 'Middle' ? 3 : d.tier === 'Entry' ? 2.5 : d.tier === 'HighEnd' ? 1.5 : 0;
-          earned += 19 + tierFit + Math.min(2, (d.scores.battery / 5) * 2);
-          reasons.push(`普段使い〜中量級ゲームが快適（GB6 ${gbSingle.toLocaleString()} / WLE ${wle.toLocaleString()}）`);
-        } else if (wle > 4600) {
-          earned += d.tier === 'Flagship' ? 13 : 16;
-        } else if (wle >= 500 || gbSingle >= 750) {
-          earned += 12;
-        } else {
-          earned += 4;
-          maxCap = Math.min(maxCap, 68);
-          warnings.push(`3DMark WLE（${wle.toLocaleString()}点）が低く中量級ゲーム以上では重くなる可能性`);
-        }
-      } else if (gameMode === 'heavy') {
-        if (wle >= 3200 && sustainedWLE >= 2300 && (d.refreshRate || 60) >= 120) {
-          earned += 18 + Math.min(6, (wle / 7500) * 4 + (sustainedWLE / 5500) * 2);
-          reasons.push(`3Dゲーム快適（3DMark WLE ${wle.toLocaleString()}・持続${sustainedWLE.toLocaleString()} / ${d.refreshRate}Hz）`);
-        } else if (wle >= 2500) {
-          earned += 13 + Math.min(4, (wle / 5000) * 3 + (gbSingle / 4000) * 1);
-          if ((d.refreshRate || 60) < 120) {
-            reasons.push(`3DMark WLE ${wle.toLocaleString()}点の高GPU性能（画面は60Hz上限のため最大60fps）`);
-            warnings.push('GPU実力は高いもののリフレッシュレートが60Hz上限（ヌルヌル感は120Hz機が上）');
-          } else if (stability < 63) {
-            warnings.push(`連続高負荷時の維持率が${stability}%と下がりやすいため長時間の最高設定プレイは注意`);
+      if (gameMode) {
+        possible += 24;
+        if (gameMode === 'none') {
+          if (d.tier === 'Entry' || d.tier === 'Middle') {
+            earned += 21 + Math.min(3, (d.scores.battery / 5) * 1.5 + (d.scores.cost / 5) * 1.5);
+            reasons.push(`日常SNS・動画に最適（GB6単体 ${gbSingle.toLocaleString()} / 省電力重視）`);
+          } else if (d.tier === 'HighEnd') {
+            earned += 12;
           } else {
-            reasons.push(`3Dゲーム中〜高画質に対応（3DMark WLE ${wle.toLocaleString()} / GB6 ${gbSingle.toLocaleString()}）`);
+            earned += 4;
+            penalty += 8;
+            warnings.push('連絡・動画中心の用途にはオーバースペック（高価格帯クラス）');
           }
-        } else if (wle >= 1400) {
-          earned += 8;
-          maxCap = Math.min(maxCap, 72);
-          warnings.push(`見かけの総合点は高めでも3DMark WLEは${wle.toLocaleString()}点（ミドル級）のため重い3Dは中画質目安`);
-        } else {
-          earned += 2;
-          maxCap = Math.min(maxCap, 48);
-          warnings.push(`3DMark WLEが${wle.toLocaleString()}点と不足しており重い3Dゲーム（原神/FPS等）には不向き`);
-        }
-      } else if (gameMode === 'pro') {
-        if (wle >= 5000 && sustainedWLE >= 3200 && (d.refreshRate || 60) >= 120 && !isFold && stability >= 58) {
-          earned += 16 + Math.min(8, (wle / 7600) * 4.5 + (sustainedWLE / 5500) * 3.5);
-          reasons.push(
-            `ガチ3Dゲーム対応（3DMark WLE ${wle.toLocaleString()}・安定${stability}% / GB6単体 ${gbSingle.toLocaleString()}）`
-          );
-        } else if (wle >= 4500 && (d.refreshRate || 60) >= 120) {
-          earned += 12 + Math.min(3, (sustainedWLE / 4500) * 3);
-          if (isFold || stability < 62) {
-            warnings.push(
-              `3DMark初期スコア(${wle.toLocaleString()})は強力ですが、薄型・折りたたみ構造により安定率${stability}%へ熱制限がかかります`
+        } else if (gameMode === 'light') {
+          if (wle >= 700 && wle <= 4600 && gbSingle >= 900) {
+            const tierFit =
+              d.tier === 'Middle' ? 3 : d.tier === 'Entry' ? 2.5 : d.tier === 'HighEnd' ? 1.5 : 0;
+            earned += 19 + tierFit + Math.min(2, (d.scores.battery / 5) * 2);
+            reasons.push(`普段使い〜中量級ゲームが快適（GB6 ${gbSingle.toLocaleString()} / WLE ${wle.toLocaleString()}）`);
+          } else if (wle > 4600) {
+            earned += d.tier === 'Flagship' ? 13 : 16;
+          } else if (wle >= 500 || gbSingle >= 750) {
+            earned += 12;
+          } else {
+            earned += 4;
+            maxCap = Math.min(maxCap, 68);
+            warnings.push(`3DMark WLE（${wle.toLocaleString()}点）が低く中量級ゲーム以上では重くなる可能性`);
+          }
+        } else if (gameMode === 'heavy') {
+          if (wle >= 3200 && sustainedWLE >= 2300 && (d.refreshRate || 60) >= 120) {
+            earned += 18 + Math.min(6, (wle / 7500) * 4 + (sustainedWLE / 5500) * 2);
+            reasons.push(`3Dゲーム快適（3DMark WLE ${wle.toLocaleString()}・持続${sustainedWLE.toLocaleString()} / ${d.refreshRate}Hz）`);
+          } else if (wle >= 2500) {
+            earned += 13 + Math.min(4, (wle / 5000) * 3 + (gbSingle / 4000) * 1);
+            if ((d.refreshRate || 60) < 120) {
+              reasons.push(`3DMark WLE ${wle.toLocaleString()}点の高GPU性能（画面は60Hz上限のため最大60fps）`);
+              warnings.push('GPU実力は高いもののリフレッシュレートが60Hz上限（ヌルヌル感は120Hz機が上）');
+            } else if (stability < 63) {
+              warnings.push(`連続高負荷時の維持率が${stability}%と下がりやすいため長時間の最高設定プレイは注意`);
+            } else {
+              reasons.push(`3Dゲーム中〜高画質に対応（3DMark WLE ${wle.toLocaleString()} / GB6 ${gbSingle.toLocaleString()}）`);
+            }
+          } else if (wle >= 1400) {
+            earned += 8;
+            maxCap = Math.min(maxCap, 72);
+            warnings.push(`見かけの総合点は高めでも3DMark WLEは${wle.toLocaleString()}点（ミドル級）のため重い3Dは中画質目安`);
+          } else {
+            earned += 2;
+            maxCap = Math.min(maxCap, 48);
+            warnings.push(`3DMark WLEが${wle.toLocaleString()}点と不足しており重い3Dゲーム（原神/FPS等）には不向き`);
+          }
+        } else if (gameMode === 'pro') {
+          if (wle >= 5000 && sustainedWLE >= 3200 && (d.refreshRate || 60) >= 120 && !isFold && stability >= 58) {
+            earned += 16 + Math.min(8, (wle / 7600) * 4.5 + (sustainedWLE / 5500) * 3.5);
+            reasons.push(
+              `ガチ3Dゲーム対応（3DMark WLE ${wle.toLocaleString()}・安定${stability}% / GB6単体 ${gbSingle.toLocaleString()}）`
             );
+          } else if (wle >= 4500 && (d.refreshRate || 60) >= 120) {
+            earned += 12 + Math.min(3, (sustainedWLE / 4500) * 3);
+            if (isFold || stability < 62) {
+              warnings.push(
+                `3DMark初期スコア(${wle.toLocaleString()})は強力ですが、薄型・折りたたみ構造により安定率${stability}%へ熱制限がかかります`
+              );
+            } else {
+              warnings.push(`最高画質ガチ勢には持続性能(${sustainedWLE.toLocaleString()})または冷却が上位機より控えめ`);
+            }
           } else {
-            warnings.push(`最高画質ガチ勢には持続性能(${sustainedWLE.toLocaleString()})または冷却が上位機より控えめ`);
+            earned += 2;
+            maxCap = Math.min(maxCap, 52);
+            warnings.push(
+              `最高設定ガチプレイには3DMark WLE（現在${wle.toLocaleString()}・持続${sustainedWLE.toLocaleString()}）または120Hz冷却余裕が不足`
+            );
           }
-        } else {
-          earned += 2;
-          maxCap = Math.min(maxCap, 52);
-          warnings.push(
-            `最高設定ガチプレイには3DMark WLE（現在${wle.toLocaleString()}・持続${sustainedWLE.toLocaleString()}）または120Hz冷却余裕が不足`
-          );
         }
       }
 
       // 5. カメラ・光学望遠判定
-      possible += 20;
       const teleScore = d.scores.telephoto || (d.hasTelephoto ? 4.5 : 2.5);
-      if (cameraMode === 'basic') {
-        earned += 10 + (d.scores.cost / 5) * 6 + (d.scores.camera / 5) * 4;
-      } else if (cameraMode === 'good') {
-        earned += 4 + (d.scores.camera / 5) * 16;
-        if (d.scores.camera >= 4.0) {
-          reasons.push('暗所・人物・日常スナップに強い高画質メインカメラ');
+      if (cameraMode) {
+        possible += 20;
+        if (cameraMode === 'basic') {
+          earned += 10 + (d.scores.cost / 5) * 6 + (d.scores.camera / 5) * 4;
+        } else if (cameraMode === 'good') {
+          earned += 4 + (d.scores.camera / 5) * 16;
+          if (d.scores.camera >= 4.0) {
+            reasons.push('暗所・人物・日常スナップに強い高画質メインカメラ');
+          }
+        } else if (cameraMode === 'telephoto') {
+          if (d.hasTelephoto && d.telephotoZoom >= 3.0) {
+            earned += 11 + (teleScore / 5) * 6 + (d.scores.camera / 5) * 3;
+            reasons.push(`専用の光学${d.telephotoZoom}倍望遠レンズ搭載（望遠★${teleScore.toFixed(1)}）`);
+          } else if (d.hasTelephoto) {
+            earned += 9 + (teleScore / 5) * 5;
+            reasons.push(`専用光学${d.telephotoZoom}倍望遠カメラ搭載`);
+          } else {
+            earned += 2;
+            maxCap = Math.min(maxCap, 64);
+            warnings.push('専用の光学望遠カメラが非搭載（メインカメラのクロップ/デジタルズームのみ）');
+          }
         }
-      } else if (cameraMode === 'telephoto') {
-        if (d.hasTelephoto && d.telephotoZoom >= 3.0) {
-          earned += 11 + (teleScore / 5) * 6 + (d.scores.camera / 5) * 3;
-          reasons.push(`専用の光学${d.telephotoZoom}倍望遠レンズ搭載（望遠★${teleScore.toFixed(1)}）`);
-        } else if (d.hasTelephoto) {
-          earned += 9 + (teleScore / 5) * 5;
-          reasons.push(`専用光学${d.telephotoZoom}倍望遠カメラ搭載`);
-        } else {
-          earned += 2;
-          maxCap = Math.min(maxCap, 64);
-          warnings.push('専用の光学望遠カメラが非搭載（メインカメラのクロップ/デジタルズームのみ）');
-        }
+      }
+
+      // 未指定時のニュートラル総合バランス評価
+      if (!gameMode && !cameraMode) {
+        possible += 20;
+        earned +=
+          ((d.scores.cpu + d.scores.camera + d.scores.battery + d.scores.cost) / 20) * 20;
       }
 
       // 6. 重点チェックポイント

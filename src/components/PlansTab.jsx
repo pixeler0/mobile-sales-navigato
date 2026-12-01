@@ -23,6 +23,7 @@ export function PlansTab({
   setIncludeLimitedDiscount,
   onOpenSpreadsheetForPlan,
   onSelectForCounter,
+  onGoToHearing,
   showToast
 }) {
   const [filterSingleOnly, setFilterSingleOnly] = useState(false);
@@ -71,9 +72,10 @@ export function PlansTab({
 
   const bestPlan = displayPlans.find((p) => p.id === selectedPlanId) || displayPlans[0] || null;
   const top3Plans = displayPlans.slice(0, 3);
+  const numericCurrentBill = Number(planState.currentBill) || 0;
   const annualSavings =
-    bestPlan && planState.currentBill > 0
-      ? Math.max(0, (planState.currentBill - bestPlan.activePayment) * 12)
+    bestPlan && numericCurrentBill > 0
+      ? Math.max(0, (numericCurrentBill - bestPlan.activePayment) * 12)
       : 0;
 
   return (
@@ -571,6 +573,38 @@ export function PlansTab({
             </div>
           </section>
         </>
+      ) : planState.dataGB === null ? (
+        <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 text-center space-y-4">
+          <div className="text-sm font-extrabold text-slate-900">
+            まずは月間データ容量を選択してください
+          </div>
+          <p className="text-xs text-slate-500 max-w-md mx-auto">
+            下の容量ボタンまたは上の想定ケースを選ぶか、「条件ヒアリング」画面からお客様のご利用状況を入力するとプラン詳細を比較できます。
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {[1, 3, 5, 15, 20, 30, 50, 100].map((gb) => (
+              <button
+                key={gb}
+                type="button"
+                onClick={() => setPlanState((p) => ({ ...p, dataGB: gb }))}
+                className="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs font-extrabold text-slate-800 cursor-pointer"
+              >
+                {gb >= 100 ? '無制限' : `${gb}GB`}
+              </button>
+            ))}
+          </div>
+          {onGoToHearing && (
+            <div>
+              <button
+                type="button"
+                onClick={onGoToHearing}
+                className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer"
+              >
+                条件ヒアリング画面へ戻る
+              </button>
+            </div>
+          )}
+        </div>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-600">
           条件に合致するプランがありません。除外キャリアや容量条件を変更してください。

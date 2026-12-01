@@ -200,10 +200,6 @@ export function CompareTab({
   };
 
   const handleRemoveCompare = (id) => {
-    if (compareList.length <= 1) {
-      showToast('比較表には最低1台が必要です');
-      return;
-    }
     setCompareList((prev) => prev.filter((item) => item !== id));
   };
 
@@ -278,6 +274,18 @@ export function CompareTab({
         </div>
       </section>
 
+      {compareItems.length === 0 ? (
+        <section className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+          <Scale className="w-8 h-8 text-slate-300 mx-auto" />
+          <div className="text-sm font-extrabold text-slate-800">
+            比較する機種がまだ選択されていません
+          </div>
+          <p className="text-xs text-slate-500 max-w-md mx-auto">
+            上のプルダウンから比較したい機種を追加するか、比較プリセット（または端末診断・全機種一覧の「＋比較」）から最大10機種まで並べて比較できます。
+          </p>
+        </section>
+      ) : (
+        <>
       {/* レーダーチャート & OS横断ベンチマークバー比較 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <section className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col justify-between">
@@ -735,6 +743,8 @@ export function CompareTab({
           </table>
         </div>
       </section>
+        </>
+      )}
     </div>
   );
 }

@@ -129,7 +129,8 @@ export function calculatePlanMatch({
   hasAnySetDiscount,
   targetEffectivePrice
 }) {
-  const { dataGB, callType, allowAppCall, currentBill = 6500, needs = {} } = inputs;
+  const { dataGB, callType, allowAppCall, needs = {} } = inputs;
+  const currentBill = Number(inputs.currentBill) || 0;
   const unmetNeeds = [];
   const matchHighlights = [];
 
@@ -347,6 +348,15 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
     upgradeFrom = 'none',
     sbOuchiSumahoWari = false
   } = inputs;
+
+  if (dataGB === null || dataGB === undefined || dataGB === '') {
+    return [];
+  }
+
+  const numericDataGB = Number(dataGB);
+  if (!Number.isFinite(numericDataGB) || numericDataGB <= 0) {
+    return [];
+  }
 
   const isU12 = ageGroup === 'u12';
   const isU18 = isU12 || ageGroup === 'u15' || ageGroup === 'u18';

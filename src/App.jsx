@@ -60,18 +60,18 @@ function safeWriteStorage(key, value) {
 }
 
 const DEFAULT_PLAN_STATE = {
-  dataGB: 20,
-  ageGroup: 'adult',
+  dataGB: null,
+  ageGroup: '',
   broadband: 'none',
   denki: 'none',
   docomoYears: 'none',
   familyCarrier: 'none',
   familyCount: 1,
   card: 'none',
-  callType: 'short',
+  callType: '',
   allowAppCall: true,
-  monthlySpend: 30000,
-  currentBill: 8500,
+  monthlySpend: 0,
+  currentBill: '',
   zouryoMode: 'auto',
   upgradeFrom: 'none',
   sbOuchiSumahoWari: false,
@@ -87,11 +87,11 @@ const DEFAULT_PLAN_STATE = {
 };
 
 const DEFAULT_DEVICE_STATE = {
-  gameMode: 'light',
-  cameraMode: 'good',
-  prioBattery: true,
+  gameMode: '',
+  cameraMode: '',
+  prioBattery: false,
   prioLight: false,
-  prioCost: true,
+  prioCost: false,
   prioRom: false,
   prioSenior: false,
   prioFoldable: false,
@@ -102,6 +102,7 @@ const DEFAULT_DEVICE_STATE = {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('counter');
+  const [counterStep, setCounterStep] = useState(1); // 1: 条件ヒアリング, 2: プラン・機種選択, 3: ご提案サマリー
   const [activePersonaId, setActivePersonaId] = useState(null);
 
   // マスターデータ（スプレッドシートプラン・機種）
@@ -123,7 +124,7 @@ export default function App() {
     return saved && typeof saved === 'object' ? saved : {};
   });
 
-  // シミュレーター入力ステート
+  // シミュレーター入力ステート（起動時は初期入力なし）
   const [planState, setPlanState] = useState(DEFAULT_PLAN_STATE);
   const [deviceState, setDeviceState] = useState(DEFAULT_DEVICE_STATE);
   const [includeLimitedDiscount, setIncludeLimitedDiscount] = useState(true);
@@ -132,13 +133,8 @@ export default function App() {
   const [selectedPlanId, setSelectedPlanId] = useState(null);
   const [selectedDeviceId, setSelectedDeviceId] = useState(null);
 
-  // 横並び比較（最大10機種）
-  const [compareList, setCompareList] = useState([
-    'iphone_17',
-    'galaxy_s26',
-    'pixel_11',
-    'xperia_1_viii'
-  ]);
+  // 横並び比較（起動時は空、最大10機種）
+  const [compareList, setCompareList] = useState([]);
 
   // スプレッドシート制御
   const [sheetSearch, setSheetSearch] = useState('');
@@ -266,6 +262,7 @@ export default function App() {
     }));
     setSelectedPlanId(null);
     setSelectedDeviceId(null);
+    setCounterStep(2);
     showToast(`「${persona.label}」のヒアリング条件を反映しました`);
   };
 
@@ -276,17 +273,14 @@ export default function App() {
     setIncludeLimitedDiscount(true);
     setSelectedPlanId(null);
     setSelectedDeviceId(null);
-    showToast('すべてのシミュレーター条件を初期状態に戻しました');
+    setCounterStep(1);
+    showToast('入力条件をすべてクリアしました');
   };
 
   // 比較リスト操作
   const toggleCompareItem = (deviceId) => {
     setCompareList((prev) => {
       if (prev.includes(deviceId)) {
-        if (prev.length <= 1) {
-          showToast('比較表には最低1台が必要です');
-          return prev;
-        }
         showToast('比較表から外しました');
         return prev.filter((id) => id !== deviceId);
       }
@@ -430,41 +424,44 @@ export default function App() {
 
   const navItems = [
     { id: 'counter', label: '窓口セット見積', icon: Calculator },
-    { id: 'plans', label: `プラン詳細 (${evaluatedPlans.length})`, icon: Wifi },
-    { id: 'devices', label: `端末診断 (${scoredDevices.length})`, icon: Smartphone },
-    { id: 'compare', label: `OS横断比較 (${compareList.length})`, icon: Scale },
-    { id: 'catalog', label: `全機種一覧 (${allDevices.length})`, icon: LayoutGrid },
+    {
+      id: 'plans',
+      label: evaluatedPlans.length > 0 ? `プラン詳細 (${evaluatedPlans.length})` : 'プラン詳細',
+      icon: Wifi
+    },
+    { id: 'devices', label: '端末診断', icon: Smartphone },
+    {
+      id: 'compare',
+      label: compareList.length > 0 ? `OS横断比較 (${compareList.length})` : 'OS横断比較',
+      icon: Scale
+    },
+    { id: 'catalog', label: '全機種一覧', icon: LayoutGrid },
     { id: 'spreadsheet', label: 'プランマスター', icon: Table },
-    { id: 'guide', label: 'ベンチ・メーカーガイド', icon: BookOpen }
+    { id: 'guide', label: 'ガイド', icon: BookOpen }
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-slate-50/80 text-slate-900">
       {/* ヘッダー */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
-                <Smartphone className="w-5 h-5" />
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+                <Smartphone className="w-4 h-4" />
               </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-base sm:text-lg font-black tracking-tight text-slate-900">
-                    携帯販売員向け プラン＆端末統合ナビゲーター
-                  </h1>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                    9キャリア{spreadsheetRows.length}プラン × 全{allDevices.length}機種・公式画像版
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500">
-                  Geekbench 6・3DMark Wild Life Extreme (安定率%)・AnTuTu対応 ／ 通信料金×機種レンジ目安を提案
-                </p>
+              <div className="flex items-baseline gap-2.5 flex-wrap min-w-0">
+                <h1 className="text-sm sm:text-base font-black tracking-tight text-slate-900 truncate">
+                  携帯販売員ナビゲーター
+                </h1>
+                <span className="text-[11px] font-medium text-slate-400">
+                  {spreadsheetRows.length}プラン ・ {allDevices.length}機種
+                </span>
               </div>
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 overflow-x-auto pb-0.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+          <nav className="flex items-center gap-1 overflow-x-auto pb-0.5">
             {navItems.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -472,10 +469,10 @@ export default function App() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer ${
                     active
-                      ? 'bg-white text-indigo-700 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -488,9 +485,11 @@ export default function App() {
       </header>
 
       {/* メインワークスペース */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {activeTab === 'counter' && (
           <CounterTab
+            step={counterStep}
+            setStep={setCounterStep}
             planState={planState}
             setPlanState={setPlanState}
             evaluatedPlans={evaluatedPlans}
@@ -536,6 +535,11 @@ export default function App() {
             }}
             onSelectForCounter={(id) => {
               setSelectedPlanId(id);
+              setCounterStep(3);
+              setActiveTab('counter');
+            }}
+            onGoToHearing={() => {
+              setCounterStep(1);
               setActiveTab('counter');
             }}
             showToast={showToast}
@@ -559,6 +563,7 @@ export default function App() {
             onOpenRubric={() => setShowRubricModal(true)}
             onSelectForCounter={(id) => {
               setSelectedDeviceId(id);
+              setCounterStep(selectedPlan ? 3 : 2);
               setActiveTab('counter');
             }}
             showToast={showToast}
@@ -574,6 +579,7 @@ export default function App() {
             selectedDeviceId={selectedDevice?.id}
             onSelectForCounter={(id) => {
               setSelectedDeviceId(id);
+              setCounterStep(selectedPlan ? 3 : 2);
               setActiveTab('counter');
             }}
             onOpenRubric={() => setShowRubricModal(true)}
@@ -591,6 +597,7 @@ export default function App() {
             selectedDeviceId={selectedDevice?.id}
             onSelectForCounter={(id) => {
               setSelectedDeviceId(id);
+              setCounterStep(selectedPlan ? 3 : 2);
               setActiveTab('counter');
             }}
             onOpenAddModal={() => setShowAddDeviceModal(true)}
