@@ -8,10 +8,15 @@ import {
   Sparkles,
   Award,
   Image as ImageIcon,
-  Plus
+  Plus,
+  Copy,
+  FileText,
+  Wifi,
+  Smartphone
 } from 'lucide-react';
 import { MAKERS, CARRIER_INFO, BENCHMARK_EXPLAINER } from '../data/carriers.js';
 import { estimateCrossOsBenchmarks } from '../data/devices.js';
+import { buildCustomerMemoText } from '../utils/deviceEngine.js';
 import { OFFICIAL_IMAGE_SOURCES } from '../data/officialImageSources.js';
 
 export function Toast({ message }) {
@@ -667,6 +672,261 @@ export function ImportCsvModal({ open, onClose, onImport }) {
             取り込んで反映
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProposalMemoModal({
+  open,
+  onClose,
+  selectedPlan,
+  selectedDevice,
+  proposalSummary,
+  currentBill,
+  includeLimitedDiscount,
+  setIncludeLimitedDiscount,
+  onClearPlan,
+  onClearDevice,
+  onGoToPlans,
+  onGoToDevices,
+  showToast
+}) {
+  if (!open) return null;
+
+  const numericCurrentBill = Number(currentBill) || 0;
+  const is3MonthPlan = Boolean(includeLimitedDiscount && selectedPlan?.is3MonthLimited);
+
+  const buildSingleOrCombinedText = () => {
+    if (selectedPlan && selectedDevice && proposalSummary) {
+      return buildCustomerMemoText({
+        plan: selectedPlan,
+        device: selectedDevice,
+        proposalSummary,
+        currentBill: numericCurrentBill,
+        includeLimitedDiscount
+      });
+    }
+    const lines = ['【お客様向け ご提案メモ】', ''];
+    if (selectedPlan) {
+      const p1 = includeLimitedDiscount ? selectedPlan.firstYearPayment : selectedPlan.monthlyPayment;
+      const p2 = includeLimitedDiscount ? selectedPlan.months8To12Payment : selectedPlan.monthlyPayment;
+      const firstLabel = is3MonthPlan ? '1〜3カ月目' : '1〜7カ月目';
+      const secondLabel = is3MonthPlan ? '4〜12カ月目' : '8〜12カ月目';
+      lines.push(`■ おすすめ通信プラン：${selectedPlan.name}（${selectedPlan.carrierStyle?.name || selectedPlan.carrierKey}）`);
+      lines.push(`・データ容量：${selectedPlan.dataLabel}`);
+      lines.push(`・通話：${selectedPlan.callNote}`);
+      lines.push(`・通信料 ${firstLabel}：${p1.toLocaleString()}円/月`);
+      lines.push(`・通信料 ${secondLabel}：${p2.toLocaleString()}円/月 / 2年目以降：${selectedPlan.monthlyPayment.toLocaleString()}円/月`);
+      if (numericCurrentBill > 0) {
+        const diff = numericCurrentBill - p1;
+        lines.push(
+          diff >= 0
+            ? `▶ 現在の月額（約${numericCurrentBill.toLocaleString()}円）より月 約${diff.toLocaleString()}円おトク`
+            : `▶ 現在の月額（約${numericCurrentBill.toLocaleString()}円）との差額 +${Math.abs(diff).toLocaleString()}円/月`
+        );
+      }
+      lines.push('');
+    }
+    if (selectedDevice) {
+      lines.push(`■ おすすめ機種：${selectedDevice.name}（${selectedDevice.os}）`);
+      lines.push(`・SIMフリー参考価格：${selectedDevice.price.toLocaleString()}円〜（※キャリア実売・返却プログラムにより変動）`);
+      lines.push(`・主な特徴：重量${selectedDevice.weight}g / ${selectedDevice.refreshRate}Hz / ${selectedDevice.hasTelephoto ? `光学${selectedDevice.telephotoZoom}倍望遠` : '標準カメラ'}`);
+      lines.push(`・OS共通ベンチ：Geekbench 6 単体 ${selectedDevice.geekbenchSingle.toLocaleString()} / 3DMark WLE ${selectedDevice.threeDMarkWLE.toLocaleString()}`);
+      lines.push('');
+    }
+    lines.push('※価格は税込目安です。ご契約種別や最新キャンペーンにより変動します。');
+    return lines.join('\n');
+  };
+
+  const hasContent = Boolean(selectedPlan || selectedDevice);
+  const memoText = hasContent ? buildSingleOrCombinedText() : '';
+
+  const handleCopy = async () => {
+    if (!memoText) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(memoText);
+      } else {
+        throw new Error('fallback');
+      }
+      showToast('お客様向け提案メモをコピーしました');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = memoText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('お客様向け提案メモをコピーしました');
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl border border-slate-200 space-y-5">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center gap-2">
+            <FileText className="w-4 h-4 text-indigo-600" />
+            <h3 className="text-base font-extrabold text-slate-900">お客様向け 提案メモ</h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* 選択中のプラン & 端末 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-slate-500 flex items-center gap-1">
+                <Wifi className="w-3.5 h-3.5 text-indigo-600" />
+                選択中の通信プラン
+              </span>
+              {selectedPlan && (
+                <button
+                  type="button"
+                  onClick={onClearPlan}
+                  className="text-[11px] font-bold text-slate-400 hover:text-rose-600 cursor-pointer"
+                >
+                  解除
+                </button>
+              )}
+            </div>
+            {selectedPlan ? (
+              <div>
+                <div className="font-extrabold text-sm text-slate-900">{selectedPlan.name}</div>
+                <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                  {includeLimitedDiscount
+                    ? `${selectedPlan.firstYearPayment.toLocaleString()}円/月（通常 ${selectedPlan.monthlyPayment.toLocaleString()}円）`
+                    : `${selectedPlan.monthlyPayment.toLocaleString()}円/月`}
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">未選択</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onGoToPlans();
+                  }}
+                  className="text-indigo-600 font-bold hover:underline cursor-pointer"
+                >
+                  プランを選ぶ →
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-slate-500 flex items-center gap-1">
+                <Smartphone className="w-3.5 h-3.5 text-indigo-600" />
+                選択中の端末
+              </span>
+              {selectedDevice && (
+                <button
+                  type="button"
+                  onClick={onClearDevice}
+                  className="text-[11px] font-bold text-slate-400 hover:text-rose-600 cursor-pointer"
+                >
+                  解除
+                </button>
+              )}
+            </div>
+            {selectedDevice ? (
+              <div>
+                <div className="font-extrabold text-sm text-slate-900">{selectedDevice.name}</div>
+                <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                  SIMフリー参考 {selectedDevice.price.toLocaleString()}円〜
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">未選択</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onGoToDevices();
+                  }}
+                  className="text-indigo-600 font-bold hover:underline cursor-pointer"
+                >
+                  端末を選ぶ →
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {hasContent ? (
+          <>
+            {selectedPlan && (
+              <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeLimitedDiscount}
+                  onChange={(e) => setIncludeLimitedDiscount(e.target.checked)}
+                  className="rounded text-indigo-600 cursor-pointer"
+                />
+                <span>期間限定割・増量OP無料をメモに反映</span>
+              </label>
+            )}
+
+            <pre className="whitespace-pre-wrap text-xs text-slate-700 font-mono bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed select-all">
+              {memoText}
+            </pre>
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                閉じる
+              </button>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                提案メモをコピー
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="bg-slate-50 rounded-xl p-6 text-center text-xs text-slate-500 space-y-3">
+            <div>まだ提案対象の通信プラン・端末が選択されていません。</div>
+            <div className="flex justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onGoToPlans();
+                }}
+                className="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-bold cursor-pointer"
+              >
+                通信プランを選ぶ
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onGoToDevices();
+                }}
+                className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold cursor-pointer"
+              >
+                端末を選ぶ
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

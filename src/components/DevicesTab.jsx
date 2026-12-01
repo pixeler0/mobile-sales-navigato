@@ -8,9 +8,12 @@ import {
   Award,
   ChevronDown,
   ChevronUp,
-  Smartphone
+  Smartphone,
+  Flame,
+  RotateCcw,
+  FileText
 } from 'lucide-react';
-import { CARRIER_INFO, TIER_INFO } from '../data/carriers.js';
+import { CARRIER_INFO, MAKERS, TIER_INFO } from '../data/carriers.js';
 import { getBenchmarkGrade } from '../utils/deviceEngine.js';
 import { DeviceVisual, CrossOsBenchmarkGrid } from './DeviceVisual.jsx';
 
@@ -19,25 +22,58 @@ export function DevicesTab({
   scoredDevices,
   deviceState,
   setDeviceState,
+  selectedPlan,
   selectedDeviceId,
   setSelectedDeviceId,
   customImages,
   openImageModal,
   compareList,
   toggleCompareItem,
+  onResetDeviceConditions,
   onCompareTop10,
   onLoadPresetCompare,
   onOpenRubric,
-  onSelectForCounter,
+  onOpenProposalMemo,
   showToast
 }) {
   const [expandedDeviceId, setExpandedDeviceId] = useState(null);
+  const [showAllDevices, setShowAllDevices] = useState(false);
 
-  const top10Devices = useMemo(() => scoredDevices.slice(0, 10), [scoredDevices]);
+  const visibleDevices = useMemo(
+    () => (showAllDevices ? scoredDevices.slice(0, 20) : scoredDevices.slice(0, 10)),
+    [scoredDevices, showAllDevices]
+  );
+
+  const hasAnyDeviceFilter = Boolean(
+    deviceState.gameMode ||
+      deviceState.cameraMode ||
+      deviceState.prioBattery ||
+      deviceState.prioLight ||
+      deviceState.prioCost ||
+      deviceState.prioRom ||
+      deviceState.prioSenior ||
+      deviceState.prioFoldable ||
+      deviceState.makers.length !== MAKERS.length ||
+      (!deviceState.syncCarrierWithPlan && !deviceState.manualCarriers.includes('ALL'))
+  );
+
+  const toggleMaker = (maker) => {
+    setDeviceState((prev) => {
+      const exists = prev.makers.includes(maker);
+      if (exists && prev.makers.length <= 1) {
+        showToast('最低1つのメーカーを選択してください');
+        return prev;
+      }
+      return {
+        ...prev,
+        makers: exists ? prev.makers.filter((m) => m !== maker) : [...prev.makers, maker]
+      };
+    });
+  };
 
   // 同一メーカー内のティア上下比較インサイト（3DMark WLE + GB6基準対応）
   const tierInsight = useMemo(() => {
-    const topDevice = top10Devices[0];
+    const topDevice = visibleDevices[0];
     if (!topDevice) return null;
 
     const sameMakerDevices = allDevices
@@ -61,7 +97,7 @@ export function DevicesTab({
       compareTargets,
       presetIds: [topDevice.id, ...compareTargets.map((c) => c.id)]
     };
-  }, [top10Devices, allDevices, deviceState.prioFoldable]);
+  }, [visibleDevices, allDevices, deviceState.prioFoldable]);
 
   const toggleManualCarrier = (cKey) => {
     setDeviceState((prev) => {
@@ -80,32 +116,247 @@ export function DevicesTab({
 
   return (
     <div className="space-y-5">
-      {/* 販売チャネル・OS横断基準ヘッダーバー */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-extrabold text-slate-800 flex items-center gap-1">
-            <Smartphone className="w-4 h-4 text-indigo-600" />
-            販売取扱チャネル絞込:
-          </span>
-          <button
-            onClick={() =>
-              setDeviceState((d) => ({ ...d, syncCarrierWithPlan: !d.syncCarrierWithPlan }))
-            }
-            className={`px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${
-              deviceState.syncCarrierWithPlan
-                ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'bg-slate-50 text-slate-600 border-slate-200'
-            }`}
-          >
-            {deviceState.syncCarrierWithPlan ? '選択プランキャリアに自動連動中' : 'プラン連動OFF'}
-          </button>
-
-          {!deviceState.syncCarrierWithPlan && (
-            <>
+      {/* 1. 端末条件ヒアリングパネル（独立ページ・初期未選択） */}
+      <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+              <Smartphone className="w-4 h-4 text-indigo-600" />
+              端末のご希望条件
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              ゲーム・カメラ・重視ポイント・メーカー・取扱キャリアで49機種から最適なモデルを診断します
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {hasAnyDeviceFilter && (
               <button
+                type="button"
+                onClick={onResetDeviceConditions}
+                className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-bold text-slate-600 flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                クリア
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onOpenRubric}
+              className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700 flex items-center gap-1.5 cursor-pointer"
+            >
+              <Award className="w-3.5 h-3.5 text-indigo-600" />
+              評価基準
+            </button>
+            <button
+              type="button"
+              onClick={onCompareTop10}
+              className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              <Scale className="w-3.5 h-3.5" />
+              上位10機種を比較
+            </button>
+          </div>
+        </div>
+
+        {/* ゲーム & カメラ */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
+          <div className="lg:col-span-7 space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="font-extrabold text-slate-800 flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5 text-amber-600" />
+                ゲーム・動作快適度
+              </label>
+              {deviceState.gameMode && (
+                <button
+                  type="button"
+                  onClick={() => setDeviceState((d) => ({ ...d, gameMode: '' }))}
+                  className="text-[11px] font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  解除
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[
+                { id: 'none', label: 'ほぼしない', sub: 'SNS・連絡中心' },
+                { id: 'light', label: 'ライト〜中量級', sub: 'パズル・普段使い' },
+                { id: 'heavy', label: '3Dゲーム快適', sub: '原神 中〜高画質' },
+                { id: 'pro', label: 'ガチ最高設定', sub: '120Hz・高冷却' }
+              ].map((g) => {
+                const active = deviceState.gameMode === g.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() =>
+                      setDeviceState((d) => ({ ...d, gameMode: active ? '' : g.id }))
+                    }
+                    className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                      active
+                        ? 'bg-indigo-50 border-indigo-600 text-indigo-950 font-bold'
+                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="text-xs font-bold">{g.label}</div>
+                    <div className="text-[10px] text-slate-500 mt-0.5">{g.sub}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="font-extrabold text-slate-800 flex items-center gap-1.5">
+                <Camera className="w-3.5 h-3.5 text-indigo-600" />
+                カメラ・ズーム希望
+              </label>
+              {deviceState.cameraMode && (
+                <button
+                  type="button"
+                  onClick={() => setDeviceState((d) => ({ ...d, cameraMode: '' }))}
+                  className="text-[11px] font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  解除
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { id: 'basic', label: '日常メモ程度' },
+                { id: 'good', label: '夜景・人物綺麗に' },
+                { id: 'telephoto', label: '光学望遠重視' }
+              ].map((c) => {
+                const active = deviceState.cameraMode === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() =>
+                      setDeviceState((d) => ({ ...d, cameraMode: active ? '' : c.id }))
+                    }
+                    className={`py-3 px-2 rounded-xl border font-bold text-center transition cursor-pointer ${
+                      active
+                        ? 'bg-indigo-50 border-indigo-600 text-indigo-950'
+                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {c.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* 重視ポイント */}
+        <div className="pt-4 border-t border-slate-100 space-y-2">
+          <label className="font-extrabold text-slate-800 block">重視ポイント（複数選択可）</label>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            {[
+              { key: 'prioBattery', label: '電池持ち重視' },
+              { key: 'prioLight', label: '軽量（180g以下）' },
+              { key: 'prioCost', label: 'コスパ重視' },
+              { key: 'prioRom', label: 'ROM 256GB〜' },
+              { key: 'prioSenior', label: 'シニア機優先' },
+              { key: 'prioFoldable', label: '折りたたみ候補' }
+            ].map((item) => (
+              <label
+                key={item.key}
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer font-semibold ${
+                  deviceState[item.key]
+                    ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
+                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={Boolean(deviceState[item.key])}
+                  onChange={(e) =>
+                    setDeviceState((d) => ({ ...d, [item.key]: e.target.checked }))
+                  }
+                  className="rounded text-emerald-600 cursor-pointer"
+                />
+                <span className="truncate">{item.label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        {/* メーカー & 販売取扱チャネル */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-extrabold text-slate-800">対象メーカー</span>
+              <div className="flex gap-1.5">
+                {[
+                  { id: 'ALL', label: 'すべて', val: [...MAKERS] },
+                  { id: 'BIG3', label: '3大ブランド', val: ['iPhone', 'GALAXY', 'Pixel'] },
+                  { id: 'IOS', label: 'iPhoneのみ', val: ['iPhone'] },
+                  { id: 'ANDROID', label: 'Androidのみ', val: MAKERS.filter((m) => m !== 'iPhone') }
+                ].map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => setDeviceState((d) => ({ ...d, makers: preset.val }))}
+                    className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-[11px] font-bold text-slate-700 cursor-pointer"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {MAKERS.map((m) => {
+                const active = deviceState.makers.includes(m);
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => toggleMaker(m)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                      active
+                        ? 'bg-slate-900 text-white border-slate-900'
+                        : 'bg-white text-slate-400 border-slate-200 line-through'
+                    }`}
+                  >
+                    {m}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-extrabold text-slate-800">販売取扱チャネル絞込</span>
+              {selectedPlan && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDeviceState((d) => ({
+                      ...d,
+                      syncCarrierWithPlan: !d.syncCarrierWithPlan
+                    }))
+                  }
+                  className={`px-2.5 py-0.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                    deviceState.syncCarrierWithPlan
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'bg-slate-50 text-slate-600 border-slate-200'
+                  }`}
+                >
+                  {deviceState.syncCarrierWithPlan
+                    ? `プラン連動中 (${selectedPlan.carrierStyle.name})`
+                    : `選択中プラン(${selectedPlan.carrierStyle.name})に連動`}
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
                 onClick={() => toggleManualCarrier('ALL')}
-                className={`px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${
-                  deviceState.manualCarriers.includes('ALL')
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                  !deviceState.syncCarrierWithPlan && deviceState.manualCarriers.includes('ALL')
                     ? 'bg-slate-900 text-white border-slate-900'
                     : 'bg-white text-slate-600 border-slate-200'
                 }`}
@@ -113,12 +364,15 @@ export function DevicesTab({
                 全キャリア
               </button>
               {Object.keys(CARRIER_INFO).map((cKey) => {
-                const active = deviceState.manualCarriers.includes(cKey);
+                const active =
+                  !deviceState.syncCarrierWithPlan &&
+                  deviceState.manualCarriers.includes(cKey);
                 return (
                   <button
                     key={cKey}
+                    type="button"
                     onClick={() => toggleManualCarrier(cKey)}
-                    className={`px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                       active ? CARRIER_INFO[cKey].bg : 'bg-white text-slate-500 border-slate-200'
                     }`}
                   >
@@ -126,31 +380,14 @@ export function DevicesTab({
                   </button>
                 );
               })}
-            </>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onOpenRubric}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700 flex items-center gap-1.5 cursor-pointer"
-          >
-            <Award className="w-3.5 h-3.5 text-indigo-600" />
-            評価基準・OS比較ルール
-          </button>
-          <button
-            onClick={onCompareTop10}
-            className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center gap-1.5 cursor-pointer"
-          >
-            <Scale className="w-3.5 h-3.5" />
-            上位10機種を横並び比較
-          </button>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 同一メーカー内のティア上下比較インサイト */}
-      {tierInsight && (
-        <section className="bg-indigo-50/70 rounded-2xl border border-indigo-200 p-4 sm:p-5 space-y-3">
+      {/* 同一メーカー内のティア上下比較インサイト（条件選択時のみ表示してスッキリ） */}
+      {hasAnyDeviceFilter && tierInsight && (
+        <section className="bg-indigo-50/60 rounded-2xl border border-indigo-200 p-4 sm:p-5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span className="text-[11px] font-extrabold text-indigo-700 uppercase tracking-wider">
@@ -161,6 +398,7 @@ export function DevicesTab({
               </h3>
             </div>
             <button
+              type="button"
               onClick={() => onLoadPresetCompare(tierInsight.presetIds)}
               className="self-start px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-indigo-800 text-xs font-extrabold hover:bg-indigo-100 flex items-center gap-1.5 cursor-pointer"
             >
@@ -207,32 +445,6 @@ export function DevicesTab({
                       {isHigher ? `+${diff.toLocaleString()}円` : `-${diff.toLocaleString()}円`}
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 tabular-nums">
-                    <div>
-                      <span className="text-[10px] text-slate-400 font-bold block">SIMフリー参考</span>
-                      <span className="font-bold text-slate-800">
-                        {target.price.toLocaleString()}円
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-slate-400 font-bold block">望遠レンズ</span>
-                      <span
-                        className={`font-bold ${
-                          target.hasTelephoto ? 'text-amber-700' : 'text-slate-600'
-                        }`}
-                      >
-                        {target.hasTelephoto ? `光学${target.telephotoZoom}倍` : 'なし(クロップ)'}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-slate-400 font-bold block">
-                        WLE / GB6単体
-                      </span>
-                      <span className="font-bold text-indigo-700">
-                        {target.threeDMarkWLE.toLocaleString()} / {target.geekbenchSingle.toLocaleString()}
-                      </span>
-                    </div>
-                  </div>
                   <div className="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg">
                     {isHigher ? (
                       <span>
@@ -261,21 +473,25 @@ export function DevicesTab({
         </section>
       )}
 
-      {/* おすすめスマホ TOP10 全詳細リスト */}
+      {/* 2. おすすめスマホリスト */}
       <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900">
-              条件に合うおすすめスマートフォン TOP10（全{scoredDevices.length}候補中）
-            </h2>
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+              {hasAnyDeviceFilter
+                ? `条件に合うおすすめスマートフォン（全${scoredDevices.length}候補）`
+                : `総合バランス順 おすすめスマートフォン（全${scoredDevices.length}機種）`}
+            </h3>
             <p className="text-xs text-slate-500">
-              Geekbench 6（OS共通CPU）＋ 3DMark WLE・持続率（OS共通GPU）＋ AnTuTu併記
+              {hasAnyDeviceFilter
+                ? 'Geekbench 6（CPU）＋ 3DMark WLE・持続率（GPU）＋ AnTuTu併記'
+                : '上の条件を選ぶと、お客様の用途に合わせて順位と理由が自動で最適化されます'}
             </p>
           </div>
         </div>
 
         <div className="space-y-4">
-          {top10Devices.map((d, idx) => {
+          {visibleDevices.map((d, idx) => {
             const tierMeta = TIER_INFO[d.tier] || TIER_INFO.Middle;
             const grade = getBenchmarkGrade(d);
             const inCompare = compareList.includes(d.id);
@@ -288,8 +504,6 @@ export function DevicesTab({
                 className={`rounded-2xl border p-4 sm:p-5 transition ${
                   isSelected
                     ? 'border-indigo-600 bg-indigo-50/20 ring-2 ring-indigo-500/20'
-                    : idx === 0
-                    ? 'border-indigo-300 bg-slate-50/30'
                     : 'border-slate-200 bg-white'
                 }`}
               >
@@ -299,12 +513,8 @@ export function DevicesTab({
                       <span
                         className={`absolute -top-2.5 -left-2.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold border shadow-xs ${
                           idx === 0
-                            ? 'bg-amber-400 text-slate-950 border-amber-300'
-                            : idx === 1
-                            ? 'bg-slate-200 text-slate-800 border-slate-300'
-                            : idx === 2
-                            ? 'bg-orange-200 text-orange-950 border-orange-300'
-                            : 'bg-indigo-100 text-indigo-900 border-indigo-200'
+                            ? 'bg-indigo-600 text-white border-indigo-500'
+                            : 'bg-slate-800 text-white border-slate-700'
                         }`}
                       >
                         #{idx + 1}
@@ -312,12 +522,13 @@ export function DevicesTab({
                       <DeviceVisual
                         device={d}
                         customImage={customImages[d.id]}
-                        sizeClass="w-28 h-32"
+                        sizeClass="w-24 h-28"
                       />
                     </div>
                     <button
+                      type="button"
                       onClick={() => openImageModal(d.id)}
-                      className="mt-2 text-[11px] font-bold text-slate-500 hover:text-indigo-600 flex items-center gap-1 cursor-pointer"
+                      className="mt-2 text-[11px] font-bold text-slate-400 hover:text-indigo-600 flex items-center gap-1 cursor-pointer"
                     >
                       <Camera className="w-3 h-3" />
                       画像差替
@@ -335,117 +546,59 @@ export function DevicesTab({
                           >
                             {d.os}
                           </span>
-                          <span className="text-xs font-extrabold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
-                            {d.brand || d.maker}
-                          </span>
                           <span className={`px-2 py-0.5 rounded-md text-[11px] font-extrabold ${tierMeta.badgeClass}`}>
                             {tierMeta.label}
                           </span>
                           <span className={`px-2 py-0.5 rounded-md text-[11px] font-extrabold ${grade.badgeClass}`}>
-                            {grade.grade}: {grade.label}
+                            性能 {grade.grade}
                           </span>
-                          {d.hasTelephoto ? (
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+                          {d.hasTelephoto && (
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-100 text-amber-900">
                               光学{d.telephotoZoom}x望遠
-                            </span>
-                          ) : (
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">
-                              専用望遠なし
                             </span>
                           )}
                         </div>
-                        <h3 className="text-lg font-extrabold text-slate-900 mt-1">{d.name}</h3>
+                        <h4 className="text-lg font-extrabold text-slate-900 mt-1">{d.name}</h4>
+                        <div className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                          {d.weight}g ・ {d.refreshRate}Hz ・ RAM {d.ram}GB ・ ROM {d.rom.map((r) => (r >= 1024 ? `${r / 1024}TB` : r)).join('/')}GB
+                        </div>
                       </div>
 
                       <div className="text-right tabular-nums">
-                        <div className="inline-flex items-center gap-1 bg-indigo-600 text-white px-2.5 py-1 rounded-xl text-xs font-extrabold">
-                          <span>マッチ度 {d.matchPercent}%</span>
-                        </div>
-                        <div className="text-xs font-extrabold text-slate-700 mt-1">
-                          SIMフリー参考 {d.price.toLocaleString()}円〜
+                        {hasAnyDeviceFilter && (
+                          <div className="inline-flex items-center gap-1 bg-indigo-600 text-white px-2.5 py-0.5 rounded-lg text-xs font-extrabold mb-1">
+                            一致 {d.matchPercent}%
+                          </div>
+                        )}
+                        <div className="text-base font-black text-slate-900">
+                          SIMフリー {d.price.toLocaleString()}
+                          <span className="text-xs font-bold">円〜</span>
                         </div>
                         <div className="text-[10px] text-slate-400">
-                          {tierMeta.priceRange}クラス（実売はキャリアで変動）
+                          {tierMeta.priceRange}クラス
                         </div>
                       </div>
                     </div>
 
                     {/* 取扱キャリアバッジ */}
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] text-slate-400 font-semibold mr-1">取扱キャリア:</span>
-                      {Object.keys(CARRIER_INFO).map((cKey) => {
-                        const has = d.carriers.includes(cKey);
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="text-[11px] text-slate-400 font-semibold mr-1">取扱:</span>
+                      {d.carriers.map((cKey) => {
                         const cMeta = CARRIER_INFO[cKey];
-                        return has ? (
-                          <span key={cKey} className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${cMeta.bg}`}>
-                            {cMeta.label}
-                          </span>
-                        ) : (
+                        if (!cMeta) return null;
+                        return (
                           <span
                             key={cKey}
-                            className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 text-slate-300 border border-slate-100 line-through"
+                            className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${cMeta.bg}`}
                           >
-                            {cMeta.short}
+                            {cMeta.label}
                           </span>
                         );
                       })}
                     </div>
 
-                    {/* OS横断ベンチマーク詳細パネル */}
-                    <CrossOsBenchmarkGrid device={d} />
-
-                    {/* ハードウェア主要4項目 */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                      <div className="bg-slate-50 p-2 rounded-lg border border-slate-100">
-                        <span className="text-[10px] text-slate-400 block font-bold">ROM / RAM</span>
-                        <span className="font-bold text-slate-800 block tabular-nums">
-                          {d.rom.map((r) => (r >= 1024 ? `${r / 1024}TB` : r)).join('/')}GB / {d.ram}GB
-                        </span>
-                      </div>
-                      <div className="bg-slate-50 p-2 rounded-lg border border-slate-100">
-                        <span className="text-[10px] text-slate-400 block font-bold">microSDカード</span>
-                        <span className={`font-bold block ${d.sdCard.startsWith('対応') ? 'text-emerald-700' : 'text-slate-500'}`}>
-                          {d.sdCard}
-                        </span>
-                      </div>
-                      <div className="bg-slate-50 p-2 rounded-lg border border-slate-100">
-                        <span className="text-[10px] text-slate-400 block font-bold">ディスプレイ</span>
-                        <span className="font-bold text-indigo-700 block tabular-nums">
-                          {d.refreshRate}Hz / {d.brightness}nits
-                        </span>
-                      </div>
-                      <div className="bg-slate-50 p-2 rounded-lg border border-slate-100">
-                        <span className="text-[10px] text-slate-400 block font-bold">重量・防水</span>
-                        <span className="font-bold text-slate-800 block tabular-nums">
-                          {d.weight}g ({d.waterproof.split(' ')[0]})
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* 6評価軸★バッジ */}
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
-                        CPU ★{d.scores.cpu.toFixed(1)}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
-                        ゲーム ★{d.scores.game.toFixed(1)}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
-                        カメラ ★{d.scores.camera.toFixed(1)}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
-                        望遠 ★{(d.scores.telephoto || 2.5).toFixed(1)}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
-                        電池 ★{d.scores.battery.toFixed(1)}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
-                        コスパ ★{d.scores.cost.toFixed(1)}
-                      </span>
-                    </div>
-
                     {/* 理由と注意 + アクション */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
                       <div className="space-y-1 text-xs">
                         {d.reasons.map((r, rIdx) => (
                           <div key={rIdx} className="flex items-start gap-1.5 text-emerald-800 font-semibold">
@@ -463,13 +616,15 @@ export function DevicesTab({
 
                       <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                         <button
+                          type="button"
                           onClick={() => setExpandedDeviceId(isExpanded ? null : d.id)}
                           className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1 cursor-pointer"
                         >
-                          詳細スペック
+                          性能・詳細スペック
                           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                         </button>
                         <button
+                          type="button"
                           onClick={() => toggleCompareItem(d.id)}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
                             inCompare
@@ -477,30 +632,36 @@ export function DevicesTab({
                               : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
                           }`}
                         >
-                          {inCompare ? '比較表から外す' : '＋ 比較表へ'}
+                          {inCompare ? '比較から外す' : '＋ 比較表へ'}
                         </button>
                         <button
+                          type="button"
                           onClick={() => {
                             setSelectedDeviceId(d.id);
-                            onSelectForCounter(d.id);
-                            showToast(`「${d.name}」を窓口見積にセットしました`);
+                            onOpenProposalMemo();
+                            showToast(`「${d.name}」を提案メモにセットしました`);
                           }}
-                          className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center gap-1 cursor-pointer"
                         >
-                          {isSelected ? '見積セット済✓' : 'この機種で見積る'}
+                          <FileText className="w-3.5 h-3.5" />
+                          {isSelected ? '提案中✓' : '提案メモへ'}
                         </button>
                       </div>
                     </div>
 
                     {isExpanded && (
-                      <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-700">
-                        <div><strong className="text-slate-900">画面:</strong> {d.displayText}</div>
-                        <div><strong className="text-slate-900">カメラ:</strong> {d.cameraText}</div>
-                        <div><strong className="text-slate-900">電池:</strong> {d.batteryText}</div>
-                        <div><strong className="text-slate-900">ゲーム所見:</strong> {d.gameText}</div>
-                        <div><strong className="text-slate-900">認証/FeliCa:</strong> {d.biometrics} / {d.felica}</div>
-                        <div><strong className="text-slate-900">サイズ:</strong> {d.dimensions} ({d.weight}g)</div>
-                        <div className="md:col-span-2"><strong className="text-slate-900">その他:</strong> {d.otherText}</div>
+                      <div className="space-y-3 pt-2">
+                        <CrossOsBenchmarkGrid device={d} />
+                        <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-700">
+                          <div><strong className="text-slate-900">画面:</strong> {d.displayText}</div>
+                          <div><strong className="text-slate-900">カメラ:</strong> {d.cameraText}</div>
+                          <div><strong className="text-slate-900">電池:</strong> {d.batteryText}</div>
+                          <div><strong className="text-slate-900">ゲーム所見:</strong> {d.gameText}</div>
+                          <div><strong className="text-slate-900">microSD:</strong> {d.sdCard}</div>
+                          <div><strong className="text-slate-900">認証/FeliCa:</strong> {d.biometrics} / {d.felica}</div>
+                          <div><strong className="text-slate-900">サイズ/防水:</strong> {d.dimensions} ({d.weight}g / {d.waterproof})</div>
+                          <div><strong className="text-slate-900">その他:</strong> {d.otherText}</div>
+                        </div>
                       </div>
                     )}
                   </div>
@@ -509,6 +670,18 @@ export function DevicesTab({
             );
           })}
         </div>
+
+        {scoredDevices.length > 10 && (
+          <div className="text-center pt-2">
+            <button
+              type="button"
+              onClick={() => setShowAllDevices((v) => !v)}
+              className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer"
+            >
+              {showAllDevices ? '上位10機種に戻す' : 'さらに表示（最大20機種）'}
+            </button>
+          </div>
+        )}
       </section>
     </div>
   );

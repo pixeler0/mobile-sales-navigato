@@ -272,6 +272,51 @@ export function CompareTab({
             </button>
           </div>
         </div>
+
+        {compareItems.length > 0 && (
+          <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-slate-500 mr-1">
+                比較中 ({compareItems.length}/10):
+              </span>
+              {compareItems.map((d, idx) => {
+                const color = COMPARE_COLORS[idx % COMPARE_COLORS.length].hex;
+                return (
+                  <span
+                    key={d.id}
+                    className="inline-flex items-center gap-1.5 pl-2 pr-1 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-800"
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: color }}
+                    />
+                    <span>{d.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveCompare(d.id)}
+                      className="p-0.5 rounded hover:bg-rose-100 text-slate-400 hover:text-rose-600 cursor-pointer"
+                      title={`${d.name}を比較から消す`}
+                      aria-label={`${d.name}を比較から消す`}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setCompareList([]);
+                showToast('比較中の端末をすべてクリアしました');
+              }}
+              className="px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-[11px] font-bold text-rose-700 flex items-center gap-1 cursor-pointer shrink-0"
+            >
+              <X className="w-3 h-3" />
+              すべてクリア
+            </button>
+          </div>
+        )}
       </section>
 
       {compareItems.length === 0 ? (
@@ -509,9 +554,10 @@ export function CompareTab({
                         <div className="font-black text-sm text-slate-900">{d.name}</div>
                         <div className="flex gap-1">
                           <button
+                            type="button"
                             onClick={() => {
                               onSelectForCounter(d.id);
-                              showToast(`「${d.name}」を窓口提案にセットしました`);
+                              showToast(`「${d.name}」を提案メモにセットしました`);
                             }}
                             className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
                               isQuoteTarget
@@ -522,14 +568,17 @@ export function CompareTab({
                             {isQuoteTarget ? (
                               <span className="flex items-center gap-0.5"><Check className="w-3 h-3" />提案中</span>
                             ) : (
-                              '提案セット'
+                              '提案にセット'
                             )}
                           </button>
                           <button
+                            type="button"
                             onClick={() => handleRemoveCompare(d.id)}
-                            className="px-2 py-1 rounded-lg bg-slate-100 text-slate-500 hover:text-rose-600 text-[10px] font-bold cursor-pointer"
+                            className="px-2 py-1 rounded-lg border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 text-[10px] font-bold flex items-center gap-0.5 cursor-pointer"
+                            title={`${d.name}を比較から消す`}
                           >
-                            削除
+                            <X className="w-3 h-3" />
+                            比較から消す
                           </button>
                         </div>
                       </div>

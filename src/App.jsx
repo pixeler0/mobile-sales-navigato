@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Calculator,
   Wifi,
   Smartphone,
   Scale,
   LayoutGrid,
   Table,
-  BookOpen
+  BookOpen,
+  FileText
 } from 'lucide-react';
 import { MAKERS } from './data/carriers.js';
 import { INITIAL_SPREADSHEET_ROWS } from './data/plans.js';
@@ -20,7 +20,6 @@ import {
   scoreDevices,
   buildCombinedProposal
 } from './utils/deviceEngine.js';
-import { CounterTab } from './components/CounterTab.jsx';
 import { PlansTab } from './components/PlansTab.jsx';
 import { DevicesTab } from './components/DevicesTab.jsx';
 import { CompareTab } from './components/CompareTab.jsx';
@@ -33,7 +32,8 @@ import {
   RubricModal,
   AddDeviceModal,
   ImageModal,
-  ImportCsvModal
+  ImportCsvModal,
+  ProposalMemoModal
 } from './components/Modals.jsx';
 
 const STORAGE_KEY_PLANS = 'sim_custom_plans_v3';
@@ -96,14 +96,12 @@ const DEFAULT_DEVICE_STATE = {
   prioSenior: false,
   prioFoldable: false,
   makers: [...MAKERS],
-  syncCarrierWithPlan: true,
+  syncCarrierWithPlan: false,
   manualCarriers: ['ALL']
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('counter');
-  const [counterStep, setCounterStep] = useState(1); // 1: 条件ヒアリング, 2: プラン・機種選択, 3: ご提案サマリー
-  const [activePersonaId, setActivePersonaId] = useState(null);
+  const [activeTab, setActiveTab] = useState('plans');
 
   // マスターデータ（スプレッドシートプラン・機種）
   const [spreadsheetRows, setSpreadsheetRows] = useState(() => {
@@ -129,7 +127,7 @@ export default function App() {
   const [deviceState, setDeviceState] = useState(DEFAULT_DEVICE_STATE);
   const [includeLimitedDiscount, setIncludeLimitedDiscount] = useState(true);
 
-  // 見積選択対象ID（未一致時はおすすめ1位へフォールバック）
+  // 提案メモ用の選択対象ID
   const [selectedPlanId, setSelectedPlanId] = useState(null);
   const [selectedDeviceId, setSelectedDeviceId] = useState(null);
 
@@ -144,6 +142,7 @@ export default function App() {
   const [isSyncing, setIsSyncing] = useState(false);
 
   // モーダル・トースト
+  const [showProposalModal, setShowProposalModal] = useState(false);
   const [showRubricModal, setShowRubricModal] = useState(false);
   const [showAddDeviceModal, setShowAddDeviceModal] = useState(false);
   const [showImportCsvModal, setShowImportCsvModal] = useState(false);
@@ -200,7 +199,7 @@ export default function App() {
     [evaluatedPlans, selectedPlanId]
   );
 
-  // 2. 端末スコアリング（選択中プランのキャリアと連動可）
+  // 2. 端末スコアリング（独立または選択プランキャリア連動）
   const activeTargetCarriersForDevice = useMemo(() => {
     if (deviceState.syncCarrierWithPlan && selectedPlan) {
       return [selectedPlan.carrierKey];
@@ -226,55 +225,34 @@ export default function App() {
   );
 
   const selectedDevice = useMemo(
-    () =>
-      scoredDevices.find((d) => d.id === selectedDeviceId) ||
-      allDevices.find((d) => d.id === selectedDeviceId) ||
-      scoredDevices[0] ||
-      allDevices[0] ||
-      null,
-    [scoredDevices, allDevices, selectedDeviceId]
+    () => (selectedDeviceId ? allDevices.find((d) => d.id === selectedDeviceId) || null : null),
+    [allDevices, selectedDeviceId]
   );
 
-  // 3. 通信プラン＋端末レンジ ご提案サマリー算出
+  // 3. 提案メモ用サマリー算出（プラン＋端末の両方があるとき）
   const proposalSummary = useMemo(
     () =>
-      buildCombinedProposal({
-        plan: selectedPlan,
-        device: selectedDevice,
-        includeLimitedDiscount
-      }),
+      selectedPlan && selectedDevice
+        ? buildCombinedProposal({
+            plan: selectedPlan,
+            device: selectedDevice,
+            includeLimitedDiscount
+          })
+        : null,
     [selectedPlan, selectedDevice, includeLimitedDiscount]
   );
 
-  // ペルソナ適用 & リセット
-  const applyPersona = (persona) => {
-    setActivePersonaId(persona.id);
-    setPlanState((prev) => ({
-      ...prev,
-      ...persona.plan,
-      excludedCarriers: [],
-      zouryoMode: 'auto'
-    }));
-    setDeviceState((prev) => ({
-      ...prev,
-      ...persona.device,
-      syncCarrierWithPlan: true
-    }));
-    setSelectedPlanId(null);
-    setSelectedDeviceId(null);
-    setCounterStep(2);
-    showToast(`「${persona.label}」のヒアリング条件を反映しました`);
-  };
-
-  const resetAllConditions = () => {
-    setActivePersonaId(null);
+  const resetPlanConditions = () => {
     setPlanState(DEFAULT_PLAN_STATE);
-    setDeviceState(DEFAULT_DEVICE_STATE);
     setIncludeLimitedDiscount(true);
     setSelectedPlanId(null);
+    showToast('プラン条件をすべてクリアしました');
+  };
+
+  const resetDeviceConditions = () => {
+    setDeviceState(DEFAULT_DEVICE_STATE);
     setSelectedDeviceId(null);
-    setCounterStep(1);
-    showToast('入力条件をすべてクリアしました');
+    showToast('端末条件をすべてクリアしました');
   };
 
   // 比較リスト操作
@@ -422,17 +400,18 @@ export default function App() {
     }
   };
 
+  const proposalCount = (selectedPlan ? 1 : 0) + (selectedDevice ? 1 : 0);
+
   const navItems = [
-    { id: 'counter', label: '窓口セット見積', icon: Calculator },
     {
       id: 'plans',
-      label: evaluatedPlans.length > 0 ? `プラン詳細 (${evaluatedPlans.length})` : 'プラン詳細',
+      label: evaluatedPlans.length > 0 ? `通信プラン (${evaluatedPlans.length})` : '通信プラン',
       icon: Wifi
     },
     { id: 'devices', label: '端末診断', icon: Smartphone },
     {
       id: 'compare',
-      label: compareList.length > 0 ? `OS横断比較 (${compareList.length})` : 'OS横断比較',
+      label: compareList.length > 0 ? `端末比較 (${compareList.length})` : '端末比較',
       icon: Scale
     },
     { id: 'catalog', label: '全機種一覧', icon: LayoutGrid },
@@ -459,6 +438,24 @@ export default function App() {
                 </span>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setShowProposalModal(true)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
+                proposalCount > 0
+                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                  : 'border border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>提案メモ</span>
+              {proposalCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">
+                  {proposalCount}
+                </span>
+              )}
+            </button>
           </div>
 
           <nav className="flex items-center gap-1 overflow-x-auto pb-0.5">
@@ -468,8 +465,9 @@ export default function App() {
               return (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer ${
                     active
                       ? 'bg-slate-900 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -486,38 +484,6 @@ export default function App() {
 
       {/* メインワークスペース */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {activeTab === 'counter' && (
-          <CounterTab
-            step={counterStep}
-            setStep={setCounterStep}
-            planState={planState}
-            setPlanState={setPlanState}
-            evaluatedPlans={evaluatedPlans}
-            selectedPlan={selectedPlan}
-            selectedPlanId={selectedPlan?.id}
-            setSelectedPlanId={setSelectedPlanId}
-            deviceState={deviceState}
-            setDeviceState={setDeviceState}
-            scoredDevices={scoredDevices}
-            selectedDevice={selectedDevice}
-            selectedDeviceId={selectedDevice?.id}
-            setSelectedDeviceId={setSelectedDeviceId}
-            customImages={customImages}
-            openImageModal={(id) => setEditingImageDeviceId(id)}
-            compareList={compareList}
-            toggleCompareItem={toggleCompareItem}
-            proposalSummary={proposalSummary}
-            includeLimitedDiscount={includeLimitedDiscount}
-            setIncludeLimitedDiscount={setIncludeLimitedDiscount}
-            activePersonaId={activePersonaId}
-            applyPersona={applyPersona}
-            resetAllConditions={resetAllConditions}
-            onNavigateTab={setActiveTab}
-            onOpenRubric={() => setShowRubricModal(true)}
-            showToast={showToast}
-          />
-        )}
-
         {activeTab === 'plans' && (
           <PlansTab
             planState={planState}
@@ -528,20 +494,13 @@ export default function App() {
             setSelectedPlanId={setSelectedPlanId}
             includeLimitedDiscount={includeLimitedDiscount}
             setIncludeLimitedDiscount={setIncludeLimitedDiscount}
+            onResetPlanConditions={resetPlanConditions}
             onOpenSpreadsheetForPlan={(planName) => {
               setSheetSearch(planName);
               setSheetCarrierFilter('all');
               setActiveTab('spreadsheet');
             }}
-            onSelectForCounter={(id) => {
-              setSelectedPlanId(id);
-              setCounterStep(3);
-              setActiveTab('counter');
-            }}
-            onGoToHearing={() => {
-              setCounterStep(1);
-              setActiveTab('counter');
-            }}
+            onOpenProposalMemo={() => setShowProposalModal(true)}
             showToast={showToast}
           />
         )}
@@ -552,20 +511,18 @@ export default function App() {
             scoredDevices={scoredDevices}
             deviceState={deviceState}
             setDeviceState={setDeviceState}
-            selectedDeviceId={selectedDevice?.id}
+            selectedPlan={selectedPlan}
+            selectedDeviceId={selectedDeviceId}
             setSelectedDeviceId={setSelectedDeviceId}
             customImages={customImages}
             openImageModal={(id) => setEditingImageDeviceId(id)}
             compareList={compareList}
             toggleCompareItem={toggleCompareItem}
+            onResetDeviceConditions={resetDeviceConditions}
             onCompareTop10={handleCompareTop10}
             onLoadPresetCompare={handleLoadPresetCompare}
             onOpenRubric={() => setShowRubricModal(true)}
-            onSelectForCounter={(id) => {
-              setSelectedDeviceId(id);
-              setCounterStep(selectedPlan ? 3 : 2);
-              setActiveTab('counter');
-            }}
+            onOpenProposalMemo={() => setShowProposalModal(true)}
             showToast={showToast}
           />
         )}
@@ -576,11 +533,10 @@ export default function App() {
             compareList={compareList}
             setCompareList={setCompareList}
             customImages={customImages}
-            selectedDeviceId={selectedDevice?.id}
+            selectedDeviceId={selectedDeviceId}
             onSelectForCounter={(id) => {
               setSelectedDeviceId(id);
-              setCounterStep(selectedPlan ? 3 : 2);
-              setActiveTab('counter');
+              setShowProposalModal(true);
             }}
             onOpenRubric={() => setShowRubricModal(true)}
             showToast={showToast}
@@ -594,11 +550,10 @@ export default function App() {
             openImageModal={(id) => setEditingImageDeviceId(id)}
             compareList={compareList}
             toggleCompareItem={toggleCompareItem}
-            selectedDeviceId={selectedDevice?.id}
+            selectedDeviceId={selectedDeviceId}
             onSelectForCounter={(id) => {
               setSelectedDeviceId(id);
-              setCounterStep(selectedPlan ? 3 : 2);
-              setActiveTab('counter');
+              setShowProposalModal(true);
             }}
             onOpenAddModal={() => setShowAddDeviceModal(true)}
             onDeleteCustomDevice={(id, name) =>
@@ -609,6 +564,7 @@ export default function App() {
                 onConfirm: () => {
                   setAllDevices((prev) => prev.filter((d) => d.id !== id));
                   setCompareList((prev) => prev.filter((c) => c !== id));
+                  if (selectedDeviceId === id) setSelectedDeviceId(null);
                   showToast(`「${name}」を削除しました`);
                 }
               })
@@ -667,6 +623,24 @@ export default function App() {
       </main>
 
       {/* モーダル群 */}
+      <ProposalMemoModal
+        open={showProposalModal}
+        onClose={() => setShowProposalModal(false)}
+        selectedPlan={selectedPlan}
+        selectedDevice={selectedDevice}
+        proposalSummary={proposalSummary}
+        currentBill={planState.currentBill}
+        includeLimitedDiscount={includeLimitedDiscount}
+        setIncludeLimitedDiscount={setIncludeLimitedDiscount}
+        onClearPlan={() => {
+          setSelectedPlanId(null);
+          setPlanState((p) => ({ ...p, dataGB: null }));
+        }}
+        onClearDevice={() => setSelectedDeviceId(null)}
+        onGoToPlans={() => setActiveTab('plans')}
+        onGoToDevices={() => setActiveTab('devices')}
+        showToast={showToast}
+      />
       <RubricModal open={showRubricModal} onClose={() => setShowRubricModal(false)} />
       <AddDeviceModal
         open={showAddDeviceModal}
