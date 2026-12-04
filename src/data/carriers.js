@@ -204,8 +204,8 @@ export const MAKER_GUIDE_INFO = [
     os: 'Android',
     badge: '縦折りrazrシリーズ＆急速充電ミドル',
     color: 'purple',
-    summary: '閉じたままアプリが使える大画面カバー液晶を備えた縦折りスマホ「motorola razr 60 / 60 Ultra」と、光学3倍望遠を搭載した高コスパミドル「edge 60」が人気。',
-    pros: ['razr 60 / 60 Ultraは3.6〜4.0 inchの大型外画面を備えたファッショナブルな縦折りスマホ（おサイフ対応）', 'edge 60は7万円台で「光学3倍望遠カメラ」とIP68/IP69防水を備えた高コスパ機', 'クセのないスッキリしたAndroid UIとジェスチャー操作が使いやすい'],
+    summary: '閉じたままアプリが使える縦折り「motorola razr 60 / 60 Ultra」、光学3倍望遠の高コスパミドル「edge 60」、PANTONEカラー＆MIL規格・5,200mAh搭載のエントリー「moto g37 / g37j」を展開。',
+    pros: ['razr 60 / 60 Ultraは3.6〜4.0 inchの大型外画面を備えたファッショナブルな縦折りスマホ（おサイフ対応）', 'edge 60は7万円台で「光学3倍望遠カメラ」とIP68/IP69防水を備えた高コスパ機', 'moto g37 / g37jは6.7インチ120Hz・5,200mAh・IP64・MIL規格・おサイフ対応でコスパ抜群（ドコモ/SB版はRAM 8GB）'],
     cons: ['razr 60無印やedge 60はDimensity 7400系（WLE約1,000点）のため、重い3Dゲームよりは日常・カメラ向き'],
     recommendFor: 'おしゃれな縦折りスマホ（razr）を使いたい人、ミドル価格帯で光学3倍ズームが欲しい人'
   },

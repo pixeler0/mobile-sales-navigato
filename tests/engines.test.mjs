@@ -96,6 +96,13 @@ test('Data integrity: 44 plans and 49 devices with fixed OPPO Find X9 maker', ()
   assert.equal(simple8.price, 69840);
   assert.equal(simple8.isSenior, true);
 
+  const motog37 = INITIAL_DEVICES.find((d) => d.id === 'motorola_motog37');
+  assert.ok(motog37, 'motorola_motog37 exists');
+  assert.equal(motog37.cpu, 'MediaTek Dimensity 6300');
+  assert.equal(motog37.price, 38800);
+  assert.equal(motog37.ram, 8);
+  assert.deepEqual(motog37.carriers, ['docomo', 'softbank']);
+
   for (const dev of INITIAL_DEVICES) {
     assert.ok(dev.geekbenchSingle > 0, `${dev.id} has geekbenchSingle`);
     assert.ok(dev.geekbenchMulti > 0, `${dev.id} has geekbenchMulti`);

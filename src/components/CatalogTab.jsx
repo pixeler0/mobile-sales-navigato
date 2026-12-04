@@ -45,7 +45,8 @@ export function CatalogTab({
       if (osFilter !== 'ALL' && d.os !== osFilter) return false;
       if (kw) {
         const hay = `${d.name} ${d.maker} ${d.brand} ${d.cpu} ${d.cameraText} ${d.otherText}`.toLowerCase();
-        if (!hay.includes(kw)) return false;
+        const tokens = kw.split(/\s+/).filter(Boolean);
+        if (!tokens.every((token) => hay.includes(token))) return false;
       }
       return true;
     });
