@@ -4,18 +4,13 @@ import {
   Smartphone,
   Scale,
   LayoutGrid,
-  Table,
   BookOpen,
   FileText
 } from 'lucide-react';
 import { MAKERS } from './data/carriers.js';
 import { INITIAL_SPREADSHEET_ROWS } from './data/plans.js';
 import { INITIAL_DEVICES, enrichDeviceSpecs } from './data/devices.js';
-import {
-  evaluatePlansFromSpreadsheet,
-  parseCSVOrTSV,
-  normalizeGoogleSheetCsvUrl
-} from './utils/planEngine.js';
+import { evaluatePlansFromSpreadsheet } from './utils/planEngine.js';
 import {
   scoreDevices,
   buildCombinedProposal
@@ -24,7 +19,6 @@ import { PlansTab } from './components/PlansTab.jsx';
 import { DevicesTab } from './components/DevicesTab.jsx';
 import { CompareTab } from './components/CompareTab.jsx';
 import { CatalogTab } from './components/CatalogTab.jsx';
-import { SpreadsheetTab } from './components/SpreadsheetTab.jsx';
 import { GuideTab } from './components/GuideTab.jsx';
 import {
   Toast,
@@ -32,12 +26,9 @@ import {
   RubricModal,
   AddDeviceModal,
   ImageModal,
-  ImportCsvModal,
   ProposalMemoModal
 } from './components/Modals.jsx';
 
-const STORAGE_KEY_PLANS = 'sim_custom_plans_v3';
-const STORAGE_KEY_SHEET_URL = 'sim_google_sheet_url_v1';
 const STORAGE_KEY_DEVICES = 'sim_custom_devices_v10';
 const STORAGE_KEY_IMAGES = 'sim_custom_images_v2';
 
@@ -103,12 +94,7 @@ const DEFAULT_DEVICE_STATE = {
 export default function App() {
   const [activeTab, setActiveTab] = useState('plans');
 
-  // マスターデータ（スプレッドシートプラン・機種）
-  const [spreadsheetRows, setSpreadsheetRows] = useState(() => {
-    const saved = safeReadStorage(STORAGE_KEY_PLANS, null);
-    return Array.isArray(saved) && saved.length > 0 ? saved : INITIAL_SPREADSHEET_ROWS;
-  });
-
+  // 機種マスターデータ
   const [allDevices, setAllDevices] = useState(() => {
     const saved = safeReadStorage(STORAGE_KEY_DEVICES, null);
     if (Array.isArray(saved) && saved.length > 0) {
@@ -134,18 +120,10 @@ export default function App() {
   // 横並び比較（起動時は空、最大10機種）
   const [compareList, setCompareList] = useState([]);
 
-  // スプレッドシート制御
-  const [sheetSearch, setSheetSearch] = useState('');
-  const [sheetCarrierFilter, setSheetCarrierFilter] = useState('all');
-  const [sheetUrl, setSheetUrl] = useState(() => safeReadStorage(STORAGE_KEY_SHEET_URL, '') || '');
-  const [syncStatus, setSyncStatus] = useState('');
-  const [isSyncing, setIsSyncing] = useState(false);
-
   // モーダル・トースト
   const [showProposalModal, setShowProposalModal] = useState(false);
   const [showRubricModal, setShowRubricModal] = useState(false);
   const [showAddDeviceModal, setShowAddDeviceModal] = useState(false);
-  const [showImportCsvModal, setShowImportCsvModal] = useState(false);
   const [editingImageDeviceId, setEditingImageDeviceId] = useState(null);
   const [confirmDialog, setConfirmDialog] = useState(null);
   const [toastMsg, setToastMsg] = useState(null);
@@ -159,10 +137,6 @@ export default function App() {
   }, [toastMsg]);
 
   useEffect(() => {
-    safeWriteStorage(STORAGE_KEY_PLANS, spreadsheetRows);
-  }, [spreadsheetRows]);
-
-  useEffect(() => {
     safeWriteStorage(STORAGE_KEY_DEVICES, allDevices);
   }, [allDevices]);
 
@@ -170,14 +144,10 @@ export default function App() {
     safeWriteStorage(STORAGE_KEY_IMAGES, customImages);
   }, [customImages]);
 
-  useEffect(() => {
-    safeWriteStorage(STORAGE_KEY_SHEET_URL, sheetUrl);
-  }, [sheetUrl]);
-
   // 1. 通信プラン評価
   const rawEvaluatedPlans = useMemo(
-    () => evaluatePlansFromSpreadsheet(spreadsheetRows, planState),
-    [spreadsheetRows, planState]
+    () => evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, planState),
+    [planState]
   );
 
   const evaluatedPlans = useMemo(() => {
@@ -374,32 +344,6 @@ export default function App() {
     reader.readAsDataURL(file);
   };
 
-  // Google Sheets CSV 同期
-  const handleSyncGoogleSheet = async () => {
-    const targetUrl = normalizeGoogleSheetCsvUrl(sheetUrl);
-    if (!targetUrl) {
-      setSyncStatus('URLを入力してください。');
-      return;
-    }
-    setIsSyncing(true);
-    setSyncStatus('スプレッドシートを読み込み中...');
-    try {
-      const res = await fetch(targetUrl);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const csvText = await res.text();
-      const parsed = parseCSVOrTSV(csvText, spreadsheetRows);
-      setSpreadsheetRows(parsed);
-      setSyncStatus(`同期成功: ${parsed.length}件のプランデータを取り込みました`);
-      showToast(`Googleシートから${parsed.length}件同期しました`);
-    } catch (err) {
-      setSyncStatus(
-        `読込失敗: Webに公開設定（CSV出力）になっているか確認してください（${err.message}）。貼付取込も利用可能です。`
-      );
-    } finally {
-      setIsSyncing(false);
-    }
-  };
-
   const proposalCount = (selectedPlan ? 1 : 0) + (selectedDevice ? 1 : 0);
 
   const navItems = [
@@ -415,7 +359,6 @@ export default function App() {
       icon: Scale
     },
     { id: 'catalog', label: '全機種一覧', icon: LayoutGrid },
-    { id: 'spreadsheet', label: 'プランマスター', icon: Table },
     { id: 'guide', label: 'ガイド', icon: BookOpen }
   ];
 
@@ -434,7 +377,7 @@ export default function App() {
                   携帯販売員ナビゲーター
                 </h1>
                 <span className="text-[11px] font-medium text-slate-400">
-                  {spreadsheetRows.length}プラン ・ {allDevices.length}機種
+                  {INITIAL_SPREADSHEET_ROWS.length}プラン ・ {allDevices.length}機種
                 </span>
               </div>
             </div>
@@ -495,11 +438,6 @@ export default function App() {
             includeLimitedDiscount={includeLimitedDiscount}
             setIncludeLimitedDiscount={setIncludeLimitedDiscount}
             onResetPlanConditions={resetPlanConditions}
-            onOpenSpreadsheetForPlan={(planName) => {
-              setSheetSearch(planName);
-              setSheetCarrierFilter('all');
-              setActiveTab('spreadsheet');
-            }}
             onOpenProposalMemo={() => setShowProposalModal(true)}
             showToast={showToast}
           />
@@ -585,35 +523,6 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'spreadsheet' && (
-          <SpreadsheetTab
-            spreadsheetRows={spreadsheetRows}
-            setSpreadsheetRows={setSpreadsheetRows}
-            sheetSearch={sheetSearch}
-            setSheetSearch={setSheetSearch}
-            sheetCarrierFilter={sheetCarrierFilter}
-            setSheetCarrierFilter={setSheetCarrierFilter}
-            sheetUrl={sheetUrl}
-            setSheetUrl={setSheetUrl}
-            onSyncGoogleSheet={handleSyncGoogleSheet}
-            syncStatus={syncStatus}
-            isSyncing={isSyncing}
-            onOpenImportCsv={() => setShowImportCsvModal(true)}
-            onResetSpreadsheet={() =>
-              setConfirmDialog({
-                title: 'プランマスターを初期化',
-                message: `現在編集中のプランデータを破棄し、初期 ${INITIAL_SPREADSHEET_ROWS.length} 件に戻しますか？`,
-                confirmLabel: '初期状態に戻す',
-                onConfirm: () => {
-                  setSpreadsheetRows(INITIAL_SPREADSHEET_ROWS);
-                  showToast('プランマスターを初期状態に戻しました');
-                }
-              })
-            }
-            showToast={showToast}
-          />
-        )}
-
         {activeTab === 'guide' && (
           <GuideTab
             allDevices={allDevices}
@@ -665,15 +574,6 @@ export default function App() {
             return copy;
           });
           showToast('初期イラストに戻しました');
-        }}
-      />
-      <ImportCsvModal
-        open={showImportCsvModal}
-        onClose={() => setShowImportCsvModal(false)}
-        onImport={(text) => {
-          const parsed = parseCSVOrTSV(text, spreadsheetRows);
-          setSpreadsheetRows(parsed);
-          showToast(`CSV/TSVから ${parsed.length} 件のプランを取り込みました`);
         }}
       />
       <ConfirmDialog dialog={confirmDialog} onClose={() => setConfirmDialog(null)} />

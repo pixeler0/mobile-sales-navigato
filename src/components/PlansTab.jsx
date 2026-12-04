@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ChevronUp,
   ChevronDown,
-  Table,
   Info,
   Coins,
   Filter,
@@ -71,7 +70,6 @@ export function PlansTab({
   includeLimitedDiscount,
   setIncludeLimitedDiscount,
   onResetPlanConditions,
-  onOpenSpreadsheetForPlan,
   onOpenProposalMemo,
   showToast
 }) {
@@ -1113,16 +1111,6 @@ export function PlansTab({
                               {ld.name}({ld.period}): -{ld.amount.toLocaleString()}円
                             </span>
                           ))}
-                        </div>
-                        <div className="flex justify-end">
-                          <button
-                            type="button"
-                            onClick={() => onOpenSpreadsheetForPlan(plan.name)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold hover:bg-indigo-50 cursor-pointer"
-                          >
-                            <Table className="w-3.5 h-3.5" />
-                            プランマスターで数値を編集
-                          </button>
                         </div>
                       </div>
                     )}

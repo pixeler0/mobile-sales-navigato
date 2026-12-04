@@ -10,6 +10,7 @@ import {
   Image as ImageIcon,
   Plus,
   Copy,
+  Printer,
   FileText,
   Wifi,
   Smartphone
@@ -626,57 +627,6 @@ export function ImageModal({
   );
 }
 
-export function ImportCsvModal({ open, onClose, onImport }) {
-  const [pasteText, setPasteText] = useState('');
-  if (!open) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl border border-slate-200 space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-          <h3 className="text-sm font-extrabold text-slate-900">
-            CSV / スプレッドシート(TSV) データの貼り付け取込
-          </h3>
-          <button
-            onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-        <p className="text-xs text-slate-600">
-          スプレッドシートやExcelからコピーしたタブ区切り（TSV）またはCSVテキストを1行目のヘッダーを含めて貼り付けてください。
-        </p>
-        <textarea
-          rows={10}
-          value={pasteText}
-          onChange={(e) => setPasteText(e.target.value)}
-          placeholder="id,enabled,carrierKey,category,name,dataLabel,minData,maxData,..."
-          className="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-indigo-500 outline-none"
-        />
-        <div className="flex justify-end gap-2">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
-          >
-            キャンセル
-          </button>
-          <button
-            onClick={() => {
-              onImport(pasteText);
-              setPasteText('');
-              onClose();
-            }}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
-          >
-            取り込んで反映
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function ProposalMemoModal({
   open,
   onClose,
@@ -707,7 +657,7 @@ export function ProposalMemoModal({
         includeLimitedDiscount
       });
     }
-    const lines = ['【お客様向け ご提案メモ】', ''];
+    const lines = ['【店頭ご案内・ご提案メモ】', ''];
     if (selectedPlan) {
       const p1 = includeLimitedDiscount ? selectedPlan.firstYearPayment : selectedPlan.monthlyPayment;
       const p2 = includeLimitedDiscount ? selectedPlan.months8To12Payment : selectedPlan.monthlyPayment;
@@ -750,7 +700,7 @@ export function ProposalMemoModal({
       } else {
         throw new Error('fallback');
       }
-      showToast('お客様向け提案メモをコピーしました');
+      showToast('提案メモをコピーしました');
     } catch {
       const ta = document.createElement('textarea');
       ta.value = memoText;
@@ -758,22 +708,59 @@ export function ProposalMemoModal({
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('お客様向け提案メモをコピーしました');
+      showToast('提案メモをコピーしました');
     }
+  };
+
+  const handlePrint = () => {
+    if (!memoText) return;
+    const win = window.open('', '_blank', 'width=720,height=840');
+    if (!win) {
+      window.print();
+      return;
+    }
+    const escaped = memoText
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    win.document.write(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>ご提案メモ</title>
+<style>
+  body { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; color: #0f172a; padding: 28px; max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 18px; margin: 0 0 12px 0; padding-bottom: 10px; border-bottom: 2px solid #0f172a; }
+  pre { white-space: pre-wrap; font-family: inherit; font-size: 13px; line-height: 1.85; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
+</style>
+</head>
+<body>
+  <h1>店頭ご案内・ご提案メモ</h1>
+  <pre>${escaped}</pre>
+</body>
+</html>`);
+    win.document.close();
+    win.focus();
+    setTimeout(() => win.print(), 150);
   };
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl border border-slate-200 space-y-5">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-indigo-600" />
-            <h3 className="text-base font-extrabold text-slate-900">お客様向け 提案メモ</h3>
+        <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <div className="flex items-center gap-2">
+              <FileText className="w-4 h-4 text-indigo-600" />
+              <h3 className="text-base font-extrabold text-slate-900">商談まとめ・提案メモ</h3>
+            </div>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              店頭での画面提示（お客様のスマホでの写真撮影）・印刷お渡し・スタッフ控えメモにご利用ください
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -882,7 +869,7 @@ export function ProposalMemoModal({
               {memoText}
             </pre>
 
-            <div className="flex justify-end gap-2">
+            <div className="flex flex-wrap justify-end gap-2">
               <button
                 type="button"
                 onClick={onClose}
@@ -892,11 +879,19 @@ export function ProposalMemoModal({
               </button>
               <button
                 type="button"
+                onClick={handlePrint}
+                className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                印刷する
+              </button>
+              <button
+                type="button"
                 onClick={handleCopy}
                 className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
-                提案メモをコピー
+                メモをコピー
               </button>
             </div>
           </>
