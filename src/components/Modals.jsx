@@ -201,6 +201,8 @@ export function AddDeviceModal({ open, onClose, onAddDevice }) {
     scoreCost: 4.5,
     cameraText: '50MP広角＋超広角（光学手ブレ補正・AI夜景対応）',
     batteryText: '5000mAh大容量 / 急速充電対応',
+    osSupportEnd: '2031年頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 5年間',
     gameText: '120Hz有機EL搭載で日常〜中量級ゲームまで快適',
     otherText: 'IP68防水防塵 / おサイフケータイ対応',
     designStyle: 'galaxy-s',
@@ -495,6 +497,39 @@ export function AddDeviceModal({ open, onClose, onAddDevice }) {
           </div>
         </div>
 
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label className="font-bold text-slate-700 block mb-1">電池持ち</label>
+            <input
+              type="text"
+              placeholder="例: 5000mAh / 連続動画最大30時間"
+              value={form.batteryText}
+              onChange={(e) => setForm({ ...form, batteryText: e.target.value })}
+              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300"
+            />
+          </div>
+          <div>
+            <label className="font-bold text-slate-700 block mb-1">OSサポート終了時期</label>
+            <input
+              type="text"
+              placeholder="例: 2031年頃まで"
+              value={form.osSupportEnd}
+              onChange={(e) => setForm({ ...form, osSupportEnd: e.target.value })}
+              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300"
+            />
+          </div>
+          <div>
+            <label className="font-bold text-slate-700 block mb-1">OSサポート補足</label>
+            <input
+              type="text"
+              placeholder="例: OS最大3回 / セキュリティ5年"
+              value={form.osSupportDetail}
+              onChange={(e) => setForm({ ...form, osSupportDetail: e.target.value })}
+              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300"
+            />
+          </div>
+        </div>
+
         <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button
             type="button"
@@ -682,6 +717,8 @@ export function ProposalMemoModal({
       lines.push(`■ おすすめ機種：${selectedDevice.name}（${selectedDevice.os}）`);
       lines.push(`・SIMフリー参考価格：${selectedDevice.price.toLocaleString()}円〜（※キャリア実売・返却プログラムにより変動）`);
       lines.push(`・主な特徴：重量${selectedDevice.weight}g / ${selectedDevice.refreshRate}Hz / ${selectedDevice.hasTelephoto ? `光学${selectedDevice.telephotoZoom}倍望遠` : '標準カメラ'}`);
+      lines.push(`・電池持ち：★${selectedDevice.scores.battery.toFixed(1)}（${selectedDevice.batteryText}）`);
+      lines.push(`・OSサポート目安：${selectedDevice.osSupportEnd}（${selectedDevice.osSupportDetail}）`);
       lines.push(`・OS共通ベンチ：Geekbench 6 単体 ${selectedDevice.geekbenchSingle.toLocaleString()} / 3DMark WLE ${selectedDevice.threeDMarkWLE.toLocaleString()}`);
       lines.push('');
     }

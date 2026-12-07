@@ -1636,6 +1636,302 @@ export const RAW_INITIAL_DEVICES = [
   }
 ];
 
+export const OS_SUPPORT_PROFILES = {
+  // Apple iPhone（実績ベース：発売から約6〜7年のiOS・セキュリティ更新目安）
+  iphone_duo: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: 'iOS・セキュリティ更新 約7年目安（2026年発売）',
+    osSupportEndYear: 2033
+  },
+  iphone_18_pro: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: 'iOS・セキュリティ更新 約7年目安（2026年発売）',
+    osSupportEndYear: 2033
+  },
+  iphone_18_promax: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: 'iOS・セキュリティ更新 約7年目安（2026年発売）',
+    osSupportEndYear: 2033
+  },
+  iphone_air: {
+    osSupportEnd: '2032年頃まで',
+    osSupportDetail: 'iOS・セキュリティ更新 約7年目安（2025年発売）',
+    osSupportEndYear: 2032
+  },
+  iphone_17: {
+    osSupportEnd: '2032年頃まで',
+    osSupportDetail: 'iOS・セキュリティ更新 約7年目安（2025年発売）',
+    osSupportEndYear: 2032
+  },
+  iphone_17e: {
+    osSupportEnd: '2032〜2033年頃まで',
+    osSupportDetail: 'iOS・セキュリティ更新 約6〜7年目安（2026年発売）',
+    osSupportEndYear: 2032
+  },
+  iphone_16: {
+    osSupportEnd: '2031年頃まで',
+    osSupportDetail: 'iOS・セキュリティ更新 約7年目安（2024年発売）',
+    osSupportEndYear: 2031
+  },
+
+  // Samsung Galaxy（公式7年／A5x系6年／A25 4世代OS+5年セキュリティ）
+  galaxy_fold8_ultra: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: '公式OS 7世代 / セキュリティ更新 7年間',
+    osSupportEndYear: 2033
+  },
+  galaxy_fold8: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: '公式OS 7世代 / セキュリティ更新 7年間',
+    osSupportEndYear: 2033
+  },
+  galaxy_flip8: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: '公式OS 7世代 / セキュリティ更新 7年間',
+    osSupportEndYear: 2033
+  },
+  galaxy_s26_ultra: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: '公式OS 7世代 / セキュリティ更新 7年間',
+    osSupportEndYear: 2033
+  },
+  galaxy_s26_plus: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: '公式OS 7世代 / セキュリティ更新 7年間',
+    osSupportEndYear: 2033
+  },
+  galaxy_s26: {
+    osSupportEnd: '2033年頃まで',
+    osSupportDetail: '公式OS 7世代 / セキュリティ更新 7年間',
+    osSupportEndYear: 2033
+  },
+  galaxy_a57: {
+    osSupportEnd: '2032年頃まで',
+    osSupportDetail: '公式OS 6世代 / セキュリティ更新 6年間',
+    osSupportEndYear: 2032
+  },
+  galaxy_a25: {
+    osSupportEnd: '2030年頃まで',
+    osSupportDetail: '公式OS 4世代 / セキュリティ更新 5年間',
+    osSupportEndYear: 2030
+  },
+
+  // Google Pixel（公式7年間OS・セキュリティ保証）
+  pixel_11_pro_fold: {
+    osSupportEnd: '2033年秋頃まで',
+    osSupportDetail: '公式OS・セキュリティ更新 7年間保証',
+    osSupportEndYear: 2033
+  },
+  pixel_11_pro_xl: {
+    osSupportEnd: '2033年秋頃まで',
+    osSupportDetail: '公式OS・セキュリティ更新 7年間保証',
+    osSupportEndYear: 2033
+  },
+  pixel_11_pro: {
+    osSupportEnd: '2033年秋頃まで',
+    osSupportDetail: '公式OS・セキュリティ更新 7年間保証',
+    osSupportEndYear: 2033
+  },
+  pixel_11: {
+    osSupportEnd: '2033年秋頃まで',
+    osSupportDetail: '公式OS・セキュリティ更新 7年間保証',
+    osSupportEndYear: 2033
+  },
+  pixel_10a: {
+    osSupportEnd: '2033年春頃まで',
+    osSupportDetail: '公式OS・セキュリティ更新 7年間保証',
+    osSupportEndYear: 2033
+  },
+
+  // Sony Xperia（OS最大4回 / セキュリティ6年間）
+  xperia_1_viii: {
+    osSupportEnd: '2032年頃まで',
+    osSupportDetail: 'OS最大4回 / セキュリティ更新 6年間',
+    osSupportEndYear: 2032
+  },
+  xperia_10_viii: {
+    osSupportEnd: '2032年頃まで',
+    osSupportDetail: 'OS最大4回 / セキュリティ更新 6年間',
+    osSupportEndYear: 2032
+  },
+
+  // SHARP AQUOS（OS最大3回 / セキュリティ5年間）
+  aquos_r9_pro: {
+    osSupportEnd: '2029年12月頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 5年間',
+    osSupportEndYear: 2029
+  },
+  aquos_r11: {
+    osSupportEnd: '2031年頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 5年間',
+    osSupportEndYear: 2031
+  },
+  aquos_sense11: {
+    osSupportEnd: '2031年秋頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 5年間',
+    osSupportEndYear: 2031
+  },
+  aquos_wish6: {
+    osSupportEnd: '2031年頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 5年間',
+    osSupportEndYear: 2031
+  },
+
+  // FCNT arrows
+  arrows_alpha2: {
+    osSupportEnd: '2031年頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 5年間',
+    osSupportEndYear: 2031
+  },
+  arrows_we3: {
+    osSupportEnd: '2030年頃まで',
+    osSupportDetail: 'OS最大2〜3回 / セキュリティ更新 4年間',
+    osSupportEndYear: 2030
+  },
+
+  // OPPO
+  find_x9: {
+    osSupportEnd: '2031〜2032年頃まで',
+    osSupportDetail: 'OS最大5回 / セキュリティ更新 6年間',
+    osSupportEndYear: 2032
+  },
+  oppo_reno15a: {
+    osSupportEnd: '2030年頃まで',
+    osSupportDetail: 'OS最大2〜3回 / セキュリティ更新 4年間',
+    osSupportEndYear: 2030
+  },
+  oppo_reno13a: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS最大2回 / セキュリティ更新 約3〜4年間',
+    osSupportEndYear: 2029
+  },
+  oppo_a5: {
+    osSupportEnd: '2028年頃まで',
+    osSupportDetail: 'OS最大2回 / セキュリティ更新 3年間',
+    osSupportEndYear: 2028
+  },
+
+  // motorola
+  motorola_razr60_ultra: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 4年間',
+    osSupportEndYear: 2029
+  },
+  motorola_razr60d: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 4年間',
+    osSupportEndYear: 2029
+  },
+  motorola_edge60: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS最大3回 / セキュリティ更新 4年間',
+    osSupportEndYear: 2029
+  },
+  motorola_motog37: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS最大2回 / セキュリティ更新 3年間目安',
+    osSupportEndYear: 2029
+  },
+
+  // nubia (ZTE)
+  nubia_fold: {
+    osSupportEnd: '2029〜2030年頃まで',
+    osSupportDetail: 'OS最大2〜3回 / セキュリティ更新 約3〜4年間',
+    osSupportEndYear: 2029
+  },
+  nubia_flip3: {
+    osSupportEnd: '2029〜2030年頃まで',
+    osSupportDetail: 'OS最大2〜3回 / セキュリティ更新 約3〜4年間',
+    osSupportEndYear: 2029
+  },
+  nubia_s2: {
+    osSupportEnd: '2028〜2029年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約3年間',
+    osSupportEndYear: 2028
+  },
+  nubia_s2e: {
+    osSupportEnd: '2028〜2029年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約3年間',
+    osSupportEndYear: 2028
+  },
+
+  // その他（AI特化・京セラ法人/タフネス・Xiaomi）
+  natural_ai_phone: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS更新2回 / セキュリティ更新 3年間目安',
+    osSupportEndYear: 2029
+  },
+  digno_bx3: {
+    osSupportEnd: '2028年頃まで',
+    osSupportDetail: '法人長期供給 / セキュリティ更新 約4年間',
+    osSupportEndYear: 2028
+  },
+  torque_g07: {
+    osSupportEnd: '2030年頃まで',
+    osSupportDetail: 'OS最大2回 / セキュリティ更新 約4〜5年間',
+    osSupportEndYear: 2030
+  },
+  redmi_15: {
+    osSupportEnd: '2029〜2030年頃まで',
+    osSupportDetail: 'OS最大2回 / セキュリティ更新 4年間',
+    osSupportEndYear: 2029
+  },
+
+  // シニアスマホ
+  basio_active3: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約4年間',
+    osSupportEndYear: 2029
+  },
+  rakuraku_docomo: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約4〜5年間',
+    osSupportEndYear: 2029
+  },
+  rakuraku_lite_au: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約4〜5年間',
+    osSupportEndYear: 2029
+  },
+  rakuraku_a_ymobile: {
+    osSupportEnd: '2029年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約4〜5年間',
+    osSupportEndYear: 2029
+  },
+  simple_sumaho_8: {
+    osSupportEnd: '2030〜2031年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約4〜5年間',
+    osSupportEndYear: 2030
+  }
+};
+
+function buildBatteryLifeSummary(device) {
+  const txt = device.batteryText || '';
+  const hourMatch = txt.match(/最大\d+時間|約?\d+時間超?/);
+  const mahMatch = txt.match(/[\d,]+mAh/);
+  const dayMatch = txt.match(/丸?\d(?:〜\d|\.\d〜\d)?日間?|\d日近く|数日/);
+
+  if (hourMatch && mahMatch) return `${mahMatch[0]} / ${hourMatch[0]}`;
+  if (hourMatch) return `動画再生 ${hourMatch[0]}`;
+  if (mahMatch && dayMatch) return `${mahMatch[0]} / ${dayMatch[0]}持続`;
+  if (mahMatch) {
+    const num = parseInt(mahMatch[0].replace(/[^\d]/g, ''), 10);
+    if (num >= 6500) return `${mahMatch[0]}（超大容量）`;
+    if (num >= 5000) return `${mahMatch[0]}（大容量）`;
+    return mahMatch[0];
+  }
+  const batScore = Number(device.scores?.battery) || 3.5;
+  if (batScore >= 4.5) return '長時間スタミナ設計';
+  if (batScore >= 4.0) return '1日以上しっかり持続';
+  return '標準的な電池持ち';
+}
+
+function parseSupportEndYear(str, fallback = 2030) {
+  const matches = String(str || '').match(/20\d{2}/g);
+  if (!matches || matches.length === 0) return fallback;
+  return Number(matches[matches.length - 1]);
+}
+
 export function estimateCrossOsBenchmarks(device) {
   const gpu = Number(device.antutuGpuScore) || Math.round((Number(device.antutuScore) || 700000) * 0.25);
   const isIOS = device.maker === 'iPhone' || device.brand === 'Apple';
@@ -1662,6 +1958,7 @@ export function estimateCrossOsBenchmarks(device) {
 
 export function enrichDeviceSpecs(device) {
   const profile = BENCHMARK_PROFILES[device.id];
+  const supportProfile = OS_SUPPORT_PROFILES[device.id];
   const copy = { ...device, scores: { ...(device.scores || {}) } };
 
   if (copy.id === 'find_x9' && copy.maker === 'motorola') {
@@ -1699,6 +1996,20 @@ export function enrichDeviceSpecs(device) {
     copy.isFoldable ||
       (copy.design && (copy.design.style === 'fold-book' || copy.design.style === 'flip-clamshell'))
   );
+
+  // 電池持ちサマリー＆OSサポート終了時期
+  copy.batteryLifeSummary = copy.batteryLifeSummary || buildBatteryLifeSummary(copy);
+  const defaultSupportEnd = copy.os === 'iOS' ? '2032年頃まで' : '2030年頃まで';
+  const defaultSupportDetail =
+    copy.os === 'iOS'
+      ? 'iOS・セキュリティ更新 約6〜7年目安'
+      : 'OS更新2〜3回 / セキュリティ更新 約4年間目安';
+  copy.osSupportEnd = copy.osSupportEnd || supportProfile?.osSupportEnd || defaultSupportEnd;
+  copy.osSupportDetail = copy.osSupportDetail || supportProfile?.osSupportDetail || defaultSupportDetail;
+  copy.osSupportEndYear =
+    Number(copy.osSupportEndYear) ||
+    supportProfile?.osSupportEndYear ||
+    parseSupportEndYear(copy.osSupportEnd, copy.os === 'iOS' ? 2032 : 2030);
 
   return copy;
 }

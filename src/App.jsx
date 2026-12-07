@@ -294,6 +294,8 @@ export default function App() {
       telephotoZoom: Number(f.telephotoZoom) || 2.0,
       hasTelephoto: Number(f.telephotoZoom) >= 2.8,
       batteryText: f.batteryText,
+      osSupportEnd: f.osSupportEnd?.trim() || '',
+      osSupportDetail: f.osSupportDetail?.trim() || '',
       gameText: f.gameText,
       waterproof: f.waterproof,
       biometrics: f.biometrics,

@@ -409,6 +409,8 @@ export function buildCustomerMemoText({
     `■ おすすめ機種：${device.name}（${device.maker} / ${device.os}）`,
     `・価格帯目安：${proposalSummary.tierMeta.label}クラス（SIMフリー参考 ${device.price.toLocaleString()}円〜）`,
     `  ※キャリア・購入形態・キャンペーンにより実売価格は異なります`,
+    `・電池持ち：★${device.scores.battery.toFixed(1)}（${device.batteryText}）`,
+    `・OSサポート目安：${device.osSupportEnd}（${device.osSupportDetail}）`,
     `・性能目安：Geekbench 6 単体 ${device.geekbenchSingle.toLocaleString()} / 3DMark WLE ${device.threeDMarkWLE.toLocaleString()}（安定${device.threeDMarkStability}%） / AnTuTu約${Math.round(device.antutuScore / 10000)}万点`,
     `・対応補足：${proposalSummary.compatibility.label}`
   ];

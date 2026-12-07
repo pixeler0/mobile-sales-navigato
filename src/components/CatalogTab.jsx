@@ -225,6 +225,14 @@ export function CatalogTab({
                       <strong>カメラ:</strong> {d.hasTelephoto ? `[光学${d.telephotoZoom}x望遠] ` : ''}
                       {d.cameraText}
                     </div>
+                    <div className="truncate">
+                      <strong>電池持ち:</strong>{' '}
+                      <span className="font-bold text-emerald-800">★{d.scores.battery.toFixed(1)}</span> ・ {d.batteryText}
+                    </div>
+                    <div className="truncate">
+                      <strong>OSサポート:</strong>{' '}
+                      <span className="font-bold text-indigo-800">{d.osSupportEnd}</span>（{d.osSupportDetail}）
+                    </div>
                     <div className="flex flex-wrap gap-1 pt-0.5">
                       {d.carriers.map((c) => (
                         <span

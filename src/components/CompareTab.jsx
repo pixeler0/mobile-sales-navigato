@@ -90,6 +90,7 @@ export function CompareTab({
       maxRefresh: Math.max(...compareItems.map((d) => d.refreshRate || 60)),
       maxBrightness: Math.max(...compareItems.map((d) => d.brightness || 1000)),
       maxBat: Math.max(...compareItems.map((d) => d.scores.battery)),
+      maxSupportYear: Math.max(...compareItems.map((d) => d.osSupportEndYear || 0)),
       minWeight: Math.min(...compareItems.map((d) => d.weight))
     };
   }, [compareItems]);
@@ -745,6 +746,42 @@ export function CompareTab({
                       {d.hasTelephoto ? `専用光学${d.telephotoZoom}倍望遠` : '専用望遠なし'}
                     </div>
                     <div className="text-[11px] text-slate-600 mt-0.5">{d.cameraText}</div>
+                  </td>
+                ))}
+              </tr>
+
+              <tr>
+                <td className="sticky left-0 bg-white p-3 font-bold text-slate-700 border-r border-slate-200">
+                  電池持ち
+                </td>
+                {compareItems.map((d) => (
+                  <td
+                    key={d.id}
+                    className={`p-3 border-r border-slate-100 ${
+                      highlightBest && d.scores.battery === bestMetrics.maxBat ? bestClass : ''
+                    }`}
+                  >
+                    <div className="font-extrabold text-emerald-800">
+                      ★{d.scores.battery.toFixed(1)} ・ {d.batteryLifeSummary}
+                    </div>
+                    <div className="text-[11px] text-slate-600 mt-0.5">{d.batteryText}</div>
+                  </td>
+                ))}
+              </tr>
+
+              <tr>
+                <td className="sticky left-0 bg-white p-3 font-bold text-slate-700 border-r border-slate-200">
+                  OSサポート終了時期
+                </td>
+                {compareItems.map((d) => (
+                  <td
+                    key={d.id}
+                    className={`p-3 border-r border-slate-100 ${
+                      highlightBest && d.osSupportEndYear === bestMetrics.maxSupportYear ? bestClass : ''
+                    }`}
+                  >
+                    <div className="font-extrabold text-indigo-800">{d.osSupportEnd}</div>
+                    <div className="text-[11px] text-slate-600 mt-0.5">{d.osSupportDetail}</div>
                   </td>
                 ))}
               </tr>
