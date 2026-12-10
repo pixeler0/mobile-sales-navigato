@@ -227,7 +227,7 @@ export function CatalogTab({
                     </div>
                     <div className="truncate">
                       <strong>電池持ち:</strong>{' '}
-                      <span className="font-bold text-emerald-800">★{d.scores.battery.toFixed(1)}</span> ・ {d.batteryText}
+                      <span className="font-bold text-emerald-800">{d.batteryLifeSummary}</span>（{d.batteryText}）
                     </div>
                     <div className="truncate">
                       <strong>OSサポート:</strong>{' '}

@@ -1905,25 +1905,41 @@ export const OS_SUPPORT_PROFILES = {
   }
 };
 
+function formatMah(rawMah) {
+  const num = parseInt(String(rawMah).replace(/[^\d]/g, ''), 10);
+  return Number.isFinite(num) && num > 0 ? `${num.toLocaleString()}mAh` : '';
+}
+
 function buildBatteryLifeSummary(device) {
   const txt = device.batteryText || '';
-  const hourMatch = txt.match(/最大\d+時間|約?\d+時間超?/);
   const mahMatch = txt.match(/[\d,]+mAh/);
-  const dayMatch = txt.match(/丸?\d(?:〜\d|\.\d〜\d)?日間?|\d日近く|数日/);
+  const mahLabel = mahMatch ? formatMah(mahMatch[0]) : '';
 
-  if (hourMatch && mahMatch) return `${mahMatch[0]} / ${hourMatch[0]}`;
-  if (hourMatch) return `動画再生 ${hourMatch[0]}`;
-  if (mahMatch && dayMatch) return `${mahMatch[0]} / ${dayMatch[0]}持続`;
-  if (mahMatch) {
-    const num = parseInt(mahMatch[0].replace(/[^\d]/g, ''), 10);
-    if (num >= 6500) return `${mahMatch[0]}（超大容量）`;
-    if (num >= 5000) return `${mahMatch[0]}（大容量）`;
-    return mahMatch[0];
+  const videoMatch = txt.match(/連続動画再生\s*(最大\d+時間|約?\d+時間超?)/);
+  const simpleMaxHour = !txt.includes('1日10時間') && !txt.includes('連続待受') ? txt.match(/最大\d+時間/) : null;
+  const standbyMatch = txt.match(/連続待受\s*(約?\d+時間)/);
+  const txtForDays = txt.replace(/1日\d+時間[^\s、。で]*でも?/g, '');
+  const dayMatch = txtForDays.match(/(?:約|丸)?\d(?:\.\d)?(?:〜\d)?日間?(?:持続|安心)?|\d日近く|数日/);
+  const chargeMatch = txt.match(/(?:最大)?\d+W(?:急速|超急速|有線| SUPERVOOC| TurboPower)?/);
+
+  let endurance = '';
+  if (videoMatch) {
+    endurance = `動画再生 ${videoMatch[1]}`;
+  } else if (simpleMaxHour) {
+    endurance = `動画再生 ${simpleMaxHour[0]}`;
+  } else if (standbyMatch) {
+    endurance = `連続待受 ${standbyMatch[1]}`;
+  } else if (dayMatch) {
+    const cleanDay = dayMatch[0].replace(/(?:持続|安心)$/, '');
+    endurance = `${cleanDay}目安`;
+  } else if (chargeMatch) {
+    endurance = `${chargeMatch[0].trim()}充電`;
   }
-  const batScore = Number(device.scores?.battery) || 3.5;
-  if (batScore >= 4.5) return '長時間スタミナ設計';
-  if (batScore >= 4.0) return '1日以上しっかり持続';
-  return '標準的な電池持ち';
+
+  if (mahLabel && endurance) return `${mahLabel} / ${endurance}`;
+  if (mahLabel) return mahLabel;
+  if (endurance) return device.os === 'iOS' ? `${endurance}（容量非公表）` : endurance;
+  return '公称24時間以上目安';
 }
 
 function parseSupportEndYear(str, fallback = 2030) {
@@ -1998,7 +2014,7 @@ export function enrichDeviceSpecs(device) {
   );
 
   // 電池持ちサマリー＆OSサポート終了時期
-  copy.batteryLifeSummary = copy.batteryLifeSummary || buildBatteryLifeSummary(copy);
+  copy.batteryLifeSummary = buildBatteryLifeSummary(copy);
   const defaultSupportEnd = copy.os === 'iOS' ? '2032年頃まで' : '2030年頃まで';
   const defaultSupportDetail =
     copy.os === 'iOS'

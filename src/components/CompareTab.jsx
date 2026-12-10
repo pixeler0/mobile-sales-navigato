@@ -89,7 +89,6 @@ export function CompareTab({
       maxGpu: Math.max(...compareItems.map((d) => d.antutuGpuScore || 0)),
       maxRefresh: Math.max(...compareItems.map((d) => d.refreshRate || 60)),
       maxBrightness: Math.max(...compareItems.map((d) => d.brightness || 1000)),
-      maxBat: Math.max(...compareItems.map((d) => d.scores.battery)),
       maxSupportYear: Math.max(...compareItems.map((d) => d.osSupportEndYear || 0)),
       minWeight: Math.min(...compareItems.map((d) => d.weight))
     };
@@ -752,17 +751,12 @@ export function CompareTab({
 
               <tr>
                 <td className="sticky left-0 bg-white p-3 font-bold text-slate-700 border-r border-slate-200">
-                  電池持ち
+                  電池持ち（容量・公称目安）
                 </td>
                 {compareItems.map((d) => (
-                  <td
-                    key={d.id}
-                    className={`p-3 border-r border-slate-100 ${
-                      highlightBest && d.scores.battery === bestMetrics.maxBat ? bestClass : ''
-                    }`}
-                  >
+                  <td key={d.id} className="p-3 border-r border-slate-100">
                     <div className="font-extrabold text-emerald-800">
-                      ★{d.scores.battery.toFixed(1)} ・ {d.batteryLifeSummary}
+                      {d.batteryLifeSummary}
                     </div>
                     <div className="text-[11px] text-slate-600 mt-0.5">{d.batteryText}</div>
                   </td>

@@ -567,7 +567,7 @@ export function DevicesTab({
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] font-bold">
                           <span className="inline-flex items-center gap-1 text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md tabular-nums">
                             <BatteryCharging className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                            電池 ★{d.scores.battery.toFixed(1)}・{d.batteryLifeSummary}
+                            電池: {d.batteryLifeSummary}
                           </span>
                           <span className="inline-flex items-center gap-1 text-indigo-800 bg-indigo-50 border border-indigo-200/80 px-2 py-0.5 rounded-md tabular-nums">
                             <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
@@ -667,7 +667,7 @@ export function DevicesTab({
                         <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-700">
                           <div><strong className="text-slate-900">画面:</strong> {d.displayText}</div>
                           <div><strong className="text-slate-900">カメラ:</strong> {d.cameraText}</div>
-                          <div><strong className="text-slate-900">電池持ち:</strong> ★{d.scores.battery.toFixed(1)} / {d.batteryText}</div>
+                          <div><strong className="text-slate-900">電池持ち:</strong> {d.batteryText}</div>
                           <div><strong className="text-slate-900">OSサポート終了時期:</strong> {d.osSupportEnd}（{d.osSupportDetail}）</div>
                           <div><strong className="text-slate-900">ゲーム所見:</strong> {d.gameText}</div>
                           <div><strong className="text-slate-900">microSD:</strong> {d.sdCard}</div>

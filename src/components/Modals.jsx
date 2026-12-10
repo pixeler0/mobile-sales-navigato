@@ -100,7 +100,7 @@ export function RubricModal({ open, onClose }) {
     {
       axis: '電池持ち・価格コスパ',
       stars: [
-        '電池 ★5.0: 5,000〜7,000mAh級 / Pro Max / 省電力Pro IGZO長期駆動',
+        '電池持ち: 主観★評価は行わず、バッテリー容量（mAh）＋メーカー公称の駆動目安をそのまま表示',
         'コスパ ★5.0: 同性能帯で圧倒的に安価（2〜8万円台の高完成度機）'
       ]
     }
@@ -717,7 +717,7 @@ export function ProposalMemoModal({
       lines.push(`■ おすすめ機種：${selectedDevice.name}（${selectedDevice.os}）`);
       lines.push(`・SIMフリー参考価格：${selectedDevice.price.toLocaleString()}円〜（※キャリア実売・返却プログラムにより変動）`);
       lines.push(`・主な特徴：重量${selectedDevice.weight}g / ${selectedDevice.refreshRate}Hz / ${selectedDevice.hasTelephoto ? `光学${selectedDevice.telephotoZoom}倍望遠` : '標準カメラ'}`);
-      lines.push(`・電池持ち：★${selectedDevice.scores.battery.toFixed(1)}（${selectedDevice.batteryText}）`);
+      lines.push(`・電池持ち：${selectedDevice.batteryText}`);
       lines.push(`・OSサポート目安：${selectedDevice.osSupportEnd}（${selectedDevice.osSupportDetail}）`);
       lines.push(`・OS共通ベンチ：Geekbench 6 単体 ${selectedDevice.geekbenchSingle.toLocaleString()} / 3DMark WLE ${selectedDevice.threeDMarkWLE.toLocaleString()}`);
       lines.push('');
