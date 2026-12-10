@@ -455,9 +455,6 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       if (row.denkiExclusive) {
         if (bbDiscAmount >= denkiDiscAmount && bbDiscAmount >= famDiscAmount && bbDiscAmount > 0) {
           discounts.push({ name: '自宅・光セット割', amount: bbDiscAmount });
-          if (row.carrierKey === 'ymobile' && hasDenkiMatch) {
-            discounts.push({ name: 'おうち割 でんきセット(A)', amount: 110 });
-          }
         } else if (denkiDiscAmount >= famDiscAmount && denkiDiscAmount > 0) {
           discounts.push({
             name:

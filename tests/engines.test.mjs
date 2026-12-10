@@ -726,3 +726,124 @@ test('Combined proposal & customer memo generation (plan billing + SIM-free devi
   })[0];
   assert.equal(teleTop.hasTelephoto, true, 'Telephoto persona ranks optical telephoto device #1');
 });
+
+test('2026-12 audit corrections: SoftBank/Y!mobile/au U18/LINEMO plans & device specs/prices', () => {
+  const baseInput = {
+    dataGB: 100,
+    ageGroup: 'adult',
+    broadband: 'softbank',
+    denki: 'softbank',
+    docomoYears: 'none',
+    familyCarrier: 'softbank',
+    familyCount: 3,
+    card: 'paypay',
+    callType: 'none',
+    allowAppCall: false,
+    monthlySpend: 40000,
+    currentBill: 9000,
+    zouryoMode: 'auto',
+    upgradeFrom: 'none',
+    sbOuchiSumahoWari: false,
+    needs: {}
+  };
+
+  // 1. SoftBank テイガク無制限 & ペイトク2: PayPayカード通常 -330円, ペイトク2 ゴールド還元 +10%
+  const sbNormalRes = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, baseInput);
+  const teigaku = sbNormalRes.find((p) => p.id === 'sb_teigaku');
+  const peitokuNormal = sbNormalRes.find((p) => p.id === 'sb_peitoku2');
+  assert.ok(teigaku.discounts.some((d) => d.name.includes('カード') && d.amount === 330));
+  assert.ok(peitokuNormal.discounts.some((d) => d.name.includes('カード') && d.amount === 330));
+
+  const peitokuGold = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    card: 'paypay_gold',
+    monthlySpend: 30000
+  }).find((p) => p.id === 'sb_peitoku2');
+  assert.equal(peitokuGold.perkValue, 3000, 'Peitoku 2 Gold +10% on 30,000 yen = 3,000pt');
+
+  // 2. Y!mobile シンプル3 S/M: Sはでんき割対象外、Mは光割適用時にでんき(A)-110円を重複させない
+  const ymS = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    dataGB: 5,
+    broadband: 'none',
+    familyCarrier: 'none',
+    familyCount: 1,
+    card: 'none',
+    denki: 'softbank'
+  }).find((p) => p.id === 'ymobile_simple3_s');
+  assert.equal(ymS.monthlyPayment, 3278, 'Simple 3 S gets no Denki discount');
+
+  const ymM = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    dataGB: 20,
+    broadband: 'softbank',
+    denki: 'softbank',
+    card: 'paypay_gold'
+  }).find((p) => p.id === 'ymobile_simple3_m');
+  assert.equal(
+    ymM.discounts.some((d) => d.name.includes('でんきセット(A)')),
+    false,
+    'Simple 3 M does not stack Denki Set (A) -110 on top of broadband discount'
+  );
+  assert.equal(ymM.monthlyPayment, 1958, 'Simple 3 M + SB BB + PayPay Gold = 1,958');
+
+  // 3. au U18応援キャンペーン (〜10GB 1,078円 / 10〜20GB 2,728円) & 架空-1,650円割の削除
+  const auU18At10 = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    dataGB: 10,
+    ageGroup: 'u18',
+    broadband: 'au',
+    denki: 'none',
+    familyCarrier: 'au',
+    familyCount: 3,
+    card: 'aupay'
+  });
+  const u18Low = auU18At10.find((p) => p.id === 'au_u18_value_3gb');
+  assert.ok(u18Low, 'au_u18_value_3gb covers up to 10GB under U18 Support Campaign');
+  assert.equal(u18Low.monthlyPayment, 1078);
+  const auValuelink = auU18At10.find((p) => p.id === 'au_valuelink_unlim');
+  assert.equal(auValuelink.limitedDiscounts.length, 0, 'no nonexistent -1,650 discount on au Value Link');
+
+  const u18High = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+    ...baseInput,
+    dataGB: 15,
+    ageGroup: 'u18',
+    broadband: 'au',
+    denki: 'none',
+    familyCarrier: 'au',
+    familyCount: 3,
+    card: 'aupay'
+  }).find((p) => p.id === 'au_u18_value_20gb');
+  assert.equal(u18High.firstYearPayment, 2728, 'no nonexistent -1,650 discount on au U18 Value 20GB');
+
+  // 4. LINEMO 海外あんしん定額 無料対応
+  for (const id of ['linemo_best_3gb', 'linemo_best_10gb', 'linemo_best_v']) {
+    const row = INITIAL_SPREADSHEET_ROWS.find((r) => r.id === id);
+    assert.equal(row.hasOverseasFree, true, `${id} supports free overseas roaming`);
+  }
+
+  // 5. 端末スペック・2026年10月価格改定の反映チェック
+  const byId = (id) => INITIAL_DEVICES.find((d) => d.id === id);
+  assert.equal(byId('pixel_10a').price, 92800);
+  assert.equal(byId('pixel_10a').cpu, 'Google Tensor G4');
+  assert.equal(byId('pixel_10a').brightness, 3000);
+  assert.equal(byId('galaxy_s26_plus').price, 192130);
+  assert.equal(byId('galaxy_s26_ultra').price, 239800);
+  assert.equal(byId('basio_active3').brand, '京セラ (KYOCERA)');
+  assert.equal(byId('arrows_we3').cpu, 'MediaTek Dimensity 6300');
+  assert.equal(byId('arrows_we3').refreshRate, 120);
+  assert.equal(byId('redmi_15').cpu, 'Snapdragon 6s Gen 3');
+  assert.equal(byId('redmi_15').refreshRate, 144);
+  assert.ok(byId('redmi_15').batteryText.includes('7,000mAh'));
+  assert.equal(byId('aquos_r11').sdCard, '非対応');
+  assert.equal(byId('aquos_r11').hasTelephoto, true);
+  assert.equal(byId('aquos_sense11').osSupportEndYear, 2032);
+  assert.equal(byId('natural_ai_phone').hasTelephoto, true);
+  assert.ok(byId('natural_ai_phone').waterproof.includes('IP54'));
+  assert.equal(byId('nubia_s2').cpu, 'UNISOC T8100');
+  assert.equal(byId('nubia_flip3').cpu, 'MediaTek Dimensity 7400X');
+  assert.equal(byId('nubia_fold').hasTelephoto, false);
+  assert.equal(byId('motorola_edge60').price, 59800);
+  assert.deepEqual(byId('motorola_edge60').carriers, ['uq']);
+});
+

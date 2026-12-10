@@ -42,7 +42,7 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
       badge: 'AnTuTu総合点トリック見抜き',
       devices: ['pixel_11', 'arrows_alpha2', 'arrows_we3'].map(byId).filter(Boolean),
       takeaway:
-        'Pixel 11はAI特化のため総合199万でも3DMark WLEは約3,310点（S26の約半分）。一方、arrows Alpha 2は8万円台ながらWLE 3,079点・安定85%でPixelに迫る実力。逆にarrows We3は総合75万でもWLE 360点のため2D・SNS向けとご案内するのが的確です。',
+        'Pixel 11はAI特化のため総合193万でも3DMark WLEは約3,260点（S26の約半分）。一方、arrows Alpha 2は8万円台ながらWLE 3,079点・安定85%でPixelに迫る実力。逆にarrows We3は総合61万でもWLE 380点のため2D・SNS向けとご案内するのが的確です。',
       presetIds: ['pixel_11', 'arrows_alpha2', 'arrows_we3', 'aquos_sense11']
     }
   ];
@@ -158,7 +158,7 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
               <strong>主要アプリの非対応化</strong>：LINE・銀行アプリ・マイナンバー関連などは古いOSを順次サポート終了するため、本体が動いても使えなくなります。
             </li>
             <li>
-              <strong>長期利用の実質コスパ</strong>：本体価格が安くてもサポート残りが2〜3年だと買い替えが早まります。長く安心して使いたい方には、<strong>Pixel／Galaxy（最長7年）・iPhone（約6〜7年目安）・Xperia（6年）・AQUOS（5年）</strong>などの長期サポート機を案内するのが的確です。
+              <strong>長期利用の実質コスパ</strong>：本体価格が安くてもサポート残りが2〜3年だと買い替えが早まります。長く安心して使いたい方には、<strong>Pixel／Galaxy（最長7年）・iPhone（約6〜7年目安）・Xperia（6年）・AQUOS（5〜6年）</strong>などの長期サポート機を案内するのが的確です。
             </li>
           </ul>
           <div className="bg-indigo-50 border border-indigo-200/80 rounded-xl p-2.5 text-indigo-950 font-semibold leading-relaxed">

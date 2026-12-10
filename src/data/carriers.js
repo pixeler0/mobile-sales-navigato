@@ -161,7 +161,7 @@ export const MAKER_GUIDE_INFO = [
     badge: 'カメラ・音響・microSD＆ジャック搭載',
     color: 'blue',
     summary: 'ソニーのカメラ技術（α）・映像技術（BRAVIA）・音響技術（WALKMAN）を結集。ハイエンドでも「イヤホンジャック」「工具不要microSDスロット」「ノッチなし画面」を貫く唯一無二の存在。',
-    pros: ['Xperia 1 VIIIは85-200mm連続光学ズーム望遠と最高峰SD 8 Elite Gen 5（3DMark 6,900点＋高安定率）を搭載', '全機種で最大2TBのmicroSDXCカードと有線イヤホンジャックに対応', '直接給電(HSパワーコントロール)＆フロントステレオスピーカーがゲームにも優秀'],
+    pros: ['Xperia 1 VIIIは48MP 70mm単焦点望遠（大型1/1.56型センサー）と最高峰SD 8 Elite Gen 5（3DMark 6,900点＋高安定率）を搭載', '全機種で最大2TBのmicroSDXCカードと有線イヤホンジャックに対応', '直接給電(HSパワーコントロール)＆フロントステレオスピーカーがゲームにも優秀'],
     cons: ['1 VIIIはソニーストア定価23.5万円〜、10 VIIIも9.9万円と他社同クラスより価格が高め', '生体認証が側面指紋認証のみ（顔認証非搭載）'],
     recommendFor: '音楽・映画・カメラにこだわる人、ハイエンド機でもSDカードや有線イヤホンを使いたい人'
   },
@@ -172,7 +172,7 @@ export const MAKER_GUIDE_INFO = [
     badge: 'Pro IGZO省電力・高安定性',
     color: 'sky',
     summary: '省電力と滑らかさを両立する「Pro IGZO OLED」ディスプレイと国内ユーザーのツボを押さえた安心設計。sense11は157g・7.6mmの薄型軽量ボディと3DMark負荷維持率99%の発熱しにくさ、6年セキュリティ更新が魅力。',
-    pros: ['アイドリングストップ機能付きPro IGZO画面（sense11はピーク3000nit）で電池持ちが非常に良い', 'sense11（157g・7.6mm）など軽量・99%近い熱安定率・IP69＆MIL規格耐衝撃・泡ハンドソープ洗い対応', 'マスク対応顔認証＋指紋認証、microSD最大2TB対応（R9 pro除く）など実用性抜群'],
+    pros: ['アイドリングストップ機能付きPro IGZO画面（sense11はピーク3000nit）で電池持ちが非常に良い', 'sense11（157g・7.6mm）など軽量・99%近い熱安定率・IP69＆MIL規格耐衝撃・泡ハンドソープ洗い対応', 'マスク対応顔認証＋指紋認証、microSD最大2TB対応（R9 pro / R11除く）など実用性抜群'],
     cons: ['R9 proやsense11は同価格帯の他社機比でGPU性能（3DMark WLE）が控えめなため、重い3Dゲーム最高設定には不向き'],
     recommendFor: '電池持ちと軽さ・丈夫さを重視する人、ライカ監修の自然なカメラ画質を楽しみたい人'
   },
@@ -194,7 +194,7 @@ export const MAKER_GUIDE_INFO = [
     badge: '7000mAh超大容量電池＆高コスパ',
     color: 'teal',
     summary: 'ミドル定番の「Reno A」シリーズが有名。最新のReno15 AやフラッグシップのFind X9では、薄型ボディに「7,000mAh」のシリコンカーボン超大容量バッテリーとおサイフケータイを搭載。',
-    pros: ['Find X9は149,800円でDimensity 9500（3DMark WLE 7,184点）＆7000mAh＆ハッセルブラッド3倍望遠を全載せ', 'Reno15 Aは7000mAh超大容量バッテリー＋FeliCa＋防水防塵で抜群のスタミナ', 'AI消しゴムや急速充電など日常の快適機能が充実'],
+    pros: ['Find X9は149,800円でDimensity 9500（3DMark WLE 7,184点）＆7025mAh＆ハッセルブラッド3倍望遠を全載せ', 'Reno15 Aは7000mAh超大容量バッテリー＋80W急速充電＋FeliCa＋防水防塵で抜群のスタミナ', 'AI消しゴムや急速充電など日常の快適機能が充実'],
     cons: ['Reno15 A / 13 AはSoCがSnapdragon 6 Gen 1（WLE約720点）のため、重い3Dゲームには向かない'],
     recommendFor: 'モバイルバッテリーを持ち歩きたくない電池持ち最優先の人、15万円前後で最高性能ハイエンド（Find X9）が欲しい人'
   },
@@ -205,7 +205,7 @@ export const MAKER_GUIDE_INFO = [
     badge: '縦折りrazrシリーズ＆急速充電ミドル',
     color: 'purple',
     summary: '閉じたままアプリが使える縦折り「motorola razr 60 / 60 Ultra」、光学3倍望遠の高コスパミドル「edge 60」、PANTONEカラー＆MIL規格・5,200mAh搭載のエントリー「moto g37 / g37j」を展開。',
-    pros: ['razr 60 / 60 Ultraは3.6〜4.0 inchの大型外画面を備えたファッショナブルな縦折りスマホ（おサイフ対応）', 'edge 60は7万円台で「光学3倍望遠カメラ」とIP68/IP69防水を備えた高コスパ機', 'moto g37 / g37jは6.7インチ120Hz・5,200mAh・IP64・MIL規格・おサイフ対応でコスパ抜群（ドコモ/SB版はRAM 8GB）'],
+    pros: ['razr 60 / 60 Ultraは3.6〜4.0 inchの大型外画面を備えたファッショナブルな縦折りスマホ（おサイフ対応）', 'edge 60は5〜6万円台で「光学3倍望遠カメラ」とIP68/IP69防水を備えた高コスパ機', 'moto g37 / g37jは6.7インチ120Hz・5,200mAh・IP64・MIL規格・おサイフ対応でコスパ抜群（ドコモ/SB版はRAM 8GB）'],
     cons: ['razr 60無印やedge 60はDimensity 7400系（WLE約1,000点）のため、重い3Dゲームよりは日常・カメラ向き'],
     recommendFor: 'おしゃれな縦折りスマホ（razr）を使いたい人、ミドル価格帯で光学3倍ズームが欲しい人'
   },
@@ -215,8 +215,8 @@ export const MAKER_GUIDE_INFO = [
     os: 'Android',
     badge: '圧倒的な低価格・高コスパ折りたたみ',
     color: 'rose',
-    summary: 'Y!mobile等を中心に展開。2万円台でおサイフ・防水を備えた「nubia S2 / S2e」や、6万円台の縦折り「nubia Flip 3」、13万円台の横折り「nubia Fold」など価格破壊モデルを展開。',
-    pros: ['他社の半額近い価格で折りたたみスマホ（Flip 3 / Fold）や大画面エントリー機が手に入る', 'nubia Foldは6560mAh超大容量バッテリー＋Snapdragon 8 Elite（WLE 5,850点）搭載', '全機種おサイフケータイ（FeliCa）にしっかり対応'],
+    summary: 'Y!mobile等を中心に展開。2万円台でおサイフ・防水を備えた「nubia S2 / S2e」や、6万円台の縦折り「nubia Flip 3」、17万円台の横折り「nubia Fold」など高コスパモデルを展開。',
+    pros: ['他社より大幅に抑えた価格で折りたたみスマホ（Flip 3 / Fold）や大画面エントリー機が手に入る', 'nubia Foldは6560mAh超大容量バッテリー＋Snapdragon 8 Elite（WLE 5,850点）搭載', '全機種おサイフケータイ（FeliCa）にしっかり対応'],
     cons: ['Fold / Flip 3は防水がIPX4（生活防水レベル）でワイヤレス充電非対応'],
     recommendFor: 'とにかく安くスマホや折りたたみ機を手に入れたい人、Y!mobileユーザー'
   },
@@ -226,14 +226,14 @@ export const MAKER_GUIDE_INFO = [
     os: 'Android',
     badge: '個性派・超高耐久・AI特化',
     color: 'amber',
-    summary: '電池パック交換可能で海水・2m落下に耐える最強タフネス「TORQUE G07」、ビジネス高耐久「DIGNO BX3」、1億画素大画面エントリー「Redmi 15 5G」、AI特化「Natural AI Phone」を収録。',
-    pros: ['TORQUE G07は現代で唯一の「予備バッテリー着脱交換式」＆90%高い熱安定性のタフネス機', 'Redmi 15 5Gは3万円台で6.79 inch大画面＆108MPカメラ＆Snapdragon 6s Gen 4搭載'],
+    summary: '電池パック交換可能で海水・2m落下に耐える最強タフネス「TORQUE G07」、ビジネス高耐久「DIGNO BX3」、7,000mAh超大容量＆6.9インチ大画面「Redmi 15 5G」、AI特化「Natural AI Phone」を収録。',
+    pros: ['TORQUE G07は現代で唯一の「予備バッテリー着脱交換式」＆90%高い熱安定性のタフネス機', 'Redmi 15 5Gは3万円台で6.9 inch 144Hz大画面＆7,000mAh超大容量バッテリー＆50MPカメラ搭載'],
     cons: ['DIGNO BX3は法人・業務向け設計のためFeliCa非対応'],
-    recommendFor: '登山・釣り・バイク・現場作業で最強の頑丈さを求める人（TORQUE）、大画面コスパ機を求める人'
+    recommendFor: '登山・釣り・バイク・現場作業で最強の頑丈さを求める人（TORQUE）、大画面・超大容量電池コスパ機を求める人'
   },
   {
     maker: 'シニアスマホ',
-    company: 'FCNT（らくらく） / SHARP（BASIO・シンプルスマホ）',
+    company: 'FCNT（らくらく） / 京セラ（BASIO） / SHARP（シンプルスマホ）',
     os: 'Android (専用かんたんUI)',
     badge: '物理ボタン・大きな文字・迷惑電話対策',
     color: 'emerald',
@@ -286,7 +286,7 @@ export const BENCHMARK_EXPLAINER = [
     metric: 'AnTuTu (総合 / GPU単体)',
     scope: 'Android同一世代内の参考＋GPU抜き出し',
     meaning: 'CPU・GPU・メモリ・UXを合算した総合指標（※iOSとAndroidでは計測方式・GPUエンジンが異なるため単純比較不可）',
-    salesTip: 'Pixel 11 (総合199万 / WLE 3,310) や arrows We3 (総合75万 / WLE 360) のように「総合点の割にGPUだけ弱い機種」を見抜き、3Dゲーム用途でミスマッチを防ぐためにGPU単体欄を併記しています。',
+    salesTip: 'Pixel 11 (総合193万 / WLE 3,260) や arrows We3 (総合61万 / WLE 380) のように「総合点の割にGPUだけ弱い機種」を見抜き、3Dゲーム用途でミスマッチを防ぐためにGPU単体欄を併記しています。',
     thresholds: 'AnTuTu GPU: 100万+ 最高設定 / 50万〜99万 中〜高画質 / 15万以下 2D・SNS中心'
   }
 ];

@@ -29,7 +29,7 @@ import {
   ProposalMemoModal
 } from './components/Modals.jsx';
 
-const STORAGE_KEY_DEVICES = 'sim_custom_devices_v11';
+const STORAGE_KEY_DEVICES = 'sim_custom_devices_v12';
 const STORAGE_KEY_IMAGES = 'sim_custom_images_v2';
 
 function safeReadStorage(key, fallback) {
