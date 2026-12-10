@@ -273,7 +273,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約147.6 × 71.6 × 7.80 mm',
     weight: 170,
     otherText: '超広角2眼＋カメラコントロール＋Dynamic Island搭載（チップ性能は17eが上）/ Apple公式139,800円(128GB)',
-    carriers: ['docomo', 'au', 'softbank', 'ymobile', 'uq'],
+    carriers: ['docomo', 'au', 'softbank', 'ymobile'],
     scores: { cpu: 4.5, game: 4.0, camera: 4.0, telephoto: 2.5, battery: 4.0, cost: 3.5 },
     design: { style: 'iphone-dual', bodyColor: '#2563eb', accentColor: '#93c5fd', screenColor: '#0f172a' }
   },
@@ -500,7 +500,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約161.5 × 76.8 × 6.9 mm',
     weight: 179,
     otherText: '厚さ6.9mm・179gへ薄型軽量化した人気ミドル機 / 6世代OSアップデート保証',
-    carriers: ['docomo', 'au', 'softbank', 'uq'],
+    carriers: ['docomo', 'softbank'],
     scores: { cpu: 4.0, game: 3.5, camera: 4.0, telephoto: 2.5, battery: 4.5, cost: 4.5 },
     design: { style: 'galaxy-s', bodyColor: '#a855f7', accentColor: '#d8b4fe', screenColor: '#3b0764' }
   },
@@ -757,7 +757,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約153.0 × 72.0 × 8.3 mm',
     weight: 168,
     otherText: '168g軽量スリム / 3.5mmイヤホンジャック搭載 / フロントステレオスピーカー',
-    carriers: ['docomo', 'au', 'softbank', 'uq'],
+    carriers: ['docomo', 'au', 'softbank'],
     scores: { cpu: 3.0, game: 2.5, camera: 3.5, telephoto: 2.5, battery: 5.0, cost: 3.0 },
     design: { style: 'xperia-mid', bodyColor: '#0ea5e9', accentColor: '#7dd3fc', screenColor: '#0c4a6e' }
   },
@@ -820,8 +820,8 @@ export const RAW_INITIAL_DEVICES = [
     felica: '対応 (おサイフケータイ)',
     dimensions: '約156.0 × 74.0 × 8.9 mm',
     weight: 195,
-    otherText: 'MIL規格耐衝撃 / 大型スピーカーBOX搭載 / microSD非対応',
-    carriers: ['docomo', 'au', 'softbank'],
+    otherText: 'MIL規格耐衝撃 / 大型スピーカーBOX搭載 / microSD非対応（※auはオンライン「au Flex Style」SIMフリー枠のみ）',
+    carriers: ['docomo', 'softbank'],
     scores: { cpu: 4.5, game: 4.5, camera: 4.5, telephoto: 4.5, battery: 5.0, cost: 4.0 },
     design: { style: 'aquos-r', bodyColor: '#16a34a', accentColor: '#86efac', screenColor: '#052e16' }
   },
@@ -871,9 +871,9 @@ export const RAW_INITIAL_DEVICES = [
     antutuScore: 612500,
     antutuGpuScore: 44000,
     antutu: '612,500点 (CPU:23.5万 / GPU:4.4万 / MEM:17.5万 / UX:15.8万)',
-    refreshRate: 90,
+    refreshRate: 120,
     brightness: 1000,
-    displayText: '6.6 inch なめらかハイスピード液晶 (90Hz駆動 / アウトドアビュー対応)',
+    displayText: '6.6 inch なめらかハイスピード液晶 (最大120Hz駆動 / アウトドアビュー対応)',
     cameraText: '50.1MPシングルカメラ（SHARP画質エンジンProPix lite搭載）',
     telephotoZoom: 1.0,
     hasTelephoto: false,
@@ -884,8 +884,8 @@ export const RAW_INITIAL_DEVICES = [
     felica: '対応 (おサイフケータイ)',
     dimensions: '約165.0 × 76.0 × 8.3 mm',
     weight: 189,
-    otherText: 'ハンドソープ丸洗い可・コンクリート落下耐衝撃 / ジュニアモード・かんたんモード対応',
-    carriers: ['docomo', 'au', 'softbank', 'ymobile', 'uq'],
+    otherText: 'ハンドソープ丸洗い可・コンクリート落下耐衝撃 / ジュニアモード・かんたんモード対応 / 個人向け店頭取扱はワイモバイル（＋楽天モバイル・SIMフリー）',
+    carriers: ['ymobile'],
     scores: { cpu: 2.5, game: 2.0, camera: 3.0, telephoto: 1.5, battery: 5.0, cost: 5.0 },
     design: { style: 'entry-simple', bodyColor: '#64748b', accentColor: '#cbd5e1', screenColor: '#1e293b' }
   },
@@ -916,8 +916,8 @@ export const RAW_INITIAL_DEVICES = [
     felica: '対応 (おサイフケータイ)',
     dimensions: '約155.0 × 72.0 × 8.6 mm',
     weight: 187,
-    otherText: 'Exliderスクロール＆自律神経活性度測定 / 泡ハンドソープ丸洗い・アルコール除菌対応',
-    carriers: ['docomo', 'au'],
+    otherText: 'Exliderスクロール＆自律神経活性度測定 / 泡ハンドソープ丸洗い・アルコール除菌対応（※店頭キャリア版はドコモ・楽天。au/SB/YMはオンラインSIMフリー枠のみ）',
+    carriers: ['docomo'],
     scores: { cpu: 4.5, game: 4.0, camera: 4.0, telephoto: 2.5, battery: 4.5, cost: 5.0 },
     design: { style: 'oppo-oval', bodyColor: '#1e293b', accentColor: '#38bdf8', screenColor: '#0f172a' }
   },
@@ -949,7 +949,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約155.5 × 72.9 × 8.9 mm',
     weight: 189,
     otherText: '泡ハンドソープ丸洗い / アルコール除菌 / 迷惑電話対策・シンプルモード対応',
-    carriers: ['docomo', 'au', 'softbank', 'ymobile', 'uq'],
+    carriers: ['docomo', 'au', 'uq'],
     scores: { cpu: 2.5, game: 2.0, camera: 3.0, telephoto: 1.5, battery: 5.0, cost: 4.5 },
     design: { style: 'entry-simple', bodyColor: '#1d4ed8', accentColor: '#60a5fa', screenColor: '#172554' }
   },
@@ -981,7 +981,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約158.0 × 75.0 × 8.1 mm',
     weight: 195,
     otherText: '厚さ8.1mm・195gに7,000mAhモンスターバッテリーを収めた超スタミナミドル機',
-    carriers: ['ymobile', 'uq', 'softbank'],
+    carriers: ['ymobile', 'uq'],
     scores: { cpu: 3.0, game: 2.5, camera: 4.0, telephoto: 2.5, battery: 5.0, cost: 4.5 },
     design: { style: 'oppo-oval', bodyColor: '#0d9488', accentColor: '#5eead4', screenColor: '#042f2e' }
   },
@@ -1013,7 +1013,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約162.0 × 75.0 × 7.8 mm',
     weight: 192,
     otherText: '5,800mAh大容量＆IP68/IP69防水対応の高コスパ旧世代ミドル',
-    carriers: ['ymobile', 'uq'],
+    carriers: ['au', 'ymobile', 'uq'],
     scores: { cpu: 3.0, game: 2.0, camera: 3.5, telephoto: 1.5, battery: 4.5, cost: 5.0 },
     design: { style: 'oppo-oval', bodyColor: '#0284c7', accentColor: '#7dd3fc', screenColor: '#082f49' }
   },
@@ -1078,7 +1078,7 @@ export const RAW_INITIAL_DEVICES = [
     weight: 199,
     otherText: '【縦折り折りたたみスマホ】7.0 inchメイン＋4.0 inchフルカバー画面 / PANTONE認証デザイン',
     isFoldable: true,
-    carriers: ['au', 'softbank'],
+    carriers: ['au'],
     scores: { cpu: 5.0, game: 4.0, camera: 4.5, telephoto: 2.5, battery: 4.5, cost: 3.5 },
     design: { style: 'flip-clamshell', bodyColor: '#be123c', accentColor: '#fda4af', screenColor: '#4c0519' }
   },
@@ -1206,8 +1206,8 @@ export const RAW_INITIAL_DEVICES = [
     felica: '対応 (Findシリーズ初のおサイフケータイ対応)',
     dimensions: '約157.0 × 74.0 × 7.9 mm',
     weight: 203,
-    otherText: '149,800円で7025mAh電池・ハッセルブラッド3眼・FeliCa・最高峰SoCを全載せした超コスパフラッグシップ',
-    carriers: ['au', 'softbank'],
+    otherText: '149,800円で7025mAh電池・ハッセルブラッド3眼・FeliCa・最高峰SoCを全載せした超コスパフラッグシップ（※SBはオンライン「SoftBank Free Style」のみ）',
+    carriers: ['au'],
     scores: { cpu: 5.0, game: 5.0, camera: 5.0, telephoto: 4.5, battery: 5.0, cost: 5.0 },
     design: { style: 'xiaomi-ultra', bodyColor: '#1e293b', accentColor: '#cbd5e1', screenColor: '#09090b' }
   },
@@ -1337,7 +1337,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約167.0 × 77.0 × 8.2 mm',
     weight: 194,
     otherText: '2万円台の超低価格エントリー（法人向け展開） / 防犯ブザー機能・シンプルモード搭載',
-    carriers: ['ymobile'],
+    carriers: ['softbank', 'ymobile'],
     scores: { cpu: 2.0, game: 1.5, camera: 2.5, telephoto: 1.5, battery: 4.5, cost: 5.0 },
     design: { style: 'entry-simple', bodyColor: '#475569', accentColor: '#cbd5e1', screenColor: '#1e293b' }
   },
@@ -1401,7 +1401,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約157.0 × 72.0 × 10.9 mm',
     weight: 180,
     otherText: '京セラ国内一貫設計 / 泡ハンドソープ・アルコール除菌耐性 / 通話後録音・ダイレクトボタン搭載',
-    carriers: ['softbank', 'ymobile'],
+    carriers: ['softbank'],
     scores: { cpu: 2.5, game: 1.5, camera: 2.0, telephoto: 1.5, battery: 4.5, cost: 4.0 },
     design: { style: 'rugged-tough', bodyColor: '#1e293b', accentColor: '#64748b', screenColor: '#0f172a' }
   },
@@ -1465,7 +1465,7 @@ export const RAW_INITIAL_DEVICES = [
     dimensions: '約169.5 × 80.5 × 8.4 mm',
     weight: 217,
     otherText: '6.9 inch特大144Hz画面 / 7,000mAh超大容量バッテリー / 3.5mmイヤホンジャック搭載',
-    carriers: ['au', 'softbank', 'uq'],
+    carriers: ['softbank'],
     scores: { cpu: 2.5, game: 2.0, camera: 3.0, telephoto: 2.0, battery: 5.0, cost: 5.0 },
     design: { style: 'iphone-dual', bodyColor: '#0284c7', accentColor: '#7dd3fc', screenColor: '#0c4a6e' }
   },

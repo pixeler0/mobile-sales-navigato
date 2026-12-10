@@ -845,5 +845,22 @@ test('2026-12 audit corrections: SoftBank/Y!mobile/au U18/LINEMO plans & device 
   assert.equal(byId('nubia_fold').hasTelephoto, false);
   assert.equal(byId('motorola_edge60').price, 59800);
   assert.deepEqual(byId('motorola_edge60').carriers, ['uq']);
+
+  // 6. 店頭販路ベースの取扱キャリア確認（オンライン限定SIMフリー枠・終売枠を除く）
+  assert.deepEqual(byId('aquos_wish6').carriers, ['ymobile']);
+  assert.equal(byId('aquos_wish6').refreshRate, 120);
+  assert.deepEqual(byId('galaxy_a57').carriers, ['docomo', 'softbank']);
+  assert.deepEqual(byId('xperia_10_viii').carriers, ['docomo', 'au', 'softbank']);
+  assert.deepEqual(byId('aquos_r11').carriers, ['docomo', 'softbank']);
+  assert.deepEqual(byId('arrows_alpha2').carriers, ['docomo']);
+  assert.deepEqual(byId('arrows_we3').carriers, ['docomo', 'au', 'uq']);
+  assert.deepEqual(byId('oppo_reno15a').carriers, ['ymobile', 'uq']);
+  assert.deepEqual(byId('oppo_reno13a').carriers, ['au', 'ymobile', 'uq']);
+  assert.deepEqual(byId('motorola_razr60_ultra').carriers, ['au']);
+  assert.deepEqual(byId('find_x9').carriers, ['au']);
+  assert.deepEqual(byId('redmi_15').carriers, ['softbank']);
+  assert.deepEqual(byId('digno_bx3').carriers, ['softbank']);
+  assert.deepEqual(byId('nubia_s2e').carriers, ['softbank', 'ymobile']);
+  assert.deepEqual(byId('iphone_16').carriers, ['docomo', 'au', 'softbank', 'ymobile']);
 });
 
