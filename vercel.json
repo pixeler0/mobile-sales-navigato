@@ -5,8 +5,37 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!manual\\.html|favicon\\.svg|icons\\.svg).*)",
+      "source": "/((?!manual\\.html|usage-guide\\.pdf|favicon\\.svg|icons\\.svg).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/usage-guide.pdf",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ]
 }
