@@ -384,23 +384,36 @@ export default function App() {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowProposalModal(true)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                proposalCount > 0
-                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
-                  : 'border border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>提案メモ</span>
-              {proposalCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">
-                  {proposalCount}
-                </span>
-              )}
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href="./usage-guide.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition"
+                title="実画面 使い方ガイド（PDF）を新しいタブで開く"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
+                <span>使い方PDF</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setShowProposalModal(true)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer ${
+                  proposalCount > 0
+                    ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                    : 'border border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>提案メモ</span>
+                {proposalCount > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">
+                    {proposalCount}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
 
           <nav className="flex items-center gap-1 overflow-x-auto pb-0.5">

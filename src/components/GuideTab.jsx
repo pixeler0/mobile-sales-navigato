@@ -7,7 +7,10 @@ import {
   CheckCircle2,
   AlertTriangle,
   Scale,
-  UserCheck
+  UserCheck,
+  FileText,
+  ExternalLink,
+  Download
 } from 'lucide-react';
 import { BENCHMARK_EXPLAINER, MAKER_GUIDE_INFO } from '../data/carriers.js';
 
@@ -43,6 +46,41 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
 
   return (
     <div className="space-y-6">
+      {/* 0. 実画面 使い方ガイド（PDF） */}
+      <section className="bg-linear-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-200">
+            <FileText className="w-3.5 h-3.5" />
+            <span>実画面 使い方ガイド（A4・全6ページ PDF）</span>
+          </div>
+          <h2 className="text-base sm:text-lg font-black tracking-tight">
+            Mobile Navigator（モバナビ）操作マニュアル＆接客ポイント
+          </h2>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            通信プラン診断・キャリア一括絞り込み・端末診断・横並び比較（ROMよりRAMが重要な理由）・商談まとめメモの使い方を実画面付きで解説。印刷して店頭配布もできます。
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="./usage-guide.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition"
+          >
+            <ExternalLink className="w-3.5 h-3.5 text-indigo-600" />
+            <span>PDFを開く</span>
+          </a>
+          <a
+            href="./usage-guide.pdf"
+            download="MobileNavigator_使い方ガイド.pdf"
+            className="px-3.5 py-2.5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>保存</span>
+          </a>
+        </div>
+      </section>
+
       {/* 1. OS横断ベンチマーク接客マニュアル */}
       <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
         <div>
