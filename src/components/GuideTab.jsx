@@ -54,10 +54,10 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
             <span>実画面 使い方ガイド（A4・全6ページ PDF）</span>
           </div>
           <h2 className="text-base sm:text-lg font-black tracking-tight">
-            Mobile Navigator（モバナビ）操作マニュアル＆接客ポイント
+            Mobile Navigator（モバナビ）操作マニュアル＆学習ポイント
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
-            通信プラン診断・キャリア一括絞り込み・端末診断・横並び比較（ROMよりRAMが重要な理由）・商談まとめメモの使い方を実画面付きで解説。印刷して店頭配布もできます。
+            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断・横並び比較（ROMよりRAMが重要な理由）・提案メモの使い方を実画面付きで解説しています。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
