@@ -12,7 +12,8 @@ import {
   ExternalLink,
   Download,
   ShieldCheck,
-  MemoryStick
+  MemoryStick,
+  Smartphone
 } from 'lucide-react';
 import { BENCHMARK_EXPLAINER, MAKER_GUIDE_INFO } from '../data/carriers.js';
 
@@ -53,13 +54,13 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-200">
             <FileText className="w-3.5 h-3.5" />
-            <span>実画面 使い方ガイド（A4・全6ページ PDF）</span>
+            <span>実画面 使い方ガイド（A4・全7ページ PDF）</span>
           </div>
           <h2 className="text-base sm:text-lg font-black tracking-tight">
             Mobile Navigator（モバナビ）操作マニュアル＆学習ポイント
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
-            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断（OS更新期間の重要性）・横並び比較（ROMよりRAMが重要な理由）・提案メモの使い方を実画面付きで解説しています。
+            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断（OS更新期間の重要性）・横並び比較（ROMよりRAMが重要な理由）・かんたんモードとシニアスマホの違いまでを実画面付きで解説しています。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -196,6 +197,61 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
           <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 text-amber-950 font-semibold leading-relaxed">
             <strong>接客フレーズ：</strong>「ROMは写真をしまう倉庫なので後からクラウドでも増やせますが、RAMは作業机の広さで後から増やせません。長くサクサク使うならRAM容量が重要です」
           </div>
+        </div>
+      </section>
+
+      {/* 1.6. 通常Android「かんたんモード」vs「専用シニアスマホ」 */}
+      <section className="bg-white rounded-2xl border border-emerald-200 p-5 shadow-xs space-y-4 text-xs">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <Smartphone className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wider">
+              EASY MODE vs SENIOR PHONE
+            </span>
+            <h3 className="text-sm sm:text-base font-black text-slate-900">
+              Android標準の「かんたんモード」と「専用シニアスマホ」の違い
+            </h3>
+          </div>
+        </div>
+
+        <p className="text-slate-700 leading-relaxed">
+          AQUOS・Galaxy・arrows などの通常Androidにも文字を大きくする「かんたんモード（シンプルホーム）」が搭載されていますが、<strong>「ホーム画面の表示切替」</strong>なのか、<strong>「ハードウェア・設定・サポートまでシニア専用設計」</strong>なのかが最大の違いです。
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2">
+            <div className="font-extrabold text-sm text-slate-900">
+              通常Android ＋ かんたんモード（シンプルホーム）
+            </div>
+            <ul className="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+              <li><strong>見た目中心の切替</strong>：ホーム画面のアイコン・文字を大きくする仕組み。設定画面や各アプリの中身は通常のAndroidに近い操作感です。</li>
+              <li><strong>誤操作の注意</strong>：タッチ操作のみで、操作に不慣れだと誤って通常モードに戻ったり通知に戸惑うことがあります。</li>
+              <li><strong>強み</strong>：機種選択肢が広く、画面サイズ・カメラ・電池持ち・長期OSサポートまで自由に選べます。慣れたら通常画面へ戻せるのも利点。</li>
+            </ul>
+            <div className="pt-1.5 border-t border-slate-200/80 text-slate-800 font-bold">
+              おすすめ層：スマホ操作にある程度慣れている方／文字だけ大きくしつつ性能や長期サポートも重視したい方
+            </div>
+          </div>
+
+          <div className="bg-emerald-50/50 rounded-xl border border-emerald-200 p-4 space-y-2">
+            <div className="font-extrabold text-sm text-emerald-950">
+              専用シニアスマホ（らくらく・シンプルスマホ・BASIO）
+            </div>
+            <ul className="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+              <li><strong>ハードウェアから専用設計</strong>：光る物理ボタン（電話・ホーム・メール）や側面専用ボタン、誤タッチを防ぐ押し心地、聞き取りやすい通話音質、泡ハンドソープ丸洗い等に対応。</li>
+              <li><strong>OS・サポートまで一貫設計</strong>：設定メニュー・詐欺/迷惑電話の自動警告や録音・専用サポート窓口へのワンタップ発信まで迷わず使える構成です。</li>
+              <li><strong>注意点</strong>：連絡・LINE・写真向け設計のため重いゲームには不向きで、機種やROM容量の選択肢は限られます。</li>
+            </ul>
+            <div className="pt-1.5 border-t border-emerald-200/80 text-emerald-950 font-bold">
+              おすすめ層：初めてのスマホ・ガラケーからの移行／物理ボタン・詐欺電話対策・電話サポートの安心感を最優先したい方
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl p-2.5 text-emerald-950 font-semibold leading-relaxed">
+          <strong>接客フレーズ：</strong>「普通のAndroidのかんたんモードは『ホーム画面の文字を大きくする機能』ですが、シニアスマホは『光る物理ボタン・迷惑電話対策・設定画面や電話サポート』まで最初からシニア専用に作られているのが違いです」
         </div>
       </section>
 
