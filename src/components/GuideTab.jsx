@@ -10,7 +10,9 @@ import {
   UserCheck,
   FileText,
   ExternalLink,
-  Download
+  Download,
+  ShieldCheck,
+  MemoryStick
 } from 'lucide-react';
 import { BENCHMARK_EXPLAINER, MAKER_GUIDE_INFO } from '../data/carriers.js';
 
@@ -57,7 +59,7 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
             Mobile Navigator（モバナビ）操作マニュアル＆学習ポイント
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
-            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断・横並び比較（ROMよりRAMが重要な理由）・提案メモの使い方を実画面付きで解説しています。
+            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断（OS更新期間の重要性）・横並び比較（ROMよりRAMが重要な理由）・提案メモの使い方を実画面付きで解説しています。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -125,6 +127,75 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* 1.5. 端末選びの2大基礎知識（OS更新期間 ＆ RAM vs ROM） */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="bg-white rounded-2xl border border-indigo-200 p-5 shadow-xs space-y-3 text-xs">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-[10px] font-extrabold text-indigo-600 uppercase tracking-wider">
+                OS SUPPORT LIFECYCLE
+              </span>
+              <h3 className="text-sm sm:text-base font-black text-slate-900">
+                OS更新期間（サポート終了時期）が重要な理由
+              </h3>
+            </div>
+          </div>
+          <p className="text-slate-700 leading-relaxed">
+            スマホの「実質寿命」は故障だけでなく、<strong>OS・セキュリティ更新がいつまで続くか</strong>で決まります。更新が終了した端末には次のリスクが生じます。
+          </p>
+          <ul className="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+            <li>
+              <strong>セキュリティの脆弱性</strong>：ウイルスや不正アクセスの修正が止まり、ネット銀行・キャッシュレス決済の利用リスクが高まります。
+            </li>
+            <li>
+              <strong>主要アプリの非対応化</strong>：LINE・銀行アプリ・マイナンバー関連などは古いOSを順次サポート終了するため、本体が動いても使えなくなります。
+            </li>
+            <li>
+              <strong>長期利用の実質コスパ</strong>：本体価格が安くてもサポート残りが2〜3年だと買い替えが早まります。長く安心して使いたい方には、<strong>Pixel／Galaxy（最長7年）・iPhone（約6〜7年目安）・Xperia（6年）・AQUOS（5年）</strong>などの長期サポート機を案内するのが的確です。
+            </li>
+          </ul>
+          <div className="bg-indigo-50 border border-indigo-200/80 rounded-xl p-2.5 text-indigo-950 font-semibold leading-relaxed">
+            <strong>接客フレーズ：</strong>「本体価格だけでなく、何年安全に使えるかも大切です。この機種は2033年頃までOS・セキュリティ更新が続くため、4〜5年長く使っても安心です」
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-amber-200 p-5 shadow-xs space-y-3 text-xs">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+              <MemoryStick className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-[10px] font-extrabold text-amber-700 uppercase tracking-wider">
+                RAM vs ROM FUNDAMENTALS
+              </span>
+              <h3 className="text-sm sm:text-base font-black text-slate-900">
+                ROMより「RAM」が重要な理由（主記憶装置 vs 補助記憶装置）
+              </h3>
+            </div>
+          </div>
+          <p className="text-slate-700 leading-relaxed">
+            店頭では写真やアプリが入る<strong>ROM（保存容量：128GB/256GB等）</strong>ばかりに目が向きがちですが、コンピュータの本来の役割は大きく異なります。
+          </p>
+          <ul className="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+            <li>
+              <strong>RAM＝主記憶装置（作業机）</strong>：アプリを同時に動かす作業スペース。<strong>後から増設できない</strong>ため、不足するとアプリの強制終了・切り替え時の再読み込み・数年後のOS更新時の重さに直結します。
+            </li>
+            <li>
+              <strong>ROM＝補助記憶装置（倉庫）</strong>：写真やデータを置いておく保存場所。クラウド（iCloud / Googleフォト）やmicroSDで後からでも補えます。
+            </li>
+            <li>
+              <strong>確認の目安</strong>：長く快適に使うなら、Androidは<strong>8GB〜12GB以上</strong>（4GB機はライト用途向け）を基準に比較表の黄色ハイライトで確認しましょう。
+            </li>
+          </ul>
+          <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 text-amber-950 font-semibold leading-relaxed">
+            <strong>接客フレーズ：</strong>「ROMは写真をしまう倉庫なので後からクラウドでも増やせますが、RAMは作業机の広さで後から増やせません。長くサクサク使うならRAM容量が重要です」
+          </div>
         </div>
       </section>
 
