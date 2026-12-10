@@ -376,7 +376,7 @@ export default function App() {
               </div>
               <div className="flex items-baseline gap-2.5 flex-wrap min-w-0">
                 <h1 className="text-sm sm:text-base font-black tracking-tight text-slate-900 truncate">
-                  携帯販売員ナビゲーター
+                  Mobile Navigator（モバナビ）
                 </h1>
                 <span className="text-[11px] font-medium text-slate-400">
                   {INITIAL_SPREADSHEET_ROWS.length}プラン ・ {allDevices.length}機種

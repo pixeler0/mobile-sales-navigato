@@ -183,7 +183,7 @@ export function DevicesTab({
                 { id: 'none', label: 'ほぼしない', sub: 'SNS・連絡中心' },
                 { id: 'light', label: 'ライト〜中量級', sub: 'パズル・普段使い' },
                 { id: 'heavy', label: '3Dゲーム快適', sub: '原神 中〜高画質' },
-                { id: 'pro', label: 'ガチ最高設定', sub: '120Hz・高冷却' }
+                { id: 'pro', label: '最高画質・高負荷', sub: '120Hz・高冷却' }
               ].map((g) => {
                 const active = deviceState.gameMode === g.id;
                 return (

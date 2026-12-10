@@ -219,7 +219,7 @@ export function scoreDevices(devices, options) {
           if (wle >= 5000 && sustainedWLE >= 3200 && (d.refreshRate || 60) >= 120 && !isFold && stability >= 58) {
             earned += 16 + Math.min(8, (wle / 7600) * 4.5 + (sustainedWLE / 5500) * 3.5);
             reasons.push(
-              `ガチ3Dゲーム対応（3DMark WLE ${wle.toLocaleString()}・安定${stability}% / GB6単体 ${gbSingle.toLocaleString()}）`
+              `重量級3Dゲーム最高設定対応（3DMark WLE ${wle.toLocaleString()}・安定${stability}% / GB6単体 ${gbSingle.toLocaleString()}）`
             );
           } else if (wle >= 4500 && (d.refreshRate || 60) >= 120) {
             earned += 12 + Math.min(3, (sustainedWLE / 4500) * 3);
@@ -228,13 +228,13 @@ export function scoreDevices(devices, options) {
                 `3DMark初期スコア(${wle.toLocaleString()})は強力ですが、薄型・折りたたみ構造により安定率${stability}%へ熱制限がかかります`
               );
             } else {
-              warnings.push(`最高画質ガチ勢には持続性能(${sustainedWLE.toLocaleString()})または冷却が上位機より控えめ`);
+              warnings.push(`最高画質での長時間プレイには持続性能(${sustainedWLE.toLocaleString()})または冷却が上位機より控えめ`);
             }
           } else {
             earned += 2;
             maxCap = Math.min(maxCap, 52);
             warnings.push(
-              `最高設定ガチプレイには3DMark WLE（現在${wle.toLocaleString()}・持続${sustainedWLE.toLocaleString()}）または120Hz冷却余裕が不足`
+              `最高画質・高負荷プレイには3DMark WLE（現在${wle.toLocaleString()}・持続${sustainedWLE.toLocaleString()}）または120Hz冷却余裕が不足`
             );
           }
         }

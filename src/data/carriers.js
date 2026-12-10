@@ -280,7 +280,7 @@ export const BENCHMARK_EXPLAINER = [
     scope: 'iOS・Android 完全共通GPU尺度',
     meaning: '重い3Dゲームの描画実力（Peakスコア）と、20分連続負荷時の熱垂れ耐性（Stability %＝維持率）',
     salesTip: '「原神やFPSを長く遊ぶなら、3DMarkのピークだけでなく安定率も重要。超薄型のiPhone Air(安定61%)や縦折り機は熱制限が早く、AQUOS sense11(99%)やPro Max(79%)は熱に強いです」と具体的に伝えられます。',
-    thresholds: 'WLE: 5,000+ ガチ3D最上位 / 2,500〜4,999 3D快適 / 900〜2,499 中画質・軽量 / 〜899 2D中心'
+    thresholds: 'WLE: 5,000+ 重量級3D最上位 / 2,500〜4,999 3D快適 / 900〜2,499 中画質・軽量 / 〜899 2D中心'
   },
   {
     metric: 'AnTuTu (総合 / GPU単体)',
@@ -513,7 +513,7 @@ export const SALES_PERSONAS = [
   {
     id: 'counter_gamer_unlim',
     badge: '3DMark重視',
-    label: 'ガチゲーマー・無制限 × 最強GPUセット',
+    label: 'ヘビーゲーマー・無制限 × ハイエンドGPUセット',
     desc: '無制限プラン × Snapdragon/A20 Pro・高fps＆高冷却フラッグシップ',
     plan: {
       dataGB: 120,

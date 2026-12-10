@@ -718,7 +718,7 @@ export const RAW_INITIAL_DEVICES = [
     telephotoZoom: 8.3,
     hasTelephoto: true,
     batteryText: '5000mAh＋省電力BRAVIA有機ELで連続動画再生36時間超の超スタミナ',
-    gameText: '3DMark WLE 6,900点（維持率68%）＋直接給電(HSパワーコントロール)＋SDXC対応のガチゲーミング＆クリエイター仕様',
+    gameText: '3DMark WLE 6,900点（維持率68%）＋直接給電(HSパワーコントロール)＋SDXC対応の本格ゲーミング＆クリエイター仕様',
     waterproof: 'IP65 / IP68 (IPX5/IPX8・IP6X)',
     biometrics: '指紋認証 (側面電源ボタン一体型 ※顔認証なし)',
     felica: '対応 (おサイフケータイ)',

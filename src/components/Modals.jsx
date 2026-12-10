@@ -764,7 +764,7 @@ export function ProposalMemoModal({
 <html lang="ja">
 <head>
 <meta charset="UTF-8" />
-<title>ご提案メモ</title>
+<title>Mobile Navigator（モバナビ）ご提案メモ</title>
 <style>
   body { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; color: #0f172a; padding: 28px; max-width: 680px; margin: 0 auto; }
   h1 { font-size: 18px; margin: 0 0 12px 0; padding-bottom: 10px; border-bottom: 2px solid #0f172a; }
