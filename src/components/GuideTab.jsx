@@ -13,7 +13,8 @@ import {
   Download,
   ShieldCheck,
   MemoryStick,
-  Smartphone
+  Smartphone,
+  Maximize2
 } from 'lucide-react';
 import { BENCHMARK_EXPLAINER, MAKER_GUIDE_INFO } from '../data/carriers.js';
 
@@ -60,7 +61,7 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
             Mobile Navigator（モバナビ）操作マニュアル＆学習ポイント
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
-            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断（OS更新期間の重要性）・横並び比較（ROMよりRAMが重要な理由）・かんたんモードとシニアスマホの違いまでを実画面付きで解説しています。
+            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断（OS更新期間の重要性）・横並び比較（ROMよりRAMが重要な理由・iOSのRAM効率・画面サイズinchの見方）・かんたんモードとシニアスマホの違いまでを実画面付きで解説しています。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -131,8 +132,8 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
         </div>
       </section>
 
-      {/* 1.5. 端末選びの2大基礎知識（OS更新期間 ＆ RAM vs ROM） */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {/* 1.5. 端末選びの3大基礎知識（OS更新期間・RAM vs ROM・画面サイズinch） */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl border border-indigo-200 p-5 shadow-xs space-y-3 text-xs">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
@@ -193,9 +194,45 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
             <li>
               <strong>確認の目安</strong>：長く快適に使うなら、Androidは<strong>8GB〜12GB以上</strong>（4GB機はライト用途向け）を基準に比較表の黄色ハイライトで確認しましょう。
             </li>
+            <li>
+              <strong>iOS（iPhone）はRAMが少なくても高性能</strong>：Appleはハード・OS・メモリ管理を一体設計しているため効率が非常に高く、<strong>iOSはAndroidより比較的少ないRAM容量でも高いパフォーマンスと滑らかな動作を発揮</strong>します。iPhoneとAndroidを単純なRAM数値だけで比べないのが接客のコツです。
+            </li>
           </ul>
           <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 text-amber-950 font-semibold leading-relaxed">
-            <strong>接客フレーズ：</strong>「ROMは写真をしまう倉庫なので後からクラウドでも増やせますが、RAMは作業机の広さで後から増やせません。長くサクサク使うならRAM容量が重要です」
+            <strong>接客フレーズ：</strong>「ROMは写真をしまう倉庫なので後からクラウドでも増やせますが、RAMは作業机の広さで後から増やせません。AndroidはRAM容量に余裕がある機種が安心で、iPhoneはiOSの効率が高いため比較的少ないRAMでもサクサク動きます」
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-sky-200 p-5 shadow-xs space-y-3 text-xs">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+              <Maximize2 className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-[10px] font-extrabold text-sky-700 uppercase tracking-wider">
+                DISPLAY SIZE FUNDAMENTALS
+              </span>
+              <h3 className="text-sm sm:text-base font-black text-slate-900">
+                画面サイズ（inch）は対角線の長さ＝単純比較できない理由
+              </h3>
+            </div>
+          </div>
+          <p className="text-slate-700 leading-relaxed">
+            スペック表の「6.3 inch」「6.7 inch」は<strong>画面の対角線の長さ（1 inch ≒ 2.54cm）</strong>を表すため、インチ数だけで実際の見やすさや本体の大きさを単純比較はできません。
+          </p>
+          <ul className="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+            <li>
+              <strong>縦横比（アスペクト比）で面積が変わる</strong>：同じインチ数でも、細長い画面（20:9・21:9等）は横幅が狭く表示面積が小さくなり、正方形に近い画面（折りたたみ機等）は面積が広くなります。
+            </li>
+            <li>
+              <strong>ベゼル（縁）と持ちやすさの違い</strong>：画面周りの縁の細さや角の丸みにより、インチ数が大きくても本体の横幅がスリムで握りやすい機種があります。
+            </li>
+            <li>
+              <strong>確認のポイント</strong>：インチ数だけで判断せず、比較表の<strong>本体サイズ（横幅mm×高さ）と重量（g）</strong>をあわせて案内しましょう。
+            </li>
+          </ul>
+          <div className="bg-sky-50 border border-sky-200/80 rounded-xl p-2.5 text-sky-950 font-semibold leading-relaxed">
+            <strong>接客フレーズ：</strong>「◯インチは画面の斜め（対角線）の長さなので、縦長の機種と横幅が広い機種では見え方も握りやすさも変わります。実際の持ちやすさは本体の横幅（mm）と重さで比べるのがおすすめです」
           </div>
         </div>
       </section>

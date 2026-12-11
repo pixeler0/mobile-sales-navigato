@@ -714,7 +714,10 @@ export function CompareTab({
 
               <tr>
                 <td className="sticky left-0 bg-white p-3 font-bold text-slate-700 border-r border-slate-200">
-                  ディスプレイ (Hz / 輝度)
+                  <div>ディスプレイ (Hz / 輝度)</div>
+                  <div className="text-[10px] font-normal text-slate-400 mt-0.5">
+                    ※inch＝対角線長（縦横比で面積差あり）
+                  </div>
                 </td>
                 {compareItems.map((d) => (
                   <td
