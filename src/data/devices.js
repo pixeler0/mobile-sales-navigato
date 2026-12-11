@@ -38,6 +38,7 @@ export const BENCHMARK_PROFILES = {
   find_x9: { geekbenchSingle: 3400, geekbenchMulti: 10100, threeDMarkWLE: 7184, threeDMarkStability: 65, benchmarkEstimated: false },
   nubia_fold: { geekbenchSingle: 3050, geekbenchMulti: 9450, threeDMarkWLE: 5850, threeDMarkStability: 63, benchmarkEstimated: false },
   nubia_flip3: { geekbenchSingle: 1080, geekbenchMulti: 3010, threeDMarkWLE: 990, threeDMarkStability: 98, benchmarkEstimated: true },
+  nubia_s3: { geekbenchSingle: 820, geekbenchMulti: 2450, threeDMarkWLE: 460, threeDMarkStability: 97, benchmarkEstimated: true },
   nubia_s2: { geekbenchSingle: 760, geekbenchMulti: 2350, threeDMarkWLE: 430, threeDMarkStability: 97, benchmarkEstimated: true },
   nubia_s2e: { geekbenchSingle: 735, geekbenchMulti: 2318, threeDMarkWLE: 420, threeDMarkStability: 97, benchmarkEstimated: true },
   natural_ai_phone: { geekbenchSingle: 1170, geekbenchMulti: 3250, threeDMarkWLE: 1050, threeDMarkStability: 99, benchmarkEstimated: true },
@@ -48,6 +49,7 @@ export const BENCHMARK_PROFILES = {
   rakuraku_docomo: { geekbenchSingle: 1002, geekbenchMulti: 2805, threeDMarkWLE: 840, threeDMarkStability: 99, benchmarkEstimated: false },
   rakuraku_lite_au: { geekbenchSingle: 965, geekbenchMulti: 2310, threeDMarkWLE: 358, threeDMarkStability: 96, benchmarkEstimated: true },
   rakuraku_a_ymobile: { geekbenchSingle: 965, geekbenchMulti: 2310, threeDMarkWLE: 358, threeDMarkStability: 96, benchmarkEstimated: true },
+  kantan_sumaho_5: { geekbenchSingle: 910, geekbenchMulti: 2100, threeDMarkWLE: 375, threeDMarkStability: 98, benchmarkEstimated: true },
   simple_sumaho_8: { geekbenchSingle: 770, geekbenchMulti: 1975, threeDMarkWLE: 380, threeDMarkStability: 98, benchmarkEstimated: true }
 };
 
@@ -1278,6 +1280,38 @@ export const RAW_INITIAL_DEVICES = [
     design: { style: 'flip-clamshell', bodyColor: '#ec4899', accentColor: '#fbcfe8', screenColor: '#500724' }
   },
   {
+    id: 'nubia_s3',
+    maker: 'nubia',
+    brand: 'ZTE (nubia)',
+    name: 'nubia S3',
+    tier: 'Entry',
+    price: 31680,
+    rom: [128],
+    ram: 4,
+    sdCard: '対応 (microSDXC 最大1TB)',
+    cpu: 'UNISOC T8300',
+    antutuScore: 635000,
+    antutuGpuScore: 52000,
+    antutu: '635,000点 (CPU:25.0万 / GPU:5.2万 / MEM:17.3万 / UX:16.0万 ※推定)',
+    refreshRate: 120,
+    brightness: 900,
+    displayText: '約6.8 inch HD+ (1600×720) 大画面TFT液晶 (最大120Hz駆動)',
+    cameraText: '50MP広角＋2MPデュアルカメラ / 5MPインカメラ',
+    telephotoZoom: 1.0,
+    hasTelephoto: false,
+    batteryText: '5,000mAh / 連続待受 約572時間 / 18W急速充電・AI充電最適化対応',
+    gameText: 'GB6 単体820 / WLE相当約460点。6.8 inch 120Hz大画面の動画・SNS・通話向けエントリー',
+    waterproof: 'IP64 (IPX4防滴・IP6X防塵) / MIL-STD-810G耐衝撃',
+    biometrics: '指紋認証 (側面ボタン) ＋ 顔認証',
+    felica: '対応 (おサイフケータイ)',
+    dimensions: '約168.0 × 77.0 × 8.6 mm',
+    weight: 202,
+    otherText: '2026年12月発売（A602ZT） / AI通話アシスト（文字起こし・同時翻訳・LINE/Zoom対応通話録音・AI詐欺防止） / 3.5mmイヤホンジャック / シンプルモード・防犯アラーム搭載（※前機種S2比でRAM 6→4GB・FHD+→HD+・IP68/69→IP64に変更された点に留意）',
+    carriers: ['ymobile'],
+    scores: { cpu: 2.5, game: 2.0, camera: 3.0, telephoto: 1.5, battery: 4.5, cost: 5.0 },
+    design: { style: 'entry-simple', bodyColor: '#27272a', accentColor: '#38bdf8', screenColor: '#09090b' }
+  },
+  {
     id: 'nubia_s2',
     maker: 'nubia',
     brand: 'ZTE (nubia)',
@@ -1602,6 +1636,39 @@ export const RAW_INITIAL_DEVICES = [
     design: { style: 'senior-phone', bodyColor: '#047857', accentColor: '#6ee7b7', screenColor: '#064e3b' }
   },
   {
+    id: 'kantan_sumaho_5',
+    maker: 'シニアスマホ',
+    brand: 'ZTE',
+    name: 'かんたんスマホ5 (Y!mobile)',
+    tier: 'Entry',
+    price: 46800,
+    rom: [128],
+    ram: 6,
+    sdCard: '対応 (microSDXC 最大1TB)',
+    cpu: 'Snapdragon 4 Gen 2',
+    antutuScore: 520000,
+    antutuGpuScore: 48000,
+    antutu: '520,000点 (CPU:20.0万 / GPU:4.8万 / MEM:14.2万 / UX:13.0万 ※推定)',
+    refreshRate: 60,
+    brightness: 1000,
+    displayText: '約6.3 inch FHD+ (2400×1080) 大画面液晶ディスプレイ (60Hz / 大きな文字表示)',
+    cameraText: '50MPメインカメラ（静止画・動画手ブレ補正対応） / 16MPインカメラ',
+    telephotoZoom: 1.0,
+    hasTelephoto: false,
+    batteryText: '4,555mAh / 連続待受 約688時間 / フル充電約69分 (PD-PPS急速充電・AI充電最適化対応)',
+    gameText: 'シニア機で余裕のRAM 6GB・ROM 128GB＋FHD+ 6.3 inch液晶。通話・LINE・健康相談向け（GB6 910 / WLE相当約375点）',
+    waterproof: 'IP68 / IP69 (IPX5/IPX8/IPX9・IP6X) / MIL-STD-810G 23項目準拠',
+    biometrics: '指紋認証 ＋ 顔認証',
+    felica: '対応 (おサイフケータイ)',
+    dimensions: '約165.0 × 73.0 × 8.6 mm',
+    weight: 179,
+    otherText: 'Y!mobile専売（2026年6月発売・A601ZT） / 電話・ホーム・メッセージの専用物理3ボタン / 押すだけサポート＆家族の遠隔画面操作「家族サポート」 / 24時間無料健康相談「おしえてドクター」・安否通知「調子いいメール」 / 迷惑電話・悪質アプリ対策',
+    carriers: ['ymobile'],
+    scores: { cpu: 2.5, game: 1.5, camera: 3.0, telephoto: 1.5, battery: 5.0, cost: 4.5 },
+    isSenior: true,
+    design: { style: 'senior-phone', bodyColor: '#3b82f6', accentColor: '#93c5fd', screenColor: '#1e3a8a' }
+  },
+  {
     id: 'simple_sumaho_8',
     maker: 'シニアスマホ',
     brand: 'SHARP',
@@ -1844,6 +1911,11 @@ export const OS_SUPPORT_PROFILES = {
     osSupportDetail: 'OS最大2〜3回 / セキュリティ更新 約3〜4年間',
     osSupportEndYear: 2029
   },
+  nubia_s3: {
+    osSupportEnd: '2029〜2030年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約3年間目安',
+    osSupportEndYear: 2029
+  },
   nubia_s2: {
     osSupportEnd: '2028〜2029年頃まで',
     osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約3年間',
@@ -1897,6 +1969,11 @@ export const OS_SUPPORT_PROFILES = {
     osSupportEnd: '2029年頃まで',
     osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約4〜5年間',
     osSupportEndYear: 2029
+  },
+  kantan_sumaho_5: {
+    osSupportEnd: '2029〜2030年頃まで',
+    osSupportDetail: 'OS更新1〜2回 / セキュリティ更新 約3〜4年間目安',
+    osSupportEndYear: 2030
   },
   simple_sumaho_8: {
     osSupportEnd: '2030〜2031年頃まで',

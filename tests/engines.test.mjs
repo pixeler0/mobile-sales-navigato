@@ -26,10 +26,10 @@ import { decodePngBytes, inflateZlibPure } from '../src/utils/pngCanvasDecoder.j
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PHONES_ASSET_DIR = path.resolve(__dirname, '../src/assets/phones');
 
-test('Official phone assets: all 49 devices have valid bundled PNG assets, official metadata, and Canvas/pure-JS decode', async () => {
-  assert.equal(INITIAL_DEVICES.length, 49);
+test('Official phone assets: all 51 devices have valid bundled PNG assets, official metadata, and Canvas/pure-JS decode', async () => {
+  assert.equal(INITIAL_DEVICES.length, 51);
   const sourceKeys = Object.keys(OFFICIAL_IMAGE_SOURCES);
-  assert.equal(sourceKeys.length, 49);
+  assert.equal(sourceKeys.length, 51);
 
   const pngSig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
@@ -52,7 +52,7 @@ test('Official phone assets: all 49 devices have valid bundled PNG assets, offic
     }
     assert.equal(hasVisiblePixel, true, `${dev.id}.png has visible non-transparent pixels`);
 
-    // Verify pure-JS inflate fallback matches DecompressionStream across all 49 assets
+    // Verify pure-JS inflate fallback matches DecompressionStream across all 51 assets
     const origDecompress = globalThis.DecompressionStream;
     let decodedPure;
     try {
@@ -74,9 +74,9 @@ test('Official phone assets: all 49 devices have valid bundled PNG assets, offic
   assert.equal(typeof inflateZlibPure, 'function');
 });
 
-test('Data integrity: 44 plans and 49 devices with fixed OPPO Find X9 maker', () => {
+test('Data integrity: 44 plans and 51 devices with fixed OPPO Find X9 maker', () => {
   assert.equal(INITIAL_SPREADSHEET_ROWS.length, 44);
-  assert.equal(INITIAL_DEVICES.length, 49);
+  assert.equal(INITIAL_DEVICES.length, 51);
 
   const findX9 = INITIAL_DEVICES.find((d) => d.id === 'find_x9');
   assert.ok(findX9, 'find_x9 exists');
@@ -102,6 +102,25 @@ test('Data integrity: 44 plans and 49 devices with fixed OPPO Find X9 maker', ()
   assert.equal(motog37.price, 38800);
   assert.equal(motog37.ram, 8);
   assert.deepEqual(motog37.carriers, ['docomo', 'softbank']);
+
+  const kantan5 = INITIAL_DEVICES.find((d) => d.id === 'kantan_sumaho_5');
+  assert.ok(kantan5, 'kantan_sumaho_5 exists');
+  assert.equal(kantan5.maker, 'シニアスマホ');
+  assert.equal(kantan5.brand, 'ZTE');
+  assert.equal(kantan5.cpu, 'Snapdragon 4 Gen 2');
+  assert.equal(kantan5.ram, 6);
+  assert.equal(kantan5.price, 46800);
+  assert.equal(kantan5.isSenior, true);
+  assert.deepEqual(kantan5.carriers, ['ymobile']);
+
+  const nubiaS3 = INITIAL_DEVICES.find((d) => d.id === 'nubia_s3');
+  assert.ok(nubiaS3, 'nubia_s3 exists');
+  assert.equal(nubiaS3.maker, 'nubia');
+  assert.equal(nubiaS3.cpu, 'UNISOC T8300');
+  assert.equal(nubiaS3.ram, 4);
+  assert.equal(nubiaS3.price, 31680);
+  assert.equal(nubiaS3.refreshRate, 120);
+  assert.deepEqual(nubiaS3.carriers, ['ymobile']);
 
   for (const dev of INITIAL_DEVICES) {
     assert.ok(dev.geekbenchSingle > 0, `${dev.id} has geekbenchSingle`);

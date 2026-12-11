@@ -127,7 +127,7 @@ export function DevicesTab({
               端末のご希望条件
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              ゲーム・カメラ・重視ポイント・メーカー・取扱キャリアで49機種から最適なモデルを診断します
+              ゲーム・カメラ・重視ポイント・メーカー・取扱キャリアで{allDevices.length}機種から最適なモデルを診断します
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

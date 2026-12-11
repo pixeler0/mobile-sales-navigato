@@ -29,7 +29,7 @@ import {
   ProposalMemoModal
 } from './components/Modals.jsx';
 
-const STORAGE_KEY_DEVICES = 'sim_custom_devices_v13';
+const STORAGE_KEY_DEVICES = 'sim_custom_devices_v14';
 const STORAGE_KEY_IMAGES = 'sim_custom_images_v2';
 
 function safeReadStorage(key, fallback) {
@@ -525,12 +525,12 @@ export default function App() {
             onResetDevices={() =>
               setConfirmDialog({
                 title: '機種データを初期化',
-                message: '追加・編集した端末を初期49機種＋初期ベンチマーク状態に戻しますか？',
+                message: `追加・編集した端末を初期${INITIAL_DEVICES.length}機種＋初期ベンチマーク状態に戻しますか？`,
                 confirmLabel: '初期化する',
                 onConfirm: () => {
                   setAllDevices(INITIAL_DEVICES);
                   setCustomImages({});
-                  showToast('端末カタログを初期49機種に戻しました');
+                  showToast(`端末カタログを初期${INITIAL_DEVICES.length}機種に戻しました`);
                 }
               })
             }

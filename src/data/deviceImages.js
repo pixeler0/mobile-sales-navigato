@@ -48,6 +48,7 @@ import motorola_motog37 from '../assets/phones/motorola_motog37.png';
 
 import nubia_fold from '../assets/phones/nubia_fold.png';
 import nubia_flip3 from '../assets/phones/nubia_flip3.png';
+import nubia_s3 from '../assets/phones/nubia_s3.png';
 import nubia_s2 from '../assets/phones/nubia_s2.png';
 import nubia_s2e from '../assets/phones/nubia_s2e.png';
 
@@ -56,6 +57,7 @@ import torque_g07 from '../assets/phones/torque_g07.png';
 import redmi_15 from '../assets/phones/redmi_15.png';
 import natural_ai_phone from '../assets/phones/natural_ai_phone.png';
 import basio_active3 from '../assets/phones/basio_active3.png';
+import kantan_sumaho_5 from '../assets/phones/kantan_sumaho_5.png';
 
 export const DEVICE_IMAGE_MAP = {
   iphone_duo,
@@ -90,6 +92,7 @@ export const DEVICE_IMAGE_MAP = {
   rakuraku_docomo,
   rakuraku_lite_au,
   rakuraku_a_ymobile,
+  kantan_sumaho_5,
   find_x9,
   oppo_reno15a,
   oppo_reno13a,
@@ -100,6 +103,7 @@ export const DEVICE_IMAGE_MAP = {
   motorola_motog37,
   nubia_fold,
   nubia_flip3,
+  nubia_s3,
   nubia_s2,
   nubia_s2e,
   digno_bx3,

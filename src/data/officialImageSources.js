@@ -209,6 +209,11 @@ export const OFFICIAL_IMAGE_SOURCES = {
     pageUrl: 'https://www.ymobile.jp/lineup/nubia_flip3/',
     imageUrl: 'https://www.ymobile.jp/lineup/images/nubiaflip3.webp'
   },
+  nubia_s3: {
+    sourceLabel: 'Y!mobile公式(ZTE/nubia)',
+    pageUrl: 'https://www.ymobile.jp/lineup/smartphone/nubia_s3/',
+    imageUrl: 'https://www.ymobile.jp/lineup/images/nubia_s3.webp'
+  },
   nubia_s2: {
     sourceLabel: 'nubia Japan公式',
     pageUrl: 'https://www.nubia.com/jp/products/smartphones/nubia/nubia-s2.html',
@@ -243,5 +248,10 @@ export const OFFICIAL_IMAGE_SOURCES = {
     sourceLabel: 'UQ mobile公式',
     pageUrl: 'https://www.uqwimax.jp/mobile/products/sp/basio_active3/',
     imageUrl: 'https://shop.uqmobile.jp/system/images/device_patterns/basio_active3/img_BASIO-active3_silver01.png'
+  },
+  kantan_sumaho_5: {
+    sourceLabel: 'Y!mobile公式(ZTE)',
+    pageUrl: 'https://www.ymobile.jp/lineup/smartphone/kantan5/',
+    imageUrl: 'https://www.ymobile.jp/lineup/images/kantan5.webp'
   }
 };
