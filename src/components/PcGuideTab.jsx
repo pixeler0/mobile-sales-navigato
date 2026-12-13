@@ -86,7 +86,7 @@ export function PcGuideTab() {
               <strong>WindowsはRAM 16GBが現代の標準</strong>：8GBはOS＋ブラウザ多数タブ＋Zoom＋Officeで詰まりやすく、薄型ノートは後から増設不可（オンボード）が大半です。
             </li>
             <li>
-              <strong>Macはユニファイドメモリ効率が高い</strong>：Apple SiliconはCPU/GPUでメモリを効率共有するため動作が軽快（現行MacBookも16GB標準）。
+              <strong>Macはユニファイドメモリ効率が高い</strong>：Apple Siliconはメモリ効率が高く動作が軽快（MacBook Air/Proは16GB標準）。ただし入門機<strong>MacBook Neo（A18 Pro）は8GB固定（増設不可）</strong>のため、多重作業や長期ヘビー利用はAir 16GBと比較案内しましょう。
             </li>
             <li>
               <strong>SSDは基本512GB推奨</strong>：256GBはOSと更新ファイルだけで逼迫しやすいため、4〜5年使うなら512GB以上が安心です。
@@ -235,7 +235,7 @@ export function PcGuideTab() {
                 <strong>Copilot+ PCならではの強み</strong>：Windowsスタジオエフェクト（視線補正・背景ぼかし）、ライブキャプション翻訳、コクリエイター画像生成、リコール／AI検索、そして<strong>省電力設計による長時間バッテリー</strong>。
               </li>
               <li>
-                <strong>Mac（Apple Silicon）</strong>：WindowsのCopilot+ PCとは別陣営ですが、M4/M5搭載の<strong>Neural Engine（38〜48 TOPS級）＋ユニファイドメモリ</strong>で<strong>Apple Intelligence</strong>に対応します。
+                <strong>Mac（Apple Silicon）</strong>：WindowsのCopilot+ PCとは別陣営ですが、<strong>MacBook Neo（A18 Pro：35 TOPS）〜Air/Pro（M4/M5：38〜48 TOPS級）</strong>の全シリーズで<strong>Apple Intelligence</strong>に対応します。
               </li>
             </ul>
           </div>

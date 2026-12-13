@@ -55,38 +55,38 @@ export function diagnoseLaptopRecommendation(input) {
   const baseByUseCase = {
     office_web: {
       title: 'ネット・書類作成・家計簿向け',
-      minCpu: isMac ? 'Apple M4' : 'Core 3 / Ryzen 3（長期利用ならCore 5 / Ryzen 5推奨）',
-      recCpu: isMac ? 'Apple M4 / M5' : 'Core Ultra 5 / Core 5 / Ryzen 5（最新〜1世代前）',
-      minRam: isMac ? '16GB（Apple標準）' : '8GB（※4年使うなら16GB推奨）',
-      recRam: '16GB',
-      minSsd: '256GB（※写真が多いなら512GB）',
+      minCpu: isMac ? 'Apple A18 Pro（MacBook Neo 11.98万〜）' : 'Core 3 / Ryzen 3（長期利用ならCore 5 / Ryzen 5推奨）',
+      recCpu: isMac ? 'Apple A18 Pro (Neo 512GB) / Apple M5 (Air)' : 'Core Ultra 5 / Core 5 / Ryzen 5（最新〜1世代前）',
+      minRam: isMac ? '8GB（MacBook Neo固定／多重作業ならAir 16GB）' : '8GB（※4年使うなら16GB推奨）',
+      recRam: isMac ? '16GB（MacBook Air標準／ライト用途ならNeo 8GBも可）' : '16GB',
+      minSsd: '256GB（※Neoは512GBのみTouch ID搭載）',
       recSsd: '512GB',
       gpu: '内蔵GPUで十分',
-      priceBand: isMac ? '15〜18万円' : '8〜14万円',
-      talk: '「ネットや書類作成中心でも、今のWindowsはメモリ16GB・SSD 512GBあると4〜5年後もサクサク使えます。安すぎるN100/8GB機より、Core 5 / Ryzen 5クラスが結果的に長持ちします」'
+      priceBand: isMac ? '12〜23万円（Neo 11.98万〜 / Air 22.48万〜）' : '8〜14万円',
+      talk: '「ネットや書類作成中心でも、今のWindowsはメモリ16GB・SSD 512GBあると4〜5年後もサクサク使えます。Mac希望で予算を抑えるなら11.98万円〜のMacBook Neo（A18 Pro・8GB固定）、長く余裕を持つならMacBook Air（M5・16GB）を比較案内しましょう」'
     },
     student: {
       title: '大学・就活・レポート＆Zoom向け（4年間安心構成）',
-      minCpu: isMac ? 'Apple M4' : 'Core 5 / Ryzen 5 / Snapdragon X Plus（※学部ソフト確認）',
-      recCpu: isMac ? 'Apple M5 / M4' : 'Core Ultra 5 (V/H) / Ryzen AI 5・7',
-      minRam: '16GB（Zoom＋ブラウザ＋Office同時使用の必須ライン）',
+      minCpu: isMac ? 'Apple A18 Pro (Neo) / M4' : 'Core 5 / Ryzen 5 / Snapdragon X Plus（※学部ソフト確認）',
+      recCpu: isMac ? 'Apple M5 / M4（予算重視の文系ならNeo 512GBも候補）' : 'Core Ultra 5 (V/H) / Ryzen AI 5・7',
+      minRam: isMac ? '16GB推奨（MacBook Neoは8GB固定のため用途確認）' : '16GB（Zoom＋ブラウザ＋Office同時使用の必須ライン）',
       recRam: '16GB（理工系・動画編集もするなら24〜32GB）',
       minSsd: '512GB',
       recSsd: '512GB〜1TB',
       gpu: '内蔵GPU（建築CAD・3D・ゲームも行う場合のみRTX）',
-      priceBand: isMac ? '16〜20万円' : '11〜19万円',
-      talk: '「大学4年間はZoom・ブラウザ多数タブ・レポートを同時に開くため、メモリ16GB・SSD 512GBが標準ラインです。毎日持ち運ぶなら13〜14型・1.3kg以下、さらに大学のOffice無料配布の有無を必ず確認しましょう」'
+      priceBand: isMac ? '12〜23万円（Neo 11.98万〜 / Air 22.48万〜）' : '11〜19万円',
+      talk: '「大学4年間はZoom・ブラウザ多数タブ・レポートを同時に開くため、メモリ16GB・SSD 512GBが標準ラインです。予算重視でMac希望ならMacBook Neo（512GB・Touch ID付 13.78万円）も人気ですが8GB固定なので、重い作業がある方はAir（16GB）をおすすめします」'
     },
     business_mobile: {
       title: '仕事・テレワーク・営業持ち運び向け',
-      minCpu: isMac ? 'Apple M4' : 'Core Ultra 5 / Core 5 / Ryzen 5',
+      minCpu: isMac ? 'Apple M4 / A18 Pro (軽作業)' : 'Core Ultra 5 / Core 5 / Ryzen 5',
       recCpu: isMac ? 'Apple M5' : 'Core Ultra 5・7 (V系省電力) / Ryzen AI 7',
       minRam: '16GB',
       recRam: '16GB〜32GB（大量Excel・複数アプリ常駐なら32GB）',
       minSsd: '512GB',
       recSsd: '512GB〜1TB',
       gpu: '内蔵GPUで十分',
-      priceBand: isMac ? '17〜23万円' : '13〜22万円',
+      priceBand: isMac ? '22〜27万円（Air 16GB標準）' : '13〜22万円',
       talk: '「仕事用はWeb会議の安定性・電池持ち・端子の使いやすさが生産性に直結します。省電力なCore Ultra V系やRyzen AI、軽さ重視なら1kg前後のモバイル機がおすすめです」'
     },
     photo_video: {
@@ -205,7 +205,7 @@ export function diagnoseLaptopRecommendation(input) {
   // 4.5 NPU・Copilot+ PCアドバイス
   const wantsCopilotPlus = Boolean(priorities.copilotPlus);
   let recNpu = isMac
-    ? 'Apple Neural Engine（38〜48 TOPS級 / Apple Intelligence対応）'
+    ? 'Apple Neural Engine（35〜48 TOPS級 / Apple Intelligence対応：Neo・Air・Pro全機種）'
     : 'NPU 40 TOPS以上（Copilot+ PC対応）があると将来安心／通常用途は非搭載でも可';
   let npuAdvice = {
     title: 'Copilot+ PC ＆ NPU の案内ポイント',
@@ -214,7 +214,7 @@ export function diagnoseLaptopRecommendation(input) {
   if (isMac) {
     npuAdvice = {
       title: 'Apple Neural Engine（Apple Intelligence）',
-      text: 'MacBook（M4/M5）はWindowsのCopilot+ PCとは別枠ですが、高性能Neural Engine＋ユニファイドメモリによりApple IntelligenceやオンデバイスAI処理を静音・省電力でこなせます。'
+      text: 'MacBook（NeoのA18 Pro〜Air/ProのM4・M5）はWindowsのCopilot+ PCとは別枠ですが、高性能Neural Engineにより全シリーズでApple Intelligenceに対応。ただしNeoは8GB固定のため重いローカルAIや多重作業はAir/Pro（16GB〜）推奨です。'
     };
   } else if (wantsCopilotPlus) {
     recNpu = 'NPU 40 TOPS以上 必須（Core Ultra 200V系 / Ryzen AI 300系 / Snapdragon X系）＋ RAM 16GB以上';
@@ -319,7 +319,9 @@ export function diagnoseLaptopRecommendation(input) {
       score += 18;
       reasons.push('予算を抑えやすい高コスパ構成');
     }
-    if ((budget === 'under_8' || budget === '8_13') && (m.id === 'vaio' || m.id === 'apple' || m.id === 'microsoft')) {
+    if (budget === 'under_8' && (m.id === 'vaio' || m.id === 'apple' || m.id === 'microsoft')) {
+      score -= 12;
+    } else if (budget === '8_13' && (m.id === 'vaio' || m.id === 'microsoft')) {
       score -= 12;
     }
 
@@ -452,6 +454,11 @@ export function evaluateLaptopPopItem(item) {
   }
   if (cpu.arch === 'Arm (Windows)') {
     alerts.push('Arm版Windows（Snapdragon X）：電池持ち抜群ですが、一部プリンタ・古い業務ソフト・PCゲームの互換性確認が必須です。');
+  }
+  if (cpu.id === 'apple_a18_pro') {
+    alerts.push(
+      'MacBook Neo（A18 Pro）：メモリ8GB固定・Touch IDは512GBモデルのみ・キーボードバックライト非搭載・外部画面1台まで。ライト作業は快適ですが多重作業や重い動画編集はAir（16GB）以上を案内しましょう。'
+    );
   }
   if (isApple) {
     alerts.push('macOS：ユニファイドメモリ効率が高く快適ですが、大学・職場でWindows専用ソフト指定がないか確認してください。');

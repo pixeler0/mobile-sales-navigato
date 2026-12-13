@@ -909,7 +909,8 @@ test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and P
     assert.equal(makerIds.has(req), true, `maker ${req} exists`);
   }
 
-  assert.equal(LAPTOP_CPUS.length, 18);
+  assert.equal(LAPTOP_CPUS.length, 19);
+  assert.ok(LAPTOP_CPUS.some((c) => c.id === 'apple_a18_pro'), 'Apple A18 Pro (MacBook Neo) exists');
   for (const cpu of LAPTOP_CPUS) {
     assert.ok(cpu.gbSingle > 0 && cpu.gbMulti > 0 && cpu.passmark > 0, `${cpu.id} has positive scores`);
   }
@@ -962,6 +963,13 @@ test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and P
   assert.equal(stuComp.bestMetrics.minWeight, 0.85);
   assert.equal(stuComp.items[1].aiStatus.code, 'copilot_plus');
   assert.equal(stuComp.items[2].aiStatus.code, 'apple_intelligence');
+
+  // MacBook Neo vs Air vs Windows POP preset
+  const neoPreset = LAPTOP_POP_PRESETS.find((p) => p.id === 'macbook_neo_compare');
+  assert.ok(neoPreset, 'macbook_neo_compare preset exists');
+  const neoComp = compareLaptopPops(neoPreset.items);
+  assert.equal(neoComp.items[0].aiStatus.code, 'apple_intelligence');
+  assert.ok(neoComp.items[0].alerts.some((a) => a.includes('MacBook Neo')));
 
   // Copilot+ PC priority & NPU 40 TOPS threshold verification
   const copilotDiag = diagnoseLaptopRecommendation({

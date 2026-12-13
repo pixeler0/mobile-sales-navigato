@@ -94,7 +94,7 @@ export function PcCpuTab() {
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
-                {v === 'ALL' ? '全メーカー (18)' : v}
+                {v === 'ALL' ? `全メーカー (${LAPTOP_CPUS.length})` : v}
               </button>
             ))}
             <button

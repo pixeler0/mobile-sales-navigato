@@ -1,4 +1,4 @@
-// 2026年12月時点 店頭ノートPC販売・学習用マスターデータ（主要CPU 18種・GPU 3区分・11メーカー図鑑・接客ガイド）
+// 2026年12月時点 店頭ノートPC販売・学習用マスターデータ（主要CPU 19種・GPU 3区分・11メーカー図鑑・接客ガイド）
 
 export const LAPTOP_CPUS = [
   // ===== Apple Silicon =====
@@ -58,6 +58,25 @@ export const LAPTOP_CPUS = [
     aiBadge: 'Apple Intelligence (NE 38 TOPS)',
     summary: '1世代前でも一般的なWindowsモバイル機を上回る体感速度と電池持ち。16GB標準＆Apple Intelligence対応でコスパ優秀。',
     caution: '基本はWindows不要・iPhone連携重視のお客様向け。'
+  },
+  {
+    id: 'apple_a18_pro',
+    vendor: 'Apple',
+    name: 'Apple A18 Pro (MacBook Neo)',
+    shortName: 'A18 Pro (Neo)',
+    tier: 'Middle',
+    arch: 'Apple Silicon',
+    suffixNote: 'MacBook Neo専用・ファンレス入門',
+    gbSingle: 3450,
+    gbMulti: 8600,
+    passmark: 16500,
+    igpuScore: 28,
+    batteryScore: 4.8,
+    npuTops: 35,
+    aiTier: 'apple_intelligence',
+    aiBadge: 'Apple Intelligence (NE 35 TOPS)',
+    summary: '119,800円〜の入門機「MacBook Neo（13型・1.23kg）」に搭載された6コアCPU・5コアGPUチップ。シングル性能が非常に高く、ネット・書類作成・オンライン授業・動画視聴まで無音で軽快に動作。',
+    caution: '【MacBook Neo確認必須】メモリ8GB固定（増設不可）・Touch IDは512GB(137,800円)のみ・キーボードバックライト非搭載・外部画面1台まで。多重作業や本格動画編集はMacBook Air（M5・16GB）以上を案内。'
   },
 
   // ===== Intel =====
@@ -558,22 +577,22 @@ export const LAPTOP_MAKERS = [
     maker: 'Apple（MacBook）',
     company: 'Apple（アップル）',
     os: 'macOS',
-    badge: 'Apple Silicon爆速・静音・iPhone連携',
+    badge: 'Neo 12万〜＆Air/Pro・静音・iPhone連携',
     color: 'zinc',
-    series: 'MacBook Air (13/15型) / MacBook Pro (14/16型)',
-    priceBand: '16万円〜40万円',
-    tags: ['mac', 'battery', 'creator', 'design', 'light'],
-    summary: 'M4/M5チップ（Apple Silicon）により、バッテリー駆動でも性能が落ちない圧倒的な省電力＆処理力。ユニファイドメモリ効率が高く、iPhone/iPadユーザーならAirDropやメモ同期で唯一無二の快適さ。',
+    series: 'MacBook Neo (13型) / MacBook Air (13/15型) / MacBook Pro (14/16型)',
+    priceBand: '12万円〜40万円（Neo 11.98万〜 / Air 22.48万〜）',
+    tags: ['mac', 'battery', 'creator', 'design', 'light', 'student', 'cost'],
+    summary: '2026年登場の入門機「MacBook Neo（A18 Pro・119,800円〜）」から、主力の「MacBook Air（M5・16GB標準）」、上位「MacBook Pro」まで3階層を展開。バッテリー駆動でも性能が落ちず、iPhone連携（AirDrop等）とApple Intelligenceが強み。',
     pros: [
-      'MacBook Airはファンレス完全無音・丸1日以上持つバッテリー・16GBメモリ標準で学生〜一般用途の完成度が極めて高い',
-      'iPhoneとの連携（AirDrop・iCloud・ユニバーサルクリップボード・iPhoneミラーリング）が圧倒的に便利',
-      'ユニファイドメモリの効率が高く、動画編集や開発用途でも軽快。リセールバリュー（中古買取価格）も非常に高い'
+      '「MacBook Neo（13型・1.23kg）」はA18 Pro搭載で119,800円〜（512GB Touch ID付 137,800円）とMac史上屈指の手頃さで学生・入門層に大人気',
+      '「MacBook Air（M5）」はファンレス完全無音・16GB標準・外部画面2台対応で4〜5年快適。Proは本格動画編集・開発まで無敵',
+      'iPhoneとの連携（AirDrop・iCloud・iPhoneミラーリング）とユニファイドメモリ効率・高いリセールバリューが魅力'
     ],
     cons: [
-      '【接客必須確認】大学の学部指定（理工系・会計・Access等）や職場でWindows必須ソフトがないか事前確認が必要',
-      '最新PCゲームの多くはWindows専用のため、ゲーミング目的ならWindows（RTX機）を推奨'
+      '【MacBook Neo確認必須】メモリ8GB固定（増設不可）・Touch IDは512GBのみ・キーボードバックライト非搭載・USB-C×2（片側はUSB 2）・外部画面1台まで',
+      '【接客必須確認】大学の学部指定（理工系・会計・Access等）や職場でWindows必須ソフトがないか確認が必要。最新PCゲームはWindows（RTX機）を推奨'
     ],
-    recommendFor: 'iPhone/iPadユーザー、静音・電池持ち・質感・動画編集やプログラミングを快適にこなしたい学生＆クリエイター'
+    recommendFor: 'iPhone/iPadユーザー、予算12〜14万円で初めてのMac（Neo）、または静音・電池持ち・長期快適さ重視の学生＆クリエイター（Air/Pro）'
   },
   {
     id: 'hp',
@@ -759,9 +778,51 @@ export const LAPTOP_POP_PRESETS = [
         ssd: 512,
         gpuId: 'integrated',
         screenSize: 13.6,
-        weight: 1.24,
+        weight: 1.23,
         office: 'none',
-        price: 178800
+        price: 224800
+      }
+    ]
+  },
+  {
+    id: 'macbook_neo_compare',
+    label: 'MacBook Neo vs Air vs 高コスパWin',
+    items: [
+      {
+        label: 'MacBook Neo (A18 Pro / 512GB)',
+        maker: 'Apple（MacBook）',
+        cpuId: 'apple_a18_pro',
+        ram: 8,
+        ssd: 512,
+        gpuId: 'integrated',
+        screenSize: 13.0,
+        weight: 1.23,
+        office: 'none',
+        price: 137800
+      },
+      {
+        label: 'MacBook Air 13 (M5 / 16GB)',
+        maker: 'Apple（MacBook）',
+        cpuId: 'apple_m5',
+        ram: 16,
+        ssd: 512,
+        gpuId: 'integrated',
+        screenSize: 13.6,
+        weight: 1.23,
+        office: 'none',
+        price: 224800
+      },
+      {
+        label: 'HP Aero 13 (Ryzen AI 5 / 16GB)',
+        maker: 'HP（エイチピー）',
+        cpuId: 'amd_ryzen_ai5',
+        ram: 16,
+        ssd: 512,
+        gpuId: 'integrated',
+        screenSize: 13.3,
+        weight: 0.99,
+        office: 'none',
+        price: 129800
       }
     ]
   },
