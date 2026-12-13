@@ -5,21 +5,29 @@ import {
   Scale,
   LayoutGrid,
   BookOpen,
-  FileText
+  FileText,
+  Laptop,
+  Cpu
 } from 'lucide-react';
 import { MAKERS } from './data/carriers.js';
 import { INITIAL_SPREADSHEET_ROWS } from './data/plans.js';
 import { INITIAL_DEVICES, enrichDeviceSpecs } from './data/devices.js';
+import { LAPTOP_CPUS, LAPTOP_MAKERS } from './data/laptops.js';
 import { evaluatePlansFromSpreadsheet } from './utils/planEngine.js';
 import {
   scoreDevices,
   buildCombinedProposal
 } from './utils/deviceEngine.js';
+import { DEFAULT_PC_STATE } from './utils/laptopEngine.js';
 import { PlansTab } from './components/PlansTab.jsx';
 import { DevicesTab } from './components/DevicesTab.jsx';
 import { CompareTab } from './components/CompareTab.jsx';
 import { CatalogTab } from './components/CatalogTab.jsx';
 import { GuideTab } from './components/GuideTab.jsx';
+import { PcDiagnoseTab } from './components/PcDiagnoseTab.jsx';
+import { PcCpuTab } from './components/PcCpuTab.jsx';
+import { PcCompareTab } from './components/PcCompareTab.jsx';
+import { PcGuideTab } from './components/PcGuideTab.jsx';
 import {
   Toast,
   ConfirmDialog,
@@ -92,7 +100,11 @@ const DEFAULT_DEVICE_STATE = {
 };
 
 export default function App() {
+  const [appMode, setAppMode] = useState('mobile');
   const [activeTab, setActiveTab] = useState('plans');
+  const [pcActiveTab, setPcActiveTab] = useState('pc-diagnose');
+  const [pcState, setPcState] = useState(DEFAULT_PC_STATE);
+  const [pcPopItems, setPcPopItems] = useState([]);
 
   // 機種マスターデータ
   const [allDevices, setAllDevices] = useState(() => {
@@ -348,7 +360,7 @@ export default function App() {
 
   const proposalCount = (selectedPlan ? 1 : 0) + (selectedDevice ? 1 : 0);
 
-  const navItems = [
+  const mobileNavItems = [
     {
       id: 'plans',
       label: evaluatedPlans.length > 0 ? `通信プラン (${evaluatedPlans.length})` : '通信プラン',
@@ -364,27 +376,83 @@ export default function App() {
     { id: 'guide', label: 'ガイド', icon: BookOpen }
   ];
 
+  const pcNavItems = [
+    { id: 'pc-diagnose', label: 'PC診断', icon: Laptop },
+    { id: 'pc-cpu', label: `CPU比較 (${LAPTOP_CPUS.length})`, icon: Cpu },
+    {
+      id: 'pc-compare',
+      label: pcPopItems.length > 0 ? `店頭POP比較 (${pcPopItems.length})` : '店頭POP比較',
+      icon: Scale
+    },
+    { id: 'pc-guide', label: `PCガイド・${LAPTOP_MAKERS.length}メーカー`, icon: BookOpen }
+  ];
+
+  const navItems = appMode === 'mobile' ? mobileNavItems : pcNavItems;
+  const currentTabId = appMode === 'mobile' ? activeTab : pcActiveTab;
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50/80 text-slate-900">
       {/* ヘッダー */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
-                <Smartphone className="w-4 h-4" />
+                {appMode === 'mobile' ? (
+                  <Smartphone className="w-4 h-4" />
+                ) : (
+                  <Laptop className="w-4 h-4" />
+                )}
               </div>
               <div className="flex items-baseline gap-2.5 flex-wrap min-w-0">
                 <h1 className="text-sm sm:text-base font-black tracking-tight text-slate-900 truncate">
-                  Mobile Navigator（モバナビ）
+                  Computer Navigator（コンナビ）
                 </h1>
                 <span className="text-[11px] font-medium text-slate-400">
-                  {INITIAL_SPREADSHEET_ROWS.length}プラン ・ {allDevices.length}機種
+                  {appMode === 'mobile'
+                    ? `${INITIAL_SPREADSHEET_ROWS.length}プラン ・ ${allDevices.length}機種`
+                    : `主要CPU ${LAPTOP_CPUS.length}種 ・ ${LAPTOP_MAKERS.length}メーカー`}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0 flex-wrap">
+              {/* スマホ / ノートPC モード切替 */}
+              <div
+                className="inline-flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200"
+                role="tablist"
+                aria-label="カテゴリ切替"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={appMode === 'mobile'}
+                  onClick={() => setAppMode('mobile')}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 transition cursor-pointer ${
+                    appMode === 'mobile'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  <span>スマホ・通信</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={appMode === 'pc'}
+                  onClick={() => setAppMode('pc')}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1 transition cursor-pointer ${
+                    appMode === 'pc'
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Laptop className="w-3.5 h-3.5" />
+                  <span>ノートPC</span>
+                </button>
+              </div>
+
               <a
                 href="./usage-guide.pdf"
                 target="_blank"
@@ -396,38 +464,44 @@ export default function App() {
                 <span>使い方PDF</span>
               </a>
 
-              <button
-                type="button"
-                onClick={() => setShowProposalModal(true)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer ${
-                  proposalCount > 0
-                    ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
-                    : 'border border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>提案メモ</span>
-                {proposalCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">
-                    {proposalCount}
-                  </span>
-                )}
-              </button>
+              {appMode === 'mobile' && (
+                <button
+                  type="button"
+                  onClick={() => setShowProposalModal(true)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer ${
+                    proposalCount > 0
+                      ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                      : 'border border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                  }`}
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>提案メモ</span>
+                  {proposalCount > 0 && (
+                    <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">
+                      {proposalCount}
+                    </span>
+                  )}
+                </button>
+              )}
             </div>
           </div>
 
           <nav className="flex items-center gap-1 overflow-x-auto pb-0.5">
             {navItems.map((tab) => {
               const Icon = tab.icon;
-              const active = activeTab === tab.id;
+              const active = currentTabId === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() =>
+                    appMode === 'mobile' ? setActiveTab(tab.id) : setPcActiveTab(tab.id)
+                  }
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer ${
                     active
-                      ? 'bg-slate-900 text-white shadow-xs'
+                      ? appMode === 'pc'
+                        ? 'bg-indigo-600 text-white shadow-xs'
+                        : 'bg-slate-900 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
@@ -442,7 +516,7 @@ export default function App() {
 
       {/* メインワークスペース */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {activeTab === 'plans' && (
+        {appMode === 'mobile' && activeTab === 'plans' && (
           <PlansTab
             planState={planState}
             setPlanState={setPlanState}
@@ -458,7 +532,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'devices' && (
+        {appMode === 'mobile' && activeTab === 'devices' && (
           <DevicesTab
             allDevices={allDevices}
             scoredDevices={scoredDevices}
@@ -480,7 +554,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'compare' && (
+        {appMode === 'mobile' && activeTab === 'compare' && (
           <CompareTab
             allDevices={allDevices}
             compareList={compareList}
@@ -496,7 +570,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'catalog' && (
+        {appMode === 'mobile' && activeTab === 'catalog' && (
           <CatalogTab
             allDevices={allDevices}
             customImages={customImages}
@@ -538,12 +612,37 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'guide' && (
+        {appMode === 'mobile' && activeTab === 'guide' && (
           <GuideTab
             allDevices={allDevices}
             onLoadPresetCompare={handleLoadPresetCompare}
           />
         )}
+
+        {appMode === 'pc' && pcActiveTab === 'pc-diagnose' && (
+          <PcDiagnoseTab
+            pcState={pcState}
+            setPcState={setPcState}
+            onResetPcState={() => {
+              setPcState(DEFAULT_PC_STATE);
+              showToast('ノートPC条件をリセットしました');
+            }}
+            onJumpToTab={(tabId) => setPcActiveTab(tabId)}
+            showToast={showToast}
+          />
+        )}
+
+        {appMode === 'pc' && pcActiveTab === 'pc-cpu' && <PcCpuTab />}
+
+        {appMode === 'pc' && pcActiveTab === 'pc-compare' && (
+          <PcCompareTab
+            popItems={pcPopItems}
+            setPopItems={setPcPopItems}
+            showToast={showToast}
+          />
+        )}
+
+        {appMode === 'pc' && pcActiveTab === 'pc-guide' && <PcGuideTab />}
       </main>
 
       {/* モーダル群 */}

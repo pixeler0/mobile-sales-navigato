@@ -55,13 +55,13 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-200">
             <FileText className="w-3.5 h-3.5" />
-            <span>実画面 使い方ガイド（A4・全7ページ PDF）</span>
+            <span>実画面 使い方ガイド（スマホ編 ＋ ノートPC編 PDF）</span>
           </div>
           <h2 className="text-base sm:text-lg font-black tracking-tight">
-            Mobile Navigator（モバナビ）操作マニュアル＆学習ポイント
+            Computer Navigator（コンナビ）操作マニュアル＆学習ポイント
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
-            新人スタッフの学習・ロープレ向けに、通信プラン診断・キャリア一括絞り込み・端末診断（OS更新期間の重要性）・横並び比較（ROMよりRAMが重要な理由・iOSのRAM効率・画面サイズinchの見方）・かんたんモードとシニアスマホの違いまでを実画面付きで解説しています。
+            新人スタッフの学習・ロープレ向けに、スマホ（通信プラン診断・OS更新期間・RAM/ROM・iOSのRAM効率・画面サイズinch・かんたんモードvsシニアスマホ）とノートPC（推奨スペック診断・CPU比較・店頭POP比較・全11メーカー図鑑）を実画面付きで解説しています。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -76,7 +76,7 @@ export function GuideTab({ allDevices, onLoadPresetCompare }) {
           </a>
           <a
             href="./usage-guide.pdf"
-            download="MobileNavigator_使い方ガイド.pdf"
+            download="ComputerNavigator_使い方ガイド.pdf"
             className="px-3.5 py-2.5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
           >
             <Download className="w-3.5 h-3.5" />

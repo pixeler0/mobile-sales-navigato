@@ -22,6 +22,13 @@ import {
   buildCustomerMemoText
 } from '../src/utils/deviceEngine.js';
 import { decodePngBytes, inflateZlibPure } from '../src/utils/pngCanvasDecoder.js';
+import { LAPTOP_CPUS, LAPTOP_MAKERS, LAPTOP_POP_PRESETS } from '../src/data/laptops.js';
+import {
+  DEFAULT_PC_STATE,
+  diagnoseLaptopRecommendation,
+  compareLaptopPops,
+  buildLaptopProposalMemo
+} from '../src/utils/laptopEngine.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PHONES_ASSET_DIR = path.resolve(__dirname, '../src/assets/phones');
@@ -882,4 +889,77 @@ test('2026-12 audit corrections: SoftBank/Y!mobile/au U18/LINEMO plans & device 
   assert.deepEqual(byId('nubia_s2e').carriers, ['softbank', 'ymobile']);
   assert.deepEqual(byId('iphone_16').carriers, ['docomo', 'au', 'softbank', 'ymobile']);
 });
+
+test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and POP comparison trap alerts', () => {
+  assert.equal(LAPTOP_MAKERS.length, 11);
+  const makerIds = new Set(LAPTOP_MAKERS.map((m) => m.id));
+  for (const req of [
+    'lenovo',
+    'fujitsu',
+    'nec',
+    'dell',
+    'dynabook',
+    'microsoft',
+    'mouse',
+    'vaio',
+    'apple',
+    'hp',
+    'asus'
+  ]) {
+    assert.equal(makerIds.has(req), true, `maker ${req} exists`);
+  }
+
+  assert.equal(LAPTOP_CPUS.length, 18);
+  for (const cpu of LAPTOP_CPUS) {
+    assert.ok(cpu.gbSingle > 0 && cpu.gbMulti > 0 && cpu.passmark > 0, `${cpu.id} has positive scores`);
+  }
+
+  // Empty initial state returns null
+  assert.equal(diagnoseLaptopRecommendation(DEFAULT_PC_STATE), null);
+
+  // Student with free university Office triggers duplicate-purchase warning
+  const stuDiag = diagnoseLaptopRecommendation({
+    useCase: 'student',
+    mobility: 'daily',
+    osPref: 'either',
+    officeNeed: 'free_license',
+    budget: '13_20',
+    priorities: { light: true, battery: true }
+  });
+  assert.ok(stuDiag);
+  assert.equal(stuDiag.officeAdvice.level, 'warning');
+  assert.ok(stuDiag.officeAdvice.text.includes('Officeなしモデル'));
+  assert.equal(stuDiag.recommendedMakers.length, 4);
+
+  const memo = buildLaptopProposalMemo(stuDiag, { officeNeed: 'free_license' });
+  assert.ok(memo.includes('Computer Navigator'));
+  assert.ok(memo.includes('Officeなしモデル'));
+
+  // Gaming + Mac warns Windows RTX required
+  const gameMac = diagnoseLaptopRecommendation({
+    useCase: 'gaming_stream',
+    mobility: 'home',
+    osPref: 'mac',
+    officeNeed: 'none',
+    budget: '13_20',
+    priorities: {}
+  });
+  assert.ok(gameMac.warnings.some((w) => w.includes('Windows')));
+  assert.ok(gameMac.recommendedSpec.gpu.includes('RTX'));
+
+  // POP comparison flags N100 / RAM 8GB / SSD 256GB & Arm Windows traps
+  const trapPreset = LAPTOP_POP_PRESETS.find((p) => p.id === 'budget_trap');
+  const compared = compareLaptopPops(trapPreset.items);
+  assert.equal(compared.items.length, 3);
+  assert.ok(compared.items[0].alerts.some((a) => a.includes('RAM 8GB')));
+  assert.ok(compared.items[0].alerts.some((a) => a.includes('SSD 256GB')));
+  assert.ok(compared.items[0].alerts.some((a) => a.includes('エントリーCPU')));
+  assert.ok(compared.items[1].totalScore > compared.items[0].totalScore);
+
+  const stuPreset = LAPTOP_POP_PRESETS.find((p) => p.id === 'student_top3');
+  const stuComp = compareLaptopPops(stuPreset.items);
+  assert.ok(stuComp.items[1].alerts.some((a) => a.includes('Arm版Windows')));
+  assert.equal(stuComp.bestMetrics.minWeight, 0.85);
+});
+
 
