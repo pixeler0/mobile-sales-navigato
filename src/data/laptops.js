@@ -16,8 +16,10 @@ export const LAPTOP_CPUS = [
     igpuScore: 86,
     batteryScore: 4.5,
     npuTops: 48,
-    summary: '4Kマルチカム動画編集・3D制作・ローカルAIまでバッテリー駆動のまま爆速でこなすMacBook Pro向け最上位級チップ。',
-    caution: 'Windows専用ソフト・PCゲーム非対応に注意。価格は25万円〜の高価格帯。'
+    aiTier: 'apple_intelligence',
+    aiBadge: 'Apple Intelligence (NE 48 TOPS級)',
+    summary: '4Kマルチカム動画編集・3D制作・ローカルLLM/AIまでバッテリー駆動のまま爆速でこなすMacBook Pro向け最上位級チップ。',
+    caution: 'Windows専用ソフト・PCゲーム非対応、およびWindowsの「Copilot+ PC」とは別陣営（Apple Intelligence対応）である点に注意。'
   },
   {
     id: 'apple_m5',
@@ -33,7 +35,9 @@ export const LAPTOP_CPUS = [
     igpuScore: 62,
     batteryScore: 5.0,
     npuTops: 45,
-    summary: 'MacBook Air等の最新主力。シングル性能が極めて高く、普段使い・大学学習・フルHD〜4K動画編集までサクサク無音で動作。',
+    aiTier: 'apple_intelligence',
+    aiBadge: 'Apple Intelligence (NE 45 TOPS級)',
+    summary: 'MacBook Air等の最新主力。シングル性能が極めて高く、普段使い・大学学習・フルHD〜4K動画編集・オンデバイスAIまで無音で動作。',
     caution: '大学や職場のWindows指定ソフト（Access/マクロ/専用CAD等）がないか事前確認が必須。'
   },
   {
@@ -50,7 +54,9 @@ export const LAPTOP_CPUS = [
     igpuScore: 55,
     batteryScore: 5.0,
     npuTops: 38,
-    summary: '1世代前でも一般的なWindowsモバイル機を上回る体感速度と電池持ち。価格が下がった現行併売モデルは非常にコスパ優秀。',
+    aiTier: 'apple_intelligence',
+    aiBadge: 'Apple Intelligence (NE 38 TOPS)',
+    summary: '1世代前でも一般的なWindowsモバイル機を上回る体感速度と電池持ち。16GB標準＆Apple Intelligence対応でコスパ優秀。',
     caution: '基本はWindows不要・iPhone連携重視のお客様向け。'
   },
 
@@ -58,7 +64,7 @@ export const LAPTOP_CPUS = [
   {
     id: 'intel_ultra9_h',
     vendor: 'Intel',
-    name: 'Intel Core Ultra 9 (285H / 385H)',
+    name: 'Intel Core Ultra 9 (385H / 285H)',
     shortName: 'Core Ultra 9 H',
     tier: 'Creator',
     arch: 'x86',
@@ -69,13 +75,15 @@ export const LAPTOP_CPUS = [
     igpuScore: 58,
     batteryScore: 3.0,
     npuTops: 50,
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (300H: 50 TOPS)',
     summary: '末尾「H」の高性能モデル。動画書き出し・RAW大量現像・RTXと組み合わせた3Dゲームや配信まで余裕の処理力。',
-    caution: '高負荷時は発熱・ファン音・消費電力が大きめ。軽さと電池持ち最優先のモバイル用途にはオーバースペック。'
+    caution: '【NPU注意】300番台(385H等)はNPU 50 TOPSでCopilot+ PC対応ですが、前世代200H(285H)はNPU単体13 TOPSでCopilot+ PC対象外。高負荷時の発熱・電池消費も大きめ。'
   },
   {
     id: 'intel_ultra7_h',
     vendor: 'Intel',
-    name: 'Intel Core Ultra 7 (255H / 355H)',
+    name: 'Intel Core Ultra 7 (355H / 255H)',
     shortName: 'Core Ultra 7 H',
     tier: 'High',
     arch: 'x86',
@@ -86,8 +94,10 @@ export const LAPTOP_CPUS = [
     igpuScore: 54,
     batteryScore: 3.5,
     npuTops: 48,
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (300H: 48+ TOPS)',
     summary: '14〜16型の高性能ノート主力。Office多重起動・プログラミング・動画編集まで何でも快適にこなせる万能クラス。',
-    caution: '同じCore Ultra 7でも省電力「V」系よりマルチ性能が高い反面、バッテリー持続はやや短め。'
+    caution: '【NPU注意】Core Ultra 200H（255H等）はNPU単体13 TOPSのためCopilot+ PC対象外。確実にCopilot+ PCを選ぶなら300番台または200V系（258V等）を確認。'
   },
   {
     id: 'intel_ultra7_v',
@@ -103,7 +113,9 @@ export const LAPTOP_CPUS = [
     igpuScore: 56,
     batteryScore: 5.0,
     npuTops: 47,
-    summary: '薄型モバイル特化の「V」シリーズ（メモリ内蔵設計）。x86の高いソフト互換性を保ちつつ、MacBook Air並みの長時間バッテリーを実現。',
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (NPU 47 TOPS)',
+    summary: '薄型モバイル特化の「V」シリーズ（メモリ内蔵設計）。x86の高いソフト互換性を保ちつつ、NPU 47 TOPSとMacBook Air並みの長時間バッテリーを実現。',
     caution: 'メモリがチップ一体型（16GBまたは32GB固定）で後から増設不可。購入時に容量を確定する必要あり。'
   },
   {
@@ -113,15 +125,17 @@ export const LAPTOP_CPUS = [
     shortName: 'Core Ultra 5 H/U',
     tier: 'Middle',
     arch: 'x86',
-    suffixNote: '量販店ミドル主力・バランス型',
+    suffixNote: '量販店ミドル主力・NPU 13 TOPS',
     gbSingle: 2550,
     gbMulti: 12600,
     passmark: 23800,
     igpuScore: 46,
     batteryScore: 4.0,
-    npuTops: 40,
+    npuTops: 13,
+    aiTier: 'npu_sub40',
+    aiBadge: 'NPU 13 TOPS（Copilot+対象外）',
     summary: '10〜15万円台のWindows王道クラス。大学レポート・Zoom会議・大量のExcel・軽い写真編集まで4〜5年安心して使える。',
-    caution: '3Dゲームや本格的な4K動画編集には専用GPU（RTX）が必要。'
+    caution: '【Copilot+ PCの罠】Core Ultra表記＆NPU内蔵ですが、200H/200U系はNPU単体13 TOPS（40 TOPS未満）のためCopilot+ PC対象外。Copilot+ PC希望なら「200V系」「Ryzen AI 300系」「Snapdragon X」を案内。'
   },
   {
     id: 'intel_ultra5_v',
@@ -137,7 +151,9 @@ export const LAPTOP_CPUS = [
     igpuScore: 48,
     batteryScore: 5.0,
     npuTops: 40,
-    summary: '電池持ちと軽さを重視する大学生・営業職に最適な省電力Copilot+ PC向けCPU。16GB/32GB構成が中心。',
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (NPU 40 TOPS)',
+    summary: '電池持ちと軽さを重視する大学生・営業職に最適な省電力Copilot+ PC向けCPU。NPU 40 TOPS＋16GB/32GB構成が中心。',
     caution: 'マルチコア性能はH系より控えめ。動画書き出し重視ならH系やRyzen AI 7を比較案内。'
   },
   {
@@ -154,8 +170,10 @@ export const LAPTOP_CPUS = [
     igpuScore: 28,
     batteryScore: 4.0,
     npuTops: 0,
-    summary: '8〜12万円台の量販店定番。Web閲覧・Office・オンライン授業・テレワークには十分な実用性能。',
-    caution: '【接客注意】「Core i5」でも第11〜12世代の旧型在庫が混ざる場合あり。型番の世代とRAM 16GB有無を必ず確認。'
+    aiTier: 'none',
+    aiBadge: 'NPU非搭載（クラウドAI可）',
+    summary: '8〜12万円台の量販店定番。Web閲覧・Office・オンライン授業・テレワークには十分な実用性能（ChatGPT等のクラウドAIも問題なく利用可能）。',
+    caution: '【接客注意】NPU非搭載のためCopilot+ PC機能は非対応。また「Core i5」は第11〜12世代の旧型在庫が混ざる場合があるため世代番号とRAM 16GB有無を必ず確認。'
   },
   {
     id: 'intel_core3_u',
@@ -171,6 +189,8 @@ export const LAPTOP_CPUS = [
     igpuScore: 20,
     batteryScore: 4.0,
     npuTops: 0,
+    aiTier: 'none',
+    aiBadge: 'NPU非搭載',
     summary: 'ネット検索・動画視聴・年賀状・軽いWord/Excel中心なら問題なく動くエントリー上位クラス。',
     caution: 'Zoomしながら複数資料を開く等のマルチタスクはやや余裕が少ない。4年以上使うならCore 5 / Ryzen 5以上が安心。'
   },
@@ -188,6 +208,8 @@ export const LAPTOP_CPUS = [
     igpuScore: 10,
     batteryScore: 4.0,
     npuTops: 0,
+    aiTier: 'none',
+    aiBadge: 'NPU非搭載',
     summary: '5〜7万円台の激安PCに多い4コア省電力CPU。ネット閲覧・YouTube・簡単な文書作成のサブ機向け。',
     caution: '【要注意】Windows更新中やZoom＋ブラウザ複数タブで動作が重くなりやすい。大学4年間用や仕事メインには非推奨。'
   },
@@ -200,14 +222,16 @@ export const LAPTOP_CPUS = [
     shortName: 'Ryzen AI 9',
     tier: 'Creator',
     arch: 'x86',
-    suffixNote: 'マルチ性能最強クラス・内蔵GPU強',
+    suffixNote: 'マルチ性能最強クラス・NPU 50 TOPS',
     gbSingle: 2920,
     gbMulti: 16800,
     passmark: 34200,
     igpuScore: 68,
     batteryScore: 4.0,
     npuTops: 50,
-    summary: '薄型筐体でも圧倒的なマルチコア性能とRadeon 890M/880Mの強力な内蔵GPUを備えたハイエンドAMD。動画編集や軽い3Dゲームも内蔵GPUでこなす。',
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (NPU 50 TOPS)',
+    summary: '薄型筐体でも圧倒的なマルチコア性能・NPU 50 TOPS・Radeon 890M/880Mの強力な内蔵GPUを備えたハイエンドAMD。動画編集や軽い3Dゲームも内蔵GPUでこなす。',
     caution: '高価格帯（18万円〜）中心。重い最新3Dゲームを最高画質で遊ぶなら専用RTX搭載機を案内。'
   },
   {
@@ -224,8 +248,10 @@ export const LAPTOP_CPUS = [
     igpuScore: 54,
     batteryScore: 4.5,
     npuTops: 50,
-    summary: '同価格帯のIntel機よりマルチ性能とコスパで優位に立ちやすい実力派。Copilot+ PC対応モデルも多く電池持ちも優秀。',
-    caution: 'メーカーによってはIntel版より選択肢が少ない場合あり。型番末尾の世代数字（300番台/8000番台）を確認。'
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (AI 7 350: 50 TOPS)',
+    summary: '同価格帯のIntel機よりマルチ性能とコスパで優位に立ちやすい実力派。Ryzen AI 7 350はNPU 50 TOPSでCopilot+ PC完全対応＆電池持ちも優秀。',
+    caution: '【NPU注意】併売される旧Ryzen 7 8840HSはNPU 16 TOPSのためCopilot+ PC対象外。AI PC要件がある場合は「Ryzen AI 300番台」を確認。'
   },
   {
     id: 'amd_ryzen_ai5',
@@ -234,15 +260,17 @@ export const LAPTOP_CPUS = [
     shortName: 'Ryzen AI 5 / 7 U',
     tier: 'Middle',
     arch: 'x86',
-    suffixNote: '10万円台コスパの優等生',
+    suffixNote: '10万円台コスパ・AI 5はNPU 50 TOPS',
     gbSingle: 2450,
     gbMulti: 11200,
     passmark: 21800,
     igpuScore: 42,
     batteryScore: 4.5,
     npuTops: 50,
-    summary: 'Lenovo・HP・ASUS・マウスの10万円前後モデルで大活躍する高コスパ帯。学生のレポートからテレワークまでストレスなし。',
-    caution: 'Ryzen 7 7730Uは旧アーキテクチャ（Zen3）でNPU非搭載。AI PC要件がある場合は「Ryzen AI」表記を確認。'
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (AI 5 340: 50 TOPS)',
+    summary: 'Lenovo・HP・ASUS・マウスの10万円前後モデルで大活躍する高コスパ帯。Ryzen AI 5 340は手頃な価格帯ながらNPU 50 TOPSのCopilot+ PC対応。',
+    caution: '【NPU注意】同価格帯のRyzen 7 7730Uは旧アーキテクチャ（Zen3）でNPU非搭載。Copilot+ PC希望なら「Ryzen AI」表記を必ず確認。'
   },
   {
     id: 'amd_ryzen5_u',
@@ -258,8 +286,10 @@ export const LAPTOP_CPUS = [
     igpuScore: 28,
     batteryScore: 4.0,
     npuTops: 0,
+    aiTier: 'none',
+    aiBadge: 'NPU非搭載（クラウドAI可）',
     summary: '予算10万円以内でRAM 16GB・SSD 512GBを狙う際の鉄板CPU。事務・学習・普段使いのコスパが非常に高い。',
-    caution: '【型番の罠】Ryzen 5「7520U」は下位の4コア旧設計（Zen2）なので、7530U/7535Uより性能が大きく落ちる点に注意！'
+    caution: '【型番の罠】Ryzen 5「7520U」は下位の4コア旧設計（Zen2）なので、7530U/7535Uより性能が大きく落ちる点に注意！またNPU非搭載のためCopilot+ PC非対応。'
   },
   {
     id: 'amd_ryzen3_u',
@@ -275,6 +305,8 @@ export const LAPTOP_CPUS = [
     igpuScore: 14,
     batteryScore: 4.0,
     npuTops: 0,
+    aiTier: 'none',
+    aiBadge: 'NPU非搭載',
     summary: 'Intel N100よりは余裕があるが、基本はネット・動画・軽い書類作成向けの低予算モデル。',
     caution: '4年間の大学利用やテレワークのメイン機には、予算を少し足してRyzen 5 / Core 5以上を推奨。'
   },
@@ -287,14 +319,16 @@ export const LAPTOP_CPUS = [
     shortName: 'Snapdragon X Elite',
     tier: 'High',
     arch: 'Arm (Windows)',
-    suffixNote: '超長時間駆動・Arm互換性要確認',
+    suffixNote: '超長時間駆動・Copilot+ PC主力',
     gbSingle: 2820,
     gbMulti: 14600,
     passmark: 24500,
     igpuScore: 40,
     batteryScore: 5.0,
     npuTops: 45,
-    summary: 'Surface Laptop / Pro 等のCopilot+ PC主力。スリープ復帰の速さと丸1日余裕のバッテリー持続、静音性が魅力。',
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (NPU 45 TOPS)',
+    summary: 'Surface Laptop / Pro 等のCopilot+ PC主力。NPU 45 TOPSに加え、スリープ復帰の速さと丸1日余裕のバッテリー持続、静音性が魅力。',
     caution: '【Arm版Windows注意】一部プリンタドライバ・古い会計/業務ソフト・アンチチート付きPCゲームが非対応の場合あり。用途確認必須！'
   },
   {
@@ -304,14 +338,16 @@ export const LAPTOP_CPUS = [
     shortName: 'Snapdragon X Plus/X',
     tier: 'Middle',
     arch: 'Arm (Windows)',
-    suffixNote: '電池持ち最強クラス・事務/学生向け',
+    suffixNote: '電池持ち最強クラス・Copilot+ PC',
     gbSingle: 2450,
     gbMulti: 11800,
     passmark: 20200,
     igpuScore: 32,
     batteryScore: 5.0,
     npuTops: 45,
-    summary: '10万円台前半から買える超省電力Copilot+ PC向け。Web・Office・Zoom・動画視聴の軽快さと電池持ちが際立つ。',
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (NPU 45 TOPS)',
+    summary: '10万円台前半から買える超省電力Copilot+ PC向け。NPU 45 TOPSを全グレードで搭載し、Web・Office・Zoom・動画視聴の軽快さと電池持ちが際立つ。',
     caution: '【Arm版Windows注意】理工系の特殊ソフト、古いプリンタ・スキャナ、PCゲーム用途にはIntel / AMD（x86）機を案内すること。'
   }
 ];
@@ -845,5 +881,15 @@ export const LAPTOP_NG_CASES = [
     ngTitle: 'NG⑥：Surface Proの本体価格だけ伝えてキーボード別売りを見落とす',
     whyBad: 'Surface Proは本体単体ではタブレット扱いで、純正キーボード＆ペンを足すと＋3〜5万円ほど予算が跳ね上がります。',
     goodTalk: '「Surface Proはキーボードが別売りなので、総額だとプラス3〜5万円かかります。ノートPC形状でよければキーボード一体型のSurface Laptopの方が総額を抑えられます」'
+  },
+  {
+    ngTitle: 'NG⑦：「Copilot+ PC（NPU）がないとChatGPTやAIは使えません」と案内',
+    whyBad: 'ブラウザで使うChatGPT・Gemini・クラウド版Copilotはサーバー側で処理されるため、NPU非搭載PCでも問題なく使えます。過剰な不安を煽ると不信感につながります。',
+    goodTalk: '「ChatGPT等のクラウドAIはどのPCでも使えます。Copilot+ PC（NPU 40 TOPS以上）は、Web会議の背景ぼかし・リアルタイム翻訳・AI検索などを電池消費を抑えてローカル実行できる将来安心モデルです」'
+  },
+  {
+    ngTitle: 'NG⑧：「Core Ultra / Ryzen搭載なら全部 Copilot+ PC です」とTOPS未確認で案内',
+    whyBad: 'NPU内蔵でも「Core Ultra 200H/U（13 TOPS）」「Core Ultra 100系（11 TOPS）」「旧Ryzen 8000系（16 TOPS）」は40 TOPS未満のためCopilot+ PC対象外。さらにRAM 16GB・SSD 256GB以上も必須条件です。',
+    goodTalk: '「Copilot+ PCの公式条件は『NPU 40 TOPS以上・RAM 16GB以上・SSD 256GB以上』です。Core Ultra 200V系・Ryzen AI 300系・Snapdragon X系など40 TOPS超モデルか店頭POPで確認しましょう」'
   }
 ];

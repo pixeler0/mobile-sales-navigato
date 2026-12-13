@@ -12,7 +12,8 @@ export const DEFAULT_PC_STATE = {
     battery: false,
     oled: false,
     support: false,
-    ports: false
+    ports: false,
+    copilotPlus: false
   }
 };
 
@@ -194,6 +195,39 @@ export function diagnoseLaptopRecommendation(input) {
   if (priorities.oled) {
     warnings.push('有機EL（OLED）は発色が非常に美しい反面、光沢パネルが多いため、文字作業中心で映り込みが気になる方は非光沢IPSとも比較案内が親切です。');
   }
+  if (priorities.copilotPlus && isMac) {
+    warnings.push('MacはWindowsの「Copilot+ PC」ではなく、Apple独自AI基盤「Apple Intelligence（Neural Engine）」対応となります。用途に合うAI環境を確認しましょう。');
+  }
+  if (priorities.copilotPlus && budget === 'under_8') {
+    warnings.push('Copilot+ PC（NPU 40 TOPS以上＋RAM 16GB以上）は実売10万円台前半〜が中心のため、8万円未満では要件を満たしにくくなります。');
+  }
+
+  // 4.5 NPU・Copilot+ PCアドバイス
+  const wantsCopilotPlus = Boolean(priorities.copilotPlus);
+  let recNpu = isMac
+    ? 'Apple Neural Engine（38〜48 TOPS級 / Apple Intelligence対応）'
+    : 'NPU 40 TOPS以上（Copilot+ PC対応）があると将来安心／通常用途は非搭載でも可';
+  let npuAdvice = {
+    title: 'Copilot+ PC ＆ NPU の案内ポイント',
+    text: 'ChatGPTやGemini等のクラウドAIはNPU非搭載PCでも利用可能です。一方、Copilot+ PC（NPU 40 TOPS以上＋RAM 16GB＋SSD 256GB以上）は、Web会議の背景ぼかし・ライブ翻訳・AI検索等を省電力でローカル処理でき、将来性・電池持ちに優れます。'
+  };
+  if (isMac) {
+    npuAdvice = {
+      title: 'Apple Neural Engine（Apple Intelligence）',
+      text: 'MacBook（M4/M5）はWindowsのCopilot+ PCとは別枠ですが、高性能Neural Engine＋ユニファイドメモリによりApple IntelligenceやオンデバイスAI処理を静音・省電力でこなせます。'
+    };
+  } else if (wantsCopilotPlus) {
+    recNpu = 'NPU 40 TOPS以上 必須（Core Ultra 200V系 / Ryzen AI 300系 / Snapdragon X系）＋ RAM 16GB以上';
+    npuAdvice = {
+      title: '【Copilot+ PC 指定】40 TOPS以上の確認が必須！',
+      text: '公式要件は「NPU 40 TOPS以上・RAM 16GB以上・SSD 256GB以上」です。同じCore Ultraでも200H/200U系（13 TOPS）や100番台（11 TOPS）は対象外のため、200V系・Ryzen AI 300系・Snapdragon X系を選んで案内しましょう。'
+    };
+  }
+
+  const effectiveRecCpu =
+    wantsCopilotPlus && !isMac && !isGaming
+      ? 'Core Ultra 5/7 (200V系・300番台) / Ryzen AI 5・7・9 (300系) / Snapdragon X'
+      : base.recCpu;
 
   // 5. おすすめメーカー TOP4 選出
   const scoredMakers = LAPTOP_MAKERS.map((m) => {
@@ -275,6 +309,10 @@ export function diagnoseLaptopRecommendation(input) {
       score += 18;
       reasons.push('HDMI・有線LANなど実用端子が充実');
     }
+    if (wantsCopilotPlus && ['microsoft', 'lenovo', 'hp', 'asus', 'dell', 'fujitsu'].includes(m.id)) {
+      score += 18;
+      reasons.push('Copilot+ PC（NPU 40 TOPS超）主力展開');
+    }
 
     // 予算適合
     if ((budget === 'under_8' || budget === '8_13') && m.tags.includes('cost')) {
@@ -302,15 +340,17 @@ export function diagnoseLaptopRecommendation(input) {
       ssd: base.minSsd
     },
     recommendedSpec: {
-      cpu: base.recCpu,
+      cpu: effectiveRecCpu,
       ram: base.recRam,
       ssd: base.recSsd,
       gpu: base.gpu,
+      npu: recNpu,
       screenAndWeight,
       priceBand: base.priceBand
     },
     officeAdvice,
     osAdvice,
+    npuAdvice,
     warnings,
     salesTalk: base.talk,
     recommendedMakers: scoredMakers
@@ -423,6 +463,50 @@ export function evaluateLaptopPopItem(item) {
     alerts.push(`重量約${weight.toFixed(2)}kg：自宅据え置き向き。毎日通学・通勤で持ち歩く用途には重めです。`);
   }
 
+  // AI / NPU（Copilot+ PC / Apple Intelligence）判定
+  let aiStatus = {
+    code: 'none',
+    label: 'NPU非搭載（クラウドAI可）',
+    short: 'NPU非搭載',
+    npuTops: cpu.npuTops || 0,
+    copilotPlusEligible: false
+  };
+  if (isApple) {
+    aiStatus = {
+      code: 'apple_intelligence',
+      label: `Apple Intelligence（NE ${cpu.npuTops} TOPS級）`,
+      short: `Apple AI (${cpu.npuTops} TOPS)`,
+      npuTops: cpu.npuTops || 0,
+      copilotPlusEligible: false
+    };
+  } else if (cpu.aiTier === 'copilot_plus' && ram >= 16 && ssd >= 256) {
+    aiStatus = {
+      code: 'copilot_plus',
+      label: `Copilot+ PC対応（NPU ${cpu.npuTops} TOPS）`,
+      short: `Copilot+ PC (${cpu.npuTops} TOPS)`,
+      npuTops: cpu.npuTops || 0,
+      copilotPlusEligible: true
+    };
+  } else if (cpu.aiTier === 'copilot_plus' && ram < 16) {
+    aiStatus = {
+      code: 'ram_short',
+      label: `NPU ${cpu.npuTops} TOPS（RAM 16GB未満で要件外）`,
+      short: `NPU ${cpu.npuTops} TOPS (RAM不足)`,
+      npuTops: cpu.npuTops || 0,
+      copilotPlusEligible: false
+    };
+    alerts.push('Copilot+ PC要件注意：CPUのNPUは40 TOPS以上ですが、RAM 16GB未満のためCopilot+ PC公式要件を満たしません。');
+  } else if (cpu.npuTops > 0 && cpu.npuTops < 40) {
+    aiStatus = {
+      code: 'sub40',
+      label: `NPU ${cpu.npuTops} TOPS（Copilot+ PC対象外）`,
+      short: `NPU ${cpu.npuTops} TOPS (対象外)`,
+      npuTops: cpu.npuTops || 0,
+      copilotPlusEligible: false
+    };
+    alerts.push(`NPU ${cpu.npuTops} TOPS内蔵ですが40 TOPS未満のため「Copilot+ PC」対象外です（ChatGPT等のクラウドAIは利用可能）。`);
+  }
+
   // おすすめ層判定
   let fitSummary = 'ネット・書類作成・日常の幅広い用途にバランス良くおすすめ';
   if (gpu.id !== 'integrated') {
@@ -448,6 +532,7 @@ export function evaluateLaptopPopItem(item) {
     price,
     scores,
     totalScore,
+    aiStatus,
     alerts,
     fitSummary
   };
@@ -462,6 +547,7 @@ export function compareLaptopPops(items) {
     maxCpuMulti: Math.max(...evaluated.map((x) => x.cpu.gbMulti)),
     maxRam: Math.max(...evaluated.map((x) => x.ram)),
     maxSsd: Math.max(...evaluated.map((x) => x.ssd)),
+    maxNpuTops: Math.max(...evaluated.map((x) => x.cpu.npuTops || 0)),
     minWeight: Math.min(...evaluated.map((x) => x.weight)),
     minPrice: Math.min(...evaluated.map((x) => x.price)),
     maxTotal: Math.max(...evaluated.map((x) => x.totalScore))
@@ -479,10 +565,12 @@ export function buildLaptopProposalMemo(diagnosis, input) {
     `  ・メモリ（RAM）：${diagnosis.recommendedSpec.ram}`,
     `  ・ストレージ（SSD）：${diagnosis.recommendedSpec.ssd}`,
     `  ・グラフィック：${diagnosis.recommendedSpec.gpu}`,
+    `  ・NPU / AI PC：${diagnosis.recommendedSpec.npu}`,
     `  ・画面＆重量目安：${diagnosis.recommendedSpec.screenAndWeight}`,
     `  ・ご予算帯目安：${diagnosis.recommendedSpec.priceBand}`,
     `■ Office案内：${diagnosis.officeAdvice.title}（${diagnosis.officeAdvice.text}）`,
     `■ OSアドバイス：${diagnosis.osAdvice}`,
+    `■ NPU / Copilot+ PC案内：${diagnosis.npuAdvice.title}（${diagnosis.npuAdvice.text}）`,
     `■ おすすめ候補メーカー：${diagnosis.recommendedMakers.map((m) => m.maker).join(' / ')}`,
     `■ 接客フレーズ：${diagnosis.salesTalk}`
   ];

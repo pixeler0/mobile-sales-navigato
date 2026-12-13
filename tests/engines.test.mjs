@@ -960,6 +960,42 @@ test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and P
   const stuComp = compareLaptopPops(stuPreset.items);
   assert.ok(stuComp.items[1].alerts.some((a) => a.includes('Arm版Windows')));
   assert.equal(stuComp.bestMetrics.minWeight, 0.85);
+  assert.equal(stuComp.items[1].aiStatus.code, 'copilot_plus');
+  assert.equal(stuComp.items[2].aiStatus.code, 'apple_intelligence');
+
+  // Copilot+ PC priority & NPU 40 TOPS threshold verification
+  const copilotDiag = diagnoseLaptopRecommendation({
+    useCase: 'business_mobile',
+    mobility: 'daily',
+    osPref: 'windows',
+    officeNeed: 'need',
+    budget: '13_20',
+    priorities: { copilotPlus: true }
+  });
+  assert.ok(copilotDiag.recommendedSpec.npu.includes('40 TOPS'));
+  assert.ok(copilotDiag.npuAdvice.title.includes('Copilot+ PC'));
+
+  // Core Ultra 5 225H/U (NPU 13 TOPS) is flagged as sub40 (not Copilot+ PC)
+  assert.equal(compared.items[2].aiStatus.code, 'sub40');
+  assert.ok(compared.items[2].alerts.some((a) => a.includes('40 TOPS未満')));
+
+  // 40+ TOPS CPU paired with RAM 8GB fails Copilot+ PC requirement
+  const ramShortComp = compareLaptopPops([
+    {
+      label: 'RAM不足機',
+      maker: 'Lenovo',
+      cpuId: 'intel_ultra5_v',
+      ram: 8,
+      ssd: 512,
+      gpuId: 'integrated',
+      screenSize: 14,
+      weight: 1.2,
+      office: 'none',
+      price: 119800
+    }
+  ]);
+  assert.equal(ramShortComp.items[0].aiStatus.code, 'ram_short');
+  assert.ok(ramShortComp.items[0].alerts.some((a) => a.includes('RAM 16GB未満')));
 });
 
 

@@ -540,6 +540,40 @@ export function PcCompareTab({ popItems, setPopItems, showToast }) {
                 </tr>
                 <tr>
                   <td className="p-3 font-bold text-slate-700 border-r border-slate-200 bg-white">
+                    <div>AI / NPU (Copilot+ PC)</div>
+                    <div className="text-[10px] font-normal text-slate-400">
+                      ※40 TOPS以上＋16GB＋256GB
+                    </div>
+                  </td>
+                  {comparison.items.map((item, idx) => {
+                    const st = item.aiStatus;
+                    const badgeClass =
+                      st.code === 'copilot_plus'
+                        ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+                        : st.code === 'apple_intelligence'
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : st.code === 'sub40' || st.code === 'ram_short'
+                            ? 'bg-amber-100 text-amber-800 border-amber-200'
+                            : 'bg-slate-100 text-slate-500 border-slate-200';
+                    const isBestNpu =
+                      comparison.bestMetrics.maxNpuTops > 0 && st.npuTops === comparison.bestMetrics.maxNpuTops;
+                    return (
+                      <td
+                        key={item.id || idx}
+                        className={`p-3 border-r border-slate-100 ${isBestNpu ? bestClass : ''}`}
+                      >
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded-md border text-[11px] font-extrabold ${badgeClass}`}
+                        >
+                          {st.short}
+                        </span>
+                        <div className="text-[10px] text-slate-500 mt-0.5">{st.label}</div>
+                      </td>
+                    );
+                  })}
+                </tr>
+                <tr>
+                  <td className="p-3 font-bold text-slate-700 border-r border-slate-200 bg-white">
                     <div>画面サイズ / 重量</div>
                     <div className="text-[10px] font-normal text-slate-400">
                       ※inch＝対角線長（縦横比注意）

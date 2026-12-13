@@ -21,51 +21,59 @@ const VENDOR_BADGE = {
 export function PcCpuTab() {
   const [vendor, setVendor] = useState('ALL');
   const [tier, setTier] = useState('ALL');
+  const [onlyCopilotPlus, setOnlyCopilotPlus] = useState(false);
   const [sortBy, setSortBy] = useState('gbMulti');
 
   const filteredCpus = useMemo(() => {
     const list = LAPTOP_CPUS.filter((c) => {
       if (vendor !== 'ALL' && c.vendor !== vendor) return false;
       if (tier !== 'ALL' && c.tier !== tier) return false;
+      if (onlyCopilotPlus && c.aiTier !== 'copilot_plus') return false;
       return true;
     });
     return [...list].sort((a, b) => b[sortBy] - a[sortBy]);
-  }, [vendor, tier, sortBy]);
+  }, [vendor, tier, onlyCopilotPlus, sortBy]);
 
   const maxMulti = Math.max(...LAPTOP_CPUS.map((c) => c.gbMulti));
   const maxSingle = Math.max(...LAPTOP_CPUS.map((c) => c.gbSingle));
 
   return (
     <div className="space-y-5">
-      {/* 1. CPU型番の読み方・接客の罠 解説 */}
+      {/* 1. CPU型番の読み方・Copilot+ PC(NPU)・接客の罠 解説 */}
       <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4 text-xs">
         <div>
           <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
             <Cpu className="w-4 h-4 text-indigo-600" />
-            ノートPC CPU 4大陣営 横並び比較＆型番の読み方
+            ノートPC CPU・NPU 4大陣営 横並び比較＆型番の読み方
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Intel・AMD・Apple・Snapdragon X の実力差を<strong>Geekbench 6（OS共通）</strong>と<strong>PassMark目安</strong>で横並び比較できます
+            Intel・AMD・Apple・Snapdragon X の実力差を<strong>Geekbench 6（OS共通）</strong>・<strong>PassMark目安</strong>・<strong>NPU（TOPS / Copilot+ PC対応）</strong>で横並び比較できます
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 space-y-1.5">
             <div className="font-extrabold text-indigo-900">① 末尾アルファベットで性格が変わる</div>
             <p className="text-slate-700 leading-relaxed">
               同じ「Core Ultra 7 / Ryzen 7」でも、<strong>U / V系は省電力＆長時間バッテリー</strong>（薄型モバイル向け）、<strong>H / HX系は高性能＆高出力</strong>（動画編集・ゲーム向け）と設計が別物です。
             </p>
           </div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1.5">
-            <div className="font-extrabold text-amber-900">② 安売りPC「N100 / 旧世代 / 7520U」の罠</div>
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-1.5">
+            <div className="font-extrabold text-emerald-900">② Copilot+ PC と NPU（40 TOPS以上）の基準</div>
             <p className="text-slate-700 leading-relaxed">
-              <strong>Intel N100/N150</strong>はネット専用目安でマルチタスクに弱く、<strong>Ryzen 5 7520U</strong>は下位4コア旧設計。また「Core i5」でも数世代前の在庫機があるため世代番号とRAM16GBを必ず確認します。
+              <strong>NPUはAI推論専用の省電力頭脳</strong>。Copilot+ PCの公式要件は<strong>「NPU 40 TOPS以上・RAM 16GB・SSD 256GB」</strong>です。Core Ultraでも<strong>200H/200U（13 TOPS）や100系（11 TOPS）は対象外</strong>なので要注意！
+            </p>
+          </div>
+          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1.5">
+            <div className="font-extrabold text-amber-900">③ 安売りPC「N100 / 旧世代 / 7520U」の罠</div>
+            <p className="text-slate-700 leading-relaxed">
+              <strong>Intel N100/N150</strong>はネット専用目安でマルチタスクに弱く、<strong>Ryzen 5 7520U</strong>は下位4コア旧設計。また「Core i5」でも数世代前の在庫機があるため世代番号とRAM 16GBを必ず確認します。
             </p>
           </div>
           <div className="rounded-xl border border-violet-200 bg-violet-50/70 p-3.5 space-y-1.5">
-            <div className="font-extrabold text-violet-900">③ Arm版Windows（Snapdragon X）の確認</div>
+            <div className="font-extrabold text-violet-900">④ Arm版Windows（Snapdragon X）＆ Apple AI</div>
             <p className="text-slate-700 leading-relaxed">
-              Snapdragon Xは<strong>スリープ復帰の速さと電池持ちが最高クラス</strong>ですが、古いプリンタ・会計/業務ソフト・アンチチート付きゲームが動かない場合あり。必ず利用ソフトを確認しましょう。
+              Snapdragon Xは<strong>NPU 45 TOPS＆電池持ち最強クラス</strong>ですが、古いプリンタ・業務ソフト・一部PCゲームの互換性確認が必須。Mac（M4/M5）は独自AI<strong>Apple Intelligence</strong>対応です。
             </p>
           </div>
         </div>
@@ -89,6 +97,18 @@ export function PcCpuTab() {
                 {v === 'ALL' ? '全メーカー (18)' : v}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setOnlyCopilotPlus((prev) => !prev)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1 border ${
+                onlyCopilotPlus
+                  ? 'bg-indigo-600 border-indigo-600 text-white'
+                  : 'bg-indigo-50/70 border-indigo-200 text-indigo-800 hover:bg-indigo-100'
+              }`}
+            >
+              <Sparkles className="w-3 h-3" />
+              Copilot+ PC対応のみ (40+ TOPS)
+            </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -111,6 +131,7 @@ export function PcCpuTab() {
             >
               <option value="gbMulti">マルチ性能順（重い作業・同時作業）</option>
               <option value="gbSingle">シングル性能順（普段のキビキビ感）</option>
+              <option value="npuTops">NPU性能順（AI / TOPS）</option>
               <option value="igpuScore">内蔵GPU性能順（映像・軽ゲーム）</option>
               <option value="batteryScore">省電力・電池持ち順</option>
             </select>
@@ -121,6 +142,14 @@ export function PcCpuTab() {
           {filteredCpus.map((c) => {
             const multiPct = Math.round((c.gbMulti / maxMulti) * 100);
             const singlePct = Math.round((c.gbSingle / maxSingle) * 100);
+            const aiBadgeStyle =
+              c.aiTier === 'copilot_plus'
+                ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
+                : c.aiTier === 'apple_intelligence'
+                  ? 'bg-slate-900 border-slate-900 text-white'
+                  : c.aiTier === 'npu_sub40'
+                    ? 'bg-amber-50 border-amber-300 text-amber-800'
+                    : 'bg-slate-50 border-slate-200 text-slate-500';
             return (
               <div
                 key={c.id}
@@ -140,12 +169,14 @@ export function PcCpuTab() {
                       <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">
                         {c.suffixNote}
                       </span>
-                      {c.npuTops >= 40 && (
-                        <span className="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold inline-flex items-center gap-0.5">
+                      <span
+                        className={`px-2 py-0.5 rounded-md border text-[10px] font-extrabold inline-flex items-center gap-0.5 ${aiBadgeStyle}`}
+                      >
+                        {(c.aiTier === 'copilot_plus' || c.aiTier === 'apple_intelligence') && (
                           <Sparkles className="w-3 h-3" />
-                          NPU {c.npuTops} TOPS
-                        </span>
-                      )}
+                        )}
+                        {c.aiBadge}
+                      </span>
                     </div>
                     <p className="text-slate-600 leading-relaxed">{c.summary}</p>
                   </div>

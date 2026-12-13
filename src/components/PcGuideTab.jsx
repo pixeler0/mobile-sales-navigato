@@ -10,7 +10,9 @@ import {
   MemoryStick,
   Maximize2,
   ShieldCheck,
-  Search
+  Search,
+  Sparkles,
+  Cpu
 } from 'lucide-react';
 import { LAPTOP_MAKERS, LAPTOP_NG_CASES } from '../data/laptops.js';
 
@@ -153,18 +155,106 @@ export function PcGuideTab() {
               <strong>端子チェック</strong>：USB-C（PD充電・映像出力対応）、HDMI、USB-A、有線LANの有無を確認。薄型機は変換ハブが必要になる場合があります。
             </li>
             <li>
-              <strong>Copilot+ PC（NPU 40 TOPS以上）の誠実説明</strong>：AI背景ぼかし・ライブキャプション・省電力AI処理が快適になりますが、通常のネット・Office用途で「NPUがないと使えない」わけではない点も誠実に伝えましょう。
+              <strong>Copilot+ PC（NPU 40 TOPS以上）の誠実説明</strong>：AI背景ぼかし・ライブ翻訳・セマンティック検索などを省電力でローカル実行できます（クラウドAI自体はNPUなしでも利用可能）。
             </li>
           </ul>
         </div>
       </section>
 
-      {/* 2. よくあるNG接客・落とし穴 6選 */}
+      {/* 1.5 Copilot+ PC ＆ NPU（AI PC）完全理解ガイド */}
+      <section className="bg-white rounded-2xl border border-indigo-200 p-5 shadow-xs space-y-4 text-xs">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full mb-1">
+              <Sparkles className="w-3 h-3" />
+              <span>2026年 売場必須知識 ／ AI PC・NPU</span>
+            </div>
+            <h3 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-indigo-600" />
+              Copilot+ PC ＆ NPU（Neural Processing Unit）完全ガイド
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              「NPUって何？」「Copilot+ PCじゃないとAIは使えないの？」と売場で聞かれた際に即答するための整理です
+            </p>
+          </div>
+        </div>
+
+        {/* 3つの頭脳：CPU / GPU / NPU */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+            <div className="font-black text-slate-900">① CPU（全体の司令塔）</div>
+            <p className="text-slate-600 leading-relaxed">
+              OS・Web閲覧・Office・アプリ起動など<strong>普段の万能処理</strong>を担当。文字入力や動作のキビキビ感に直結します。
+            </p>
+          </div>
+          <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3.5 space-y-1">
+            <div className="font-black text-sky-950">② GPU（映像・並列計算のプロ）</div>
+            <p className="text-slate-700 leading-relaxed">
+              3Dゲーム・4K動画書き出し・重いAI画像生成など<strong>大規模な並列計算</strong>を担当。本格用途は専用RTXが必要です。
+            </p>
+          </div>
+          <div className="rounded-xl border border-indigo-300 bg-indigo-50/70 p-3.5 space-y-1">
+            <div className="font-black text-indigo-950">③ NPU（AI専用の省電力頭脳）</div>
+            <p className="text-slate-700 leading-relaxed">
+              <strong>AI推論に特化した超省電力プロセッサ</strong>。Web会議の背景ぼかし・ノイズ除去・リアルタイム字幕翻訳・ローカル検索を、<strong>電池を食わずCPU/GPUを邪魔せずに実行</strong>します。
+            </p>
+          </div>
+        </div>
+
+        {/* Copilot+ PC公式3要件 & 陣営別早見 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-1.5">
+            <div className="font-extrabold text-emerald-950">
+              Copilot+ PC（Windows 11）の公式3要件と「TOPS」
+            </div>
+            <ul className="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">
+              <li>
+                <strong>NPU単体 40 TOPS以上</strong>（TOPS＝1秒間に何兆回のAI演算ができるか）
+              </li>
+              <li>
+                <strong>メモリ（RAM）16GB以上</strong> ／ <strong>ストレージ（SSD）256GB以上</strong>
+              </li>
+              <li>
+                <strong>主な対応CPU</strong>：Intel Core Ultra <strong>200V系 / 300番台</strong>、AMD <strong>Ryzen AI 300系</strong>、Qualcomm <strong>Snapdragon X系</strong>
+              </li>
+              <li className="text-amber-900">
+                <strong>【超重要トラップ】</strong>Intel Core Ultra <strong>200H/200U系（13 TOPS）</strong>や第1世代100番台（11 TOPS）、旧Ryzen 8000系（16 TOPS）は<strong>NPU内蔵でも40 TOPS未満のためCopilot+ PC対象外</strong>！
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-1.5">
+            <div className="font-extrabold text-amber-950">
+              クラウドAI vs オンデバイスAI ＆ Apple Intelligence
+            </div>
+            <ul className="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">
+              <li>
+                <strong>ChatGPT・Gemini・Web版CopilotはNPU不要</strong>：クラウド側で処理するため、NPU非搭載PCでも普通に利用できます。
+              </li>
+              <li>
+                <strong>Copilot+ PCならではの強み</strong>：Windowsスタジオエフェクト（視線補正・背景ぼかし）、ライブキャプション翻訳、コクリエイター画像生成、リコール／AI検索、そして<strong>省電力設計による長時間バッテリー</strong>。
+              </li>
+              <li>
+                <strong>Mac（Apple Silicon）</strong>：WindowsのCopilot+ PCとは別陣営ですが、M4/M5搭載の<strong>Neural Engine（38〜48 TOPS級）＋ユニファイドメモリ</strong>で<strong>Apple Intelligence</strong>に対応します。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-slate-900 text-slate-100 px-3.5 py-2.5 leading-relaxed">
+          <span className="text-amber-300 font-extrabold">そのまま使える接客フレーズ：</span>
+          <span className="ml-1">
+            「ChatGPTなどのAIは普通のPCでも使えますが、NPU（40 TOPS以上）を積んだCopilot+ PCは、Web会議の自動補正やリアルタイム翻訳などのAI機能をバッテリー消費を抑えてサクサク動かせるのが強みです。これから4〜5年使うなら将来安心の基準になります」
+          </span>
+        </div>
+      </section>
+
+      {/* 2. よくあるNG接客・落とし穴 8選 */}
       <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3.5 text-xs">
         <div>
           <h3 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600" />
-            新人スタッフがやりがちな NG接客＆正しい言い換え 6選
+            新人スタッフがやりがちな NG接客＆正しい言い換え 8選
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             店頭クレーム・ミスマッチを防ぐための必須ロープレ集です

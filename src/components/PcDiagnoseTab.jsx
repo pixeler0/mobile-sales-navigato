@@ -51,7 +51,8 @@ const PRIORITY_OPTIONS = [
   { key: 'battery', label: '電池持ち最優先' },
   { key: 'oled', label: '綺麗な画面（OLED）' },
   { key: 'support', label: '国内サポート・3年保証' },
-  { key: 'ports', label: '端子充実（有線LAN/HDMI）' }
+  { key: 'ports', label: '端子充実（有線LAN/HDMI）' },
+  { key: 'copilotPlus', label: 'Copilot+ PC / NPU（AI機能重視）' }
 ];
 
 export function PcDiagnoseTab({
@@ -439,6 +440,13 @@ export function PcDiagnoseTab({
                     </span>
                   </div>
                   <div className="flex items-start gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" />
+                    <span>
+                      <strong>NPU / AI：</strong>
+                      {diagnosis.recommendedSpec.npu}
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-2">
                     <Briefcase className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" />
                     <span>
                       <strong>画面・重量：</strong>
@@ -449,8 +457,8 @@ export function PcDiagnoseTab({
               </div>
             </div>
 
-            {/* Office & OSアドバイス */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            {/* Office & OS & NPU(Copilot+ PC) アドバイス */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div
                 className={`rounded-xl border p-3.5 leading-relaxed ${
                   diagnosis.officeAdvice.level === 'warning'
@@ -472,6 +480,14 @@ export function PcDiagnoseTab({
               <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 text-sky-950 leading-relaxed">
                 <div className="font-extrabold mb-1">OS選定アドバイス（Windows / Mac / Arm）</div>
                 <p>{diagnosis.osAdvice}</p>
+              </div>
+
+              <div className="rounded-xl border border-violet-200 bg-violet-50/70 p-3.5 text-violet-950 leading-relaxed">
+                <div className="font-extrabold flex items-center gap-1.5 mb-1">
+                  <Sparkles className="w-3.5 h-3.5 text-violet-600 shrink-0" />
+                  <span>{diagnosis.npuAdvice.title}</span>
+                </div>
+                <p>{diagnosis.npuAdvice.text}</p>
               </div>
             </div>
 
