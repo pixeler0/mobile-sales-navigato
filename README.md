@@ -1,6 +1,6 @@
 # Computer Navigator（コンナビ）
 
-新人販売スタッフの学習・ロープレ向けに、**スマホ・通信プラン（9キャリア44プラン × 全51機種）** と **ノートPC販売ツール（主要CPU 19種［MacBook Neo A18 Pro含む］・Copilot+ PC/NPU解説・店頭POP即席比較・全11メーカー図鑑）** をモード切替で統合した React + Vite Web アプリです。
+新人販売スタッフの学習・ロープレ向けに、**スマホ・通信プラン（9キャリア44プラン × 全51機種）** と **ノートPC販売ツール（主要CPU 30種［Core Ultra Series 3・Ryzen 7/9・M6/Neo・Snapdragon X2含む］・Copilot+ PC/NPU解説・店頭POP即席比較・全11メーカー図鑑）** をモード切替で統合した React + Vite Web アプリです。
 
 ## 主な機能
 

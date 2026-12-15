@@ -452,6 +452,9 @@ export function evaluateLaptopPopItem(item) {
   if (cpu.id === 'intel_n150' || cpu.id === 'amd_ryzen3_u') {
     alerts.push(`${cpu.shortName}（エントリーCPU）：ネット・動画視聴中心向け。マルチタスクや大学4年間・動画編集には力不足です。`);
   }
+  if (cpu.id === 'amd_ryzen5_7520u') {
+    alerts.push('Ryzen 5 7520U（型番の罠）：Ryzen 5表記ですが4コア旧Zen2設計で実力はRyzen 3相当。大学4年間や仕事メインにはRyzen 5 7530U以上を推奨します。');
+  }
   if (cpu.arch === 'Arm (Windows)') {
     alerts.push('Arm版Windows（Snapdragon X）：電池持ち抜群ですが、一部プリンタ・古い業務ソフト・PCゲームの互換性確認が必須です。');
   }

@@ -909,8 +909,28 @@ test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and P
     assert.equal(makerIds.has(req), true, `maker ${req} exists`);
   }
 
-  assert.equal(LAPTOP_CPUS.length, 19);
-  assert.ok(LAPTOP_CPUS.some((c) => c.id === 'apple_a18_pro'), 'Apple A18 Pro (MacBook Neo) exists');
+  assert.equal(LAPTOP_CPUS.length, 30);
+  for (const id of [
+    'apple_m5_max',
+    'apple_m6',
+    'apple_a18_pro',
+    'intel_ultra7_200h',
+    'intel_core7_hx',
+    'intel_core7_u',
+    'amd_ryzen9_hs',
+    'amd_ryzen7_hs',
+    'amd_ryzen7_u',
+    'amd_ryzen5_7520u',
+    'snapdragon_x2_elite',
+    'snapdragon_x2_plus'
+  ]) {
+    assert.ok(LAPTOP_CPUS.some((c) => c.id === id), `CPU ${id} exists`);
+  }
+  assert.equal(LAPTOP_CPUS.find((c) => c.id === 'intel_ultra7_200h')?.aiTier, 'npu_sub40');
+  assert.equal(LAPTOP_CPUS.find((c) => c.id === 'snapdragon_x2_elite')?.npuTops, 80);
+  assert.equal(LAPTOP_CPUS.find((c) => c.id === 'amd_ryzen7_hs')?.aiTier, 'npu_sub40');
+  assert.equal(LAPTOP_CPUS.find((c) => c.id === 'amd_ryzen7_u')?.aiTier, 'none');
+  assert.equal(LAPTOP_CPUS.find((c) => c.id === 'amd_ryzen_ai7')?.aiTier, 'copilot_plus');
   for (const cpu of LAPTOP_CPUS) {
     assert.ok(cpu.gbSingle > 0 && cpu.gbMulti > 0 && cpu.passmark > 0, `${cpu.id} has positive scores`);
   }

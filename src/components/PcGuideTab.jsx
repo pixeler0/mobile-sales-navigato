@@ -215,7 +215,7 @@ export function PcGuideTab() {
                 <strong>メモリ（RAM）16GB以上</strong> ／ <strong>ストレージ（SSD）256GB以上</strong>
               </li>
               <li>
-                <strong>主な対応CPU</strong>：Intel Core Ultra <strong>200V系 / 300番台</strong>、AMD <strong>Ryzen AI 300系</strong>、Qualcomm <strong>Snapdragon X系</strong>
+                <strong>主な対応CPU</strong>：Intel Core Ultra <strong>200V系 / Series 3（300番台）</strong>、AMD <strong>Ryzen AI 300系</strong>、Qualcomm <strong>Snapdragon X（45 TOPS）/ X2系（80 TOPS）</strong>
               </li>
               <li className="text-amber-900">
                 <strong>【超重要トラップ】</strong>Intel Core Ultra <strong>200H/200U系（13 TOPS）</strong>や第1世代100番台（11 TOPS）、旧Ryzen 8000系（16 TOPS）は<strong>NPU内蔵でも40 TOPS未満のためCopilot+ PC対象外</strong>！
@@ -235,7 +235,7 @@ export function PcGuideTab() {
                 <strong>Copilot+ PCならではの強み</strong>：Windowsスタジオエフェクト（視線補正・背景ぼかし）、ライブキャプション翻訳、コクリエイター画像生成、リコール／AI検索、そして<strong>省電力設計による長時間バッテリー</strong>。
               </li>
               <li>
-                <strong>Mac（Apple Silicon）</strong>：WindowsのCopilot+ PCとは別陣営ですが、<strong>MacBook Neo（A18 Pro：35 TOPS）〜Air/Pro（M4/M5：38〜48 TOPS級）</strong>の全シリーズで<strong>Apple Intelligence</strong>に対応します。
+                <strong>Mac（Apple Silicon）</strong>：WindowsのCopilot+ PCとは別陣営ですが、<strong>MacBook Neo（A18 Pro：35 TOPS）〜Air/Pro（M4/M5/M6・M5 Max：38〜52 TOPS級）</strong>の全シリーズで<strong>Apple Intelligence</strong>に対応します。
               </li>
             </ul>
           </div>
