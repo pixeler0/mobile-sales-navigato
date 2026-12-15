@@ -215,7 +215,7 @@ export function PcGuideTab() {
                 <strong>メモリ（RAM）16GB以上</strong> ／ <strong>ストレージ（SSD）256GB以上</strong>
               </li>
               <li>
-                <strong>主な対応CPU</strong>：Intel Core Ultra <strong>200V系 / Series 3（300番台）</strong>、AMD <strong>Ryzen AI 300系</strong>、Qualcomm <strong>Snapdragon X（45 TOPS）/ X2系（80 TOPS）</strong>
+                <strong>主な対応CPU</strong>：Intel Core Ultra <strong>200V系 / Series 3（300番台）</strong>、AMD <strong>Ryzen AI 400/300系・AI Max</strong>、Qualcomm <strong>Snapdragon X（45 TOPS）/ X2系（80 TOPS）</strong>
               </li>
               <li className="text-amber-900">
                 <strong>【超重要トラップ】</strong>Intel Core Ultra <strong>200H/200U系（13 TOPS）</strong>や第1世代100番台（11 TOPS）、旧Ryzen 8000系（16 TOPS）は<strong>NPU内蔵でも40 TOPS未満のためCopilot+ PC対象外</strong>！

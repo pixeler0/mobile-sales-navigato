@@ -1457,7 +1457,7 @@ export const RAW_INITIAL_SPREADSHEET_ROWS = [
     zouryoAddGB: 0,
     zouryoFee: 0,
     zouryoFreeMonths: 0,
-    reasonsText: 'auひかり等のネット回線または「auでんき」で自宅セット割（-1,100円）適用|自宅セット割＋カード割で月額1,628円（5〜18歳はUQ親子応援割により同じ月額1,628円で30GBまで利用可能）',
+    reasonsText: 'auひかり・@nifty光・ケーブルテレビ(J:COM等)または「auでんき」で自宅セット割（-1,100円）適用|自宅セット割＋カード割で月額1,628円（5〜18歳はUQ親子応援割により同じ月額1,628円で30GBまで利用可能）',
     warningText: 'UQ親子応援割適用期間中は5GB以下自動割引(-1,100円)と重畳されず、30GBまで同額となります'
   },
   {
@@ -1515,7 +1515,7 @@ export const RAW_INITIAL_SPREADSHEET_ROWS = [
     zouryoAddGB: 5,
     zouryoFee: 550,
     zouryoFreeMonths: 7,
-    reasonsText: '2026-2027 UQ親子応援割(-1,100円×1年)対応！自宅セット割＋au PAYカード併用で30GBが1年間1,628円（家族セット割時は2,178円）|auひかり等のネット回線または「auでんき」で自宅セット割（-1,100円）適用|増量オプションⅡ（7カ月無料）適用時は最大35GBまで利用可能',
+    reasonsText: '2026-2027 UQ親子応援割(-1,100円×1年)対応！自宅セット割＋au PAYカード併用で30GBが1年間1,628円（家族セット割時は2,178円）|auひかり・@nifty光・ケーブルテレビ(J:COM等)または「auでんき」で自宅セット割（-1,100円）適用|増量オプションⅡ（7カ月無料）適用時は最大35GBまで利用可能',
     warningText: 'UQ親子応援割適用期間中は5GB以下利用時の-1,100円割引は重畳されません'
   },
   {

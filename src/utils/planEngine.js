@@ -330,6 +330,33 @@ export function calculatePlanMatch({
   };
 }
 
+export function normalizeBroadbandTarget(broadband) {
+  if (
+    broadband === 'au_nifty' ||
+    broadband === 'au_catv' ||
+    broadband === 'au_power'
+  ) {
+    return 'au';
+  }
+  return broadband || 'none';
+}
+
+function getBroadbandDiscountLabel(row, broadband) {
+  if (row.carrierKey === 'au') {
+    if (broadband === 'au_nifty') return 'auスマートバリュー(@nifty光等)';
+    if (broadband === 'au_catv') return 'auスマートバリュー(CATV)';
+    if (broadband === 'au_power') return 'auスマートバリュー(電力系光)';
+    return 'auスマートバリュー';
+  }
+  if (row.carrierKey === 'uq') {
+    if (broadband === 'au_nifty') return '自宅セット割(@nifty光等)';
+    if (broadband === 'au_catv') return '自宅セット割(CATV)';
+    if (broadband === 'au_power') return '自宅セット割(電力系光)';
+    return '自宅セット割(ネット)';
+  }
+  return row.bbFamExclusive ? '自宅・光セット割' : '光回線セット割';
+}
+
 export function evaluatePlansFromSpreadsheet(rows, inputs) {
   const {
     dataGB,
@@ -363,6 +390,7 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
   const isU22 = isU18 || ageGroup === 'u22';
   const isSenior60 = ageGroup === 'senior60' || ageGroup === 'senior65';
   const isSenior65 = ageGroup === 'senior65';
+  const normalizedBroadband = normalizeBroadbandTarget(broadband);
 
   const activeRows = rows.filter((r) => {
     if (!r.enabled) return false;
@@ -393,7 +421,7 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       (needsZouryoForCapacity || (zouryoMode === 'always' && zouryoFeeVal > 0));
 
     const hasBBMatch =
-      row.bbTarget && row.bbTarget !== 'none' && broadband === row.bbTarget;
+      row.bbTarget && row.bbTarget !== 'none' && normalizedBroadband === row.bbTarget;
     const bbDiscAmount = hasBBMatch ? Number(row.bbDiscount) || 0 : 0;
 
     const hasFamMatch =
@@ -451,10 +479,12 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       candidateUpgradeLimited = 0;
     }
 
+    const bbDiscountLabel = getBroadbandDiscountLabel(row, broadband);
+
     if (row.bbFamExclusive) {
       if (row.denkiExclusive) {
         if (bbDiscAmount >= denkiDiscAmount && bbDiscAmount >= famDiscAmount && bbDiscAmount > 0) {
-          discounts.push({ name: '自宅・光セット割', amount: bbDiscAmount });
+          discounts.push({ name: bbDiscountLabel, amount: bbDiscAmount });
         } else if (denkiDiscAmount >= famDiscAmount && denkiDiscAmount > 0) {
           discounts.push({
             name:
@@ -468,7 +498,7 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
         }
       } else {
         if (bbDiscAmount >= famDiscAmount && bbDiscAmount > 0) {
-          discounts.push({ name: '自宅・光セット割', amount: bbDiscAmount });
+          discounts.push({ name: bbDiscountLabel, amount: bbDiscAmount });
         } else if (famDiscAmount > 0) {
           discounts.push({ name: '家族セット割', amount: famDiscAmount });
         }
@@ -478,7 +508,7 @@ export function evaluatePlansFromSpreadsheet(rows, inputs) {
       }
     } else {
       if (bbDiscAmount > 0) {
-        discounts.push({ name: '光回線セット割', amount: bbDiscAmount });
+        discounts.push({ name: bbDiscountLabel, amount: bbDiscAmount });
       }
       if (famDiscAmount > 0) {
         discounts.push({

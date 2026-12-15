@@ -436,8 +436,11 @@ export function PlansTab({
                   >
                     <option value="none">未選択 / 他社</option>
                     <option value="docomo">ドコモ光 / home 5G</option>
-                    <option value="au">auひかり / WiMAX等</option>
-                    <option value="softbank">SoftBank光 / Air / NURO</option>
+                    <option value="au">auひかり / WiMAX / ホームルーター</option>
+                    <option value="au_nifty">@nifty光 / BIGLOBE光 / So-net光（au/UQ割）</option>
+                    <option value="au_catv">ケーブルテレビ / J:COM等（au/UQ割）</option>
+                    <option value="au_power">電力系光（eo / コミュファ / BBIQ等・au/UQ割）</option>
+                    <option value="softbank">SoftBank光 / Air / NURO光</option>
                     <option value="rakuten">楽天ひかり / Turbo</option>
                   </select>
                 </div>
@@ -496,6 +499,23 @@ export function PlansTab({
                   </select>
                 </div>
               </div>
+
+              {(planState.broadband === 'au' ||
+                planState.broadband === 'au_nifty' ||
+                planState.broadband === 'au_catv' ||
+                planState.broadband === 'au_power') && (
+                <div className="bg-orange-50/80 border border-orange-200 px-3.5 py-2 rounded-xl text-[11px] text-orange-900 leading-relaxed">
+                  <strong className="font-extrabold">auスマートバリュー / UQ自宅セット割 対象：</strong>
+                  {planState.broadband === 'au_nifty' &&
+                    '@nifty光・BIGLOBE光・So-net光などの提携光コラボは「ネット＋光電話」のセット契約で割引対象になります。'}
+                  {planState.broadband === 'au_catv' &&
+                    'J:COMなどの提携ケーブルテレビは「ネット＋電話」または「ネット＋テレビ」等のセット契約で割引対象になります（提携局・コース要確認）。'}
+                  {planState.broadband === 'au_power' &&
+                    'eo光・コミュファ光・メガ・エッグ・ピカラ光・BBIQ等の電力系光は、原則「ネット＋電話」のセット契約で割引対象になります。'}
+                  {planState.broadband === 'au' &&
+                    'auひかりは「ネット＋電話」契約が条件です（WiMAX +5G・auホームルーター 5Gは対象プラン契約のみで適用可）。'}
+                </div>
+              )}
 
               {planState.familyCarrier !== 'none' && (
                 <div className="flex items-center justify-between bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">

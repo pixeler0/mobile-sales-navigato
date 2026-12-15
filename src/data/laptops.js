@@ -1,4 +1,4 @@
-// 2026年12月時点 店頭ノートPC販売・学習用マスターデータ（主要CPU 30種・GPU 3区分・11メーカー図鑑・接客ガイド）
+// 2026年12月時点 店頭ノートPC販売・学習用マスターデータ（主要CPU 32種・GPU 3区分・11メーカー図鑑・接客ガイド）
 
 export const LAPTOP_CPUS = [
   // ===== Apple Silicon (6種) =====
@@ -117,7 +117,7 @@ export const LAPTOP_CPUS = [
     caution: '【MacBook Neo確認必須】メモリ8GB固定（増設不可）・Touch IDは512GB(137,800円)のみ・キーボードバックライト非搭載・外部画面1台まで。多重作業や本格動画編集はMacBook Air（M5・16GB）以上を案内。'
   },
 
-  // ===== Intel (11種) =====
+  // ===== Intel (12種) =====
   {
     id: 'intel_ultra9_h',
     vendor: 'Intel',
@@ -195,6 +195,25 @@ export const LAPTOP_CPUS = [
     caution: 'メモリがチップ一体型（16GBまたは32GB固定）で後から増設不可。購入時に容量を確定する必要あり。'
   },
   {
+    id: 'intel_ultra5_300',
+    vendor: 'Intel',
+    name: 'Intel Core Ultra 5 (Series 3: 336H / 335 / 325)',
+    shortName: 'Core Ultra 5 (300)',
+    tier: 'Middle',
+    arch: 'x86',
+    suffixNote: '2026最新Series 3・Copilot+ PC主力',
+    gbSingle: 2680,
+    gbMulti: 12800,
+    passmark: 24800,
+    igpuScore: 50,
+    batteryScore: 4.6,
+    npuTops: 50,
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (NPU 47〜50 TOPS)',
+    summary: '2026年発売のIntel 18A（Panther Lake）ミドル主力。Lenovo ThinkBook/Yoga・HP OmniBook・Let\'s note等で採用され、NPU 47〜50 TOPSでCopilot+ PC完全対応＆電池持ちも大幅に向上。',
+    caution: '200H/200Uや100番台のCore Ultra 5（NPU 11〜13 TOPS・Copilot+対象外）と別世代。型番先頭「3」（325/335/336H）を確認しましょう。'
+  },
+  {
     id: 'intel_ultra5_h',
     vendor: 'Intel',
     name: 'Intel Core Ultra 5 (225H / 225U / 125H)',
@@ -211,7 +230,7 @@ export const LAPTOP_CPUS = [
     aiTier: 'npu_sub40',
     aiBadge: 'NPU 13 TOPS（Copilot+対象外）',
     summary: '10〜15万円台のWindows王道クラス。大学レポート・Zoom会議・大量のExcel・軽い写真編集まで4〜5年安心して使える。',
-    caution: '【Copilot+ PCの罠】Core Ultra表記＆NPU内蔵ですが、200H/200U系（13 TOPS）・125H（11 TOPS）は40 TOPS未満のためCopilot+ PC対象外。Copilot+ PC希望なら「200V系」「Ryzen AI 300系」「Snapdragon X」を案内。'
+    caution: '【Copilot+ PCの罠】Core Ultra表記＆NPU内蔵ですが、200H/200U系（13 TOPS）・125H（11 TOPS）は40 TOPS未満のためCopilot+ PC対象外。Copilot+ PC希望なら「300番台」「200V系」「Ryzen AI 400/300系」「Snapdragon X/X2」を案内。'
   },
   {
     id: 'intel_ultra5_v',
@@ -230,7 +249,7 @@ export const LAPTOP_CPUS = [
     aiTier: 'copilot_plus',
     aiBadge: 'Copilot+ PC対応 (NPU 40 TOPS)',
     summary: '電池持ちと軽さを重視する大学生・営業職に最適な省電力Copilot+ PC向けCPU。NPU 40 TOPS＋16GB/32GB構成が中心。',
-    caution: 'マルチコア性能はH系より控えめ。動画書き出し重視ならH系やRyzen AI 7を比較案内。'
+    caution: 'マルチコア性能はH系やSeries 3より控えめ。動画書き出し重視ならH系やRyzen AI 7を比較案内。'
   },
   {
     id: 'intel_core7_hx',
@@ -328,24 +347,43 @@ export const LAPTOP_CPUS = [
     caution: '【要注意】Windows更新中やZoom＋ブラウザ複数タブで動作が重くなりやすい。大学4年間用や仕事メインには非推奨。'
   },
 
-  // ===== AMD (9種) =====
+  // ===== AMD (10種) =====
   {
-    id: 'amd_ryzen_ai9',
+    id: 'amd_ryzen_ai_max',
     vendor: 'AMD',
-    name: 'AMD Ryzen AI 9 HX 370 / AI 9 365',
-    shortName: 'Ryzen AI 9',
+    name: 'AMD Ryzen AI Max+ 395 / AI Max 390',
+    shortName: 'Ryzen AI Max+',
     tier: 'Creator',
     arch: 'x86',
-    suffixNote: 'マルチ性能最強クラス・NPU 50 TOPS',
-    gbSingle: 2920,
-    gbMulti: 16800,
-    passmark: 34200,
-    igpuScore: 68,
-    batteryScore: 4.0,
+    suffixNote: '2025〜2026最強内蔵GPU・16コア・ローカルAI特化',
+    gbSingle: 3020,
+    gbMulti: 22300,
+    passmark: 47000,
+    igpuScore: 86,
+    batteryScore: 3.6,
     npuTops: 50,
     aiTier: 'copilot_plus',
     aiBadge: 'Copilot+ PC対応 (NPU 50 TOPS)',
-    summary: '薄型筐体でも圧倒的なマルチコア性能・NPU 50 TOPS・Radeon 890M/880Mの強力な内蔵GPUを備えたハイエンドAMD。動画編集や軽い3Dゲームも内蔵GPUでこなす。',
+    summary: '2025年発売（Strix Halo）。16コア32スレッド＋Radeon 8060S（ミドルRTX級の内蔵GPU）とユニファイドメモリ（最大128GB）を備え、ASUS ROG Flow Z13やHPワークステーションでローカルLLM・4K編集・3Dゲームを単体処理。',
+    caution: '35〜50万円台のクリエイター／AI開発向けハイエンド機中心。一般事務・学生用途にはオーバースペックなためRyzen AI 5/7を比較案内。'
+  },
+  {
+    id: 'amd_ryzen_ai9',
+    vendor: 'AMD',
+    name: 'AMD Ryzen AI 9 (HX 470 / 465 / HX 370 / 365)',
+    shortName: 'Ryzen AI 9',
+    tier: 'Creator',
+    arch: 'x86',
+    suffixNote: '2026 400/300系・マルチ最強クラス・NPU 50〜60 TOPS',
+    gbSingle: 2960,
+    gbMulti: 17100,
+    passmark: 34800,
+    igpuScore: 68,
+    batteryScore: 4.0,
+    npuTops: 55,
+    aiTier: 'copilot_plus',
+    aiBadge: 'Copilot+ PC対応 (NPU 50〜60 TOPS)',
+    summary: '薄型筐体でも圧倒的なマルチコア性能・NPU 50〜60 TOPS・Radeon 890M/880Mの強力な内蔵GPUを備えたハイエンドAMD（2026年発売のRyzen AI 400番台含む）。動画編集や軽い3Dゲームも内蔵GPUでこなす。',
     caution: '高価格帯（18万円〜）中心。重い最新3Dゲームを最高画質で遊ぶなら専用RTX搭載機を案内。'
   },
   {
@@ -370,21 +408,21 @@ export const LAPTOP_CPUS = [
   {
     id: 'amd_ryzen_ai7',
     vendor: 'AMD',
-    name: 'AMD Ryzen AI 7 350 / AI 7 360',
+    name: 'AMD Ryzen AI 7 (450 / 445 / 350 / 360)',
     shortName: 'Ryzen AI 7',
     tier: 'High',
     arch: 'x86',
-    suffixNote: '最新Zen5・Copilot+ PC＆省電力',
-    gbSingle: 2780,
+    suffixNote: '2026 400/300系・Copilot+ PC＆省電力',
+    gbSingle: 2860,
     gbMulti: 14500,
-    passmark: 28200,
+    passmark: 28800,
     igpuScore: 54,
     batteryScore: 4.5,
     npuTops: 50,
     aiTier: 'copilot_plus',
     aiBadge: 'Copilot+ PC対応 (NPU 50 TOPS)',
-    summary: '同価格帯のIntel機よりマルチ性能とコスパで優位に立ちやすい最新世代実力派。NPU 50 TOPSでCopilot+ PC完全対応＆電池持ちも優秀。',
-    caution: '型番に「AI」が付かないRyzen 7（8845HS/260や7730U）とは別世代・別NPU性能なので、Copilot+ PC希望時は必ず「Ryzen AI 300番台」を確認。'
+    summary: '2026年発売のRyzen AI 400番台（450/445）および300番台（350/360）。同価格帯のIntel機よりマルチ性能とコスパで優位に立ちやすく、NPU 50 TOPSでCopilot+ PC完全対応＆電池持ちも優秀。',
+    caution: '型番に「AI」が付かないRyzen 7（8845HS/260や7730U）とは別世代・別NPU性能なので、Copilot+ PC希望時は必ず「Ryzen AI 400/300番台」を確認。'
   },
   {
     id: 'amd_ryzen7_hs',
@@ -403,25 +441,25 @@ export const LAPTOP_CPUS = [
     aiTier: 'npu_sub40',
     aiBadge: 'NPU 16 TOPS（Copilot+対象外）',
     summary: '8コア16スレッド（Zen 4）＋強力な内蔵GPU「Radeon 780M」を搭載した高性能Ryzen 7（新名称Ryzen 7 260/250系含む）。写真・動画編集から軽い3Dゲームまで高コスパでこなす。',
-    caution: '【NPU注意】NPU内蔵ですが16 TOPS（40 TOPS未満）のためCopilot+ PC対象外。AI PC要件がある場合は「Ryzen AI 7 350」を案内（ChatGPT等のクラウドAIは利用可）。'
+    caution: '【NPU注意】NPU内蔵ですが16 TOPS（40 TOPS未満）のためCopilot+ PC対象外。AI PC要件がある場合は「Ryzen AI 7 (450/350)」を案内（ChatGPT等のクラウドAIは利用可）。'
   },
   {
     id: 'amd_ryzen_ai5',
     vendor: 'AMD',
-    name: 'AMD Ryzen AI 5 340',
+    name: 'AMD Ryzen AI 5 (430 / 340)',
     shortName: 'Ryzen AI 5',
     tier: 'Middle',
     arch: 'x86',
-    suffixNote: '10万円台コスパ・Copilot+ PC',
-    gbSingle: 2520,
-    gbMulti: 11200,
-    passmark: 22000,
+    suffixNote: '2026 400/300系・10万円台Copilot+ PC',
+    gbSingle: 2560,
+    gbMulti: 11400,
+    passmark: 22400,
     igpuScore: 44,
     batteryScore: 4.5,
     npuTops: 50,
     aiTier: 'copilot_plus',
     aiBadge: 'Copilot+ PC対応 (NPU 50 TOPS)',
-    summary: 'Lenovo・HP・ASUS・マウスの10万円台モデルで大活躍する最新コスパ機。手頃な価格帯ながらNPU 50 TOPSでCopilot+ PCに完全対応し電池持ちも優秀。',
+    summary: 'Lenovo・HP・ASUS・マウスの10万円台モデルで大活躍する最新コスパ機（2026年発売の430含む）。手頃な価格帯ながらNPU 50 TOPSでCopilot+ PCに完全対応し電池持ちも優秀。',
     caution: '動画書き出しを頻繁に行う場合は上位のRyzen AI 7や専用RTX搭載機を比較案内。'
   },
   {

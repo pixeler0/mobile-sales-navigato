@@ -909,14 +909,16 @@ test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and P
     assert.equal(makerIds.has(req), true, `maker ${req} exists`);
   }
 
-  assert.equal(LAPTOP_CPUS.length, 30);
+  assert.equal(LAPTOP_CPUS.length, 32);
   for (const id of [
     'apple_m5_max',
     'apple_m6',
     'apple_a18_pro',
     'intel_ultra7_200h',
+    'intel_ultra5_300',
     'intel_core7_hx',
     'intel_core7_u',
+    'amd_ryzen_ai_max',
     'amd_ryzen9_hs',
     'amd_ryzen7_hs',
     'amd_ryzen7_u',
@@ -926,6 +928,8 @@ test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and P
   ]) {
     assert.ok(LAPTOP_CPUS.some((c) => c.id === id), `CPU ${id} exists`);
   }
+  assert.equal(LAPTOP_CPUS.find((c) => c.id === 'intel_ultra5_300')?.aiTier, 'copilot_plus');
+  assert.equal(LAPTOP_CPUS.find((c) => c.id === 'amd_ryzen_ai_max')?.aiTier, 'copilot_plus');
   assert.equal(LAPTOP_CPUS.find((c) => c.id === 'intel_ultra7_200h')?.aiTier, 'npu_sub40');
   assert.equal(LAPTOP_CPUS.find((c) => c.id === 'snapdragon_x2_elite')?.npuTops, 80);
   assert.equal(LAPTOP_CPUS.find((c) => c.id === 'amd_ryzen7_hs')?.aiTier, 'npu_sub40');
@@ -1025,5 +1029,67 @@ test('Laptop mode: 11 makers (incl. HP & ASUS), 18 CPUs, diagnosis engine, and P
   assert.equal(ramShortComp.items[0].aiStatus.code, 'ram_short');
   assert.ok(ramShortComp.items[0].alerts.some((a) => a.includes('RAM 16GB未満')));
 });
+
+test('au Smart Value & UQ Home Set Discount apply for @nifty光, CATV (J:COM), and regional power fiber', () => {
+  const cases = [
+    { broadband: 'au_nifty', auLabel: '@nifty光等', uqLabel: '@nifty光等' },
+    { broadband: 'au_catv', auLabel: 'CATV', uqLabel: 'CATV' },
+    { broadband: 'au_power', auLabel: '電力系光', uqLabel: '電力系光' }
+  ];
+
+  for (const tc of cases) {
+    const results = evaluatePlansFromSpreadsheet(INITIAL_SPREADSHEET_ROWS, {
+      dataGB: 20,
+      ageGroup: 'general',
+      broadband: tc.broadband,
+      denki: 'none',
+      docomoYears: 'none',
+      familyCarrier: 'none',
+      familyCount: 1,
+      card: 'aupay',
+      callType: 'none',
+      allowAppCall: true,
+      monthlySpend: 0,
+      needs: {}
+    });
+
+    const auPlan = results.find((p) => p.id === 'au_valuelink_unlim');
+    const uqPlan = results.find((p) => p.id === 'uq_tokutoku2_30gb');
+    const docomoPlan = results.find((p) => p.id === 'docomo_max_unlim');
+    const ymPlan = results.find((p) => p.id === 'ymobile_simple3_m');
+
+    assert.ok(auPlan, `au plan exists for ${tc.broadband}`);
+    assert.ok(
+      auPlan.discounts.some(
+        (d) => d.name.includes('auスマートバリュー') && d.name.includes(tc.auLabel) && d.amount === 1100
+      ),
+      `au Smart Value (-1,100) applies for ${tc.broadband}`
+    );
+
+    assert.ok(uqPlan, `UQ plan exists for ${tc.broadband}`);
+    assert.ok(
+      uqPlan.discounts.some(
+        (d) => d.name.includes('自宅セット割') && d.name.includes(tc.uqLabel) && d.amount === 1100
+      ),
+      `UQ Home Set Discount (-1,100) applies for ${tc.broadband}`
+    );
+    assert.equal(uqPlan.monthlyPayment, 2728, `UQ Tokutoku 2 (30GB) is 2,728 yen for ${tc.broadband}`);
+
+    // Should NOT trigger docomo or SoftBank/Y!mobile broadband discounts
+    if (docomoPlan) {
+      assert.ok(
+        !docomoPlan.discounts.some((d) => d.name.includes('光回線')),
+        `docomo broadband discount must not apply for ${tc.broadband}`
+      );
+    }
+    if (ymPlan) {
+      assert.ok(
+        !ymPlan.discounts.some((d) => d.name.includes('光セット')),
+        `Y!mobile broadband discount must not apply for ${tc.broadband}`
+      );
+    }
+  }
+});
+
 
 
